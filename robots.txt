@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# AI crawlers welcome; the llms.txt file carries the curated map
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://oscilla-5oi.pages.dev/sitemap.xml

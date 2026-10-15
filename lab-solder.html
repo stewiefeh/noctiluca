@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On Solder, and the People Who Trust It : Lab Notes : OSCILLA</title>
+  <meta name="description" content="Three years of joint inspection data from OSCILLA batch records, the solder profile nobody gets excited about, and why the boring choice keeps proving right.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="On Solder, and the People Who Trust It">
+  <meta property="og:description" content="Three years of joint inspection data, and the boring choice that keeps proving right.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/lab-solder.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/lab-solder.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; LAB / SOLDER</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap article">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> <a href="lab.html">LAB</a> <span>/</span> SOLDER</p>
+        <h1 style="font-size:var(--step-5);margin-top:var(--s-4);max-width:20ch">On solder, and the people who trust it</h1>
+        <div class="article-meta">
+          <span>2026-07-11</span>
+          <span>WRITTEN BY S. BRANDT / ASSEMBLY</span>
+          <span>THREE YEARS OF BATCH RECORDS</span>
+          <span>7 MIN READ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap article">
+        <p class="drop">Nobody has ever bought a synthesizer module because of its solder. This note is not going to change that, and it is not trying to. It exists because our joint inspection data, three years of it, tells a story that deserves a page before it becomes a habit nobody remembers the reason for.</p>
+
+        <p>Every board in every batch since 2023 has passed through manual joint inspection under magnification, and every finding is logged against the batch, the operator, the profile, and the day. That is 24 batches and, as of October, 41,300 modules. The data says something plain: the profiles and materials we chose in 2023, chosen partly because they were boring, have produced a joint failure rate in warranty service of 0.09%, and 60% of those failures trace to a single cause we have since engineered out.</p>
+
+        <h2>What the data actually shows</h2>
+
+        <p>Across the fleet, jack connector joints are the dominant failure site, not because our solder is weak but because a jack on the face of a panel lives a harder life than any component on the board. It takes the lever load of every cable insert, ten thousand times by design. The fix that took the failure rate from 0.19% to 0.09% was not a better solder alloy. It was a reinforcing loop in the jack footprint, added in batch 2025-03, that spreads the mechanical load across more copper before any of it reaches the joint.</p>
+
+        <div class="pull">"The best solder joint is the one you never have to think about, which is also the argument for not changing it every time a new alloy gets a press release."</div>
+
+        <p>The second finding is about people, not metal. Joint quality variance between operators on the same profile, same day, same alloy, is smaller than variance across days for the same operator. Fatigue, room temperature, and the hour of the shift show up in the data more than individual technique does. We responded with the least glamorous intervention available: inspection moves to the first two hours of the shift, when the data says attention is at its widest, and the QC pass that follows assembly checks joints again, at whatever hour the batch finishes.</p>
+
+        <h2>Why we are telling you this</h2>
+
+        <p>Because the community deserves the version of this note that a marketing department would never write: our solder is not special. It is a mainstream no-clean alloy from a profile we tuned once in 2023 and have touched twice since, both times with a changelog entry. What is special is that we log every joint finding, publish the fleet number, and redesigned a footprint when the data pointed at it. The alloy is replaceable. The habit is not.</p>
+
+        <p>There is also a practical point for anyone repairing their own module, which our license explicitly supports: your joint does not have to look like ours. It has to pass the same test ours does, continuity under load after thermal cycling, and the hardware documentation includes the profile parameters we use so your iron can be set to something close. The certificate in your box says who built your module and when. If you rework it, you are allowed to sign it too, and some of our favorite community patches have come out of racks that carry two signatures.</p>
+
+        <div class="footnote">
+          <p class="mb-4"><strong>Corrections.</strong> An earlier version of this note cited the fleet joint failure rate as "under 0.1%." The precise number at publication is 0.09%, and the fleet figure is restated in every service report, so this note will age. The claim that inspection moved to the first two hours of shift is true from batch 2026-04 onward, not fleet-wide before that, which the first draft implied.</p>
+          <p>Filed under: assembly, process. The batch records summary behind the numbers is in the repository, and the jack footprint revision ships with the <a href="lab-tolerance.html">hardware documentation</a>.</p>
+        </div>
+
+        <div class="mt-8">
+          <a class="tlink" href="lab-tolerance.html">Read the tolerance note next</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

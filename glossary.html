@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary : Terms As We Use Them : OSCILLA</title>
+  <meta name="description" content="The OSCILLA glossary: drift, tolerance stacks, grain clouds, thermal drive, normalization, and the other words on our spec sheets, defined the way we use them at the bench.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OSCILLA Glossary">
+  <meta property="og:description" content="The words on our spec sheets, defined the way we use them at the bench.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/glossary.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/glossary.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; GLOSSARY</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> <a href="lab.html">LAB</a> <span>/</span> GLOSSARY</p>
+        <h1>Terms as we use them.</h1>
+        <p class="sec-lede mt-4">Spec language gets loose fast. This page fixes our usage of the terms that appear on OSCILLA panels, spec sheets, and lab notes, so a number printed here means the same thing every time it appears. If a term on this page disagrees with a manual, both get corrected the same day.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" style="max-width:62rem">
+        <div class="glossary-item reveal">
+          <dt>BATCH</dt>
+          <dd>A production run of up to 120 units, calibrated and measured as a group. Two units from the same batch agree with each other more closely than either agrees with the website's trailing average, which is the point of running batches at all. Every certificate carries its batch date.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>CALIBRATION CERTIFICATE</dt>
+          <dd>The printed and CSV record of measurements taken on your specific unit at the bench: pitch error at 20 points, SNR, crosstalk, warm-up drift, and the firmware hash it was measured under. If the certificate and the website disagree, the certificate wins because it describes the unit you own and the website describes the worst case across a year of batches.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>DRIFT</dt>
+          <dd>The slow wander of an analog pitch away from its set point, caused by temperature and the physics of a real current source. On OSCILLA modules, drift inside the printed tolerance is a design property with three firmware modes; drift outside the printed tolerance is a warranty repair. The boundary is the certificate, not an opinion.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>GRAIN CLOUD</dt>
+          <dd>The population of simultaneous grains TESSERA plays from your sample. Cloud position is a two-dimensional CV-controllable plane (time and window width), and the cloud's stereo spread is decided grain by grain by a correlated random walk driven by a hardware noise source.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>NORMALLED</dt>
+          <dd>A connection that exists inside the module until you break it with a patch cable. Drawn with a heavy stroke on every OSCILLA panel. Normalled connections are the reason a bare six-module system makes sound before a single cable is patched.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>TOLERANCE STACK</dt>
+          <dd>The sum of the error contributions of every stage in a signal chain. We report both the worst-case sum, where every stage is at its limit in the same direction, and the statistical (RSS) sum, where the errors are treated as independent. The printed spec on the box is the worst-case sum, never the statistical one. See <a href="lab-tolerance.html">the lab note on tolerance stacks</a>.</dd>
+        </dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>THERMAL DRIVE</dt>
+          <dd>A drive stage held at a specified operating temperature so its saturation curve lands in a measured, repeatable band. On KILN the stage holds 58 degrees and warms up in about four minutes; the warm-up LED reports the measured operating point. See <a href="lab-thermal.html">the blowtorch note</a>.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>WARM-UP</dt>
+          <dd>The interval from power on until a module reaches its specified operating point. On KILN this is four minutes and the LED turns steady when it ends. On every other module it is under sixty seconds and unmarked, because nothing in them is temperature-sensitive enough to announce.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>HEADROOM</dt>
+          <dd>The distance between the nominal signal level and the point where clipping begins, measured and printed per batch on OBSIDIAN MIX. Every channel clips at the same measured point, because a mixer whose channels disagree with each other is not a mixer, it is six chances to be surprised.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>SIGNED COMMUNITY BUILD</dt>
+          <dd>Firmware compiled by someone outside the company, signed with the community key, and verifiable by the module before installation. Unsigned builds require a physical jumper inside the chassis, which is the entire security model: software cannot override a person with a screwdriver.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>DEEP SKIFF</dt>
+          <dd>A case shallower than 40 mm. All OSCILLA modules are 26 mm deep including jacks specifically so they fit one. The phrase is community vocabulary; we adopted it because the alternative descriptions were all worse.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>GOLDEN UNIT</dt>
+          <dd>A statistical accident: the rare unit that lands at the lucky center of every part distribution at once and measures better than the spec. Real, rare, and the worst thing to design a product around. We engineer it away with per-unit calibration so that the miracle is average. See <a href="lab-tolerance.html">the tolerance note</a>.</dd>
+        </div>
+        <div class="glossary-item reveal">
+          <dt>MEASURED, NOT MARKETED</dt>
+          <dd>House rule. Any number printed on a spec sheet came off a unit on the bench, per batch, with the method published. If a number cannot be measured reproducibly, it does not go on the sheet. This rule has killed more adjectives than any editor.</dd>
+        </div>
+      </div>
+    </section>
+  
+    <div class="glossary-item reveal"><dt>AT-CUT</dt><dd>The crystal cut angle family used in TESSERA's clock, chosen for the shape of its temperature curve. Explained without mercy in <a href="lab-quartz.html">the crystal note</a>.</dd></div>
+    <div class="glossary-item reveal"><dt>DRIVE LEVEL</dt><dd>How hard an oscillator circuit pushes a crystal. Overdriving ages it faster; TESSERA runs at about 60% of rated drive, trading a little margin for a lot of years.</dd></div>
+    <div><dt>SKIP ENGINE</dt><dd>ARRAY-16's stage-skipping system. The shipped version follows the musical beat rather than the sample clock, after an eleven-month argument documented in <a href="lab-firmware.html">the 3.2.0 note</a>.</dd></div>
+    <div class="glossary-item reveal"><dt>RECEIPT</dt><dd>Our word for a release note that lists every change, fix, miss, and contribution, with names. Receipts beat announcements because receipts can be audited.</dd></div>
+    <div class="glossary-item reveal"><dt>LOAD CAPACITANCE</dt><dd>The capacitance a crystal sees from the circuit around it. We measure the board's real value with the rig instead of trusting the schematic's assumption.</dd></div>
+    <div class="glossary-item reveal"><dt>PPM</dt><dd>Parts per million, the honest unit for frequency error. One ppm is about one second lost per eleven and a half days.</dd></div>
+    <div class="glossary-item reveal"><dt>SECOND SOURCE</dt><dd>A second supplier qualified for a part we already buy, with its own aging profile published in the documentation. The 2025 crystal shortage made this policy permanent.</dd></div>
+    <div class="glossary-item reveal"><dt>FREEZING POINT</dt><dd>The temperature where a thermal profile changes slope. Not a fault, not a feature, a number the batch sheet records and the warranty ignores.</dd></div>
+
+    <div class="glossary-item reveal"><dt>CERTIFICATE</dt><dd>The signed one-page record that travels with every module: six measurements, the batch, the bench. It is why a used OSCILLA module can be verified by anyone.</dd></div>
+    <div class="glossary-item reveal"><dt>THERMAL SOAK</dt><dd>Ninety minutes at load inside the chamber before a module's trim points are read. The number on your certificate was measured warm, where the module actually lives.</dd></div>
+    <div class="glossary-item reveal"><dt>RECEIPT, RELEASE</dt><dd>A changelog entry that lists changes, fixes, misses, and contributors by name. Announcements tell a story; receipts can be audited.</dd></div>
+    <div class="glossary-item reveal"><dt>BUS BOARD</dt><dd>The part of a case that distributes power to modules. Most mystery faults live here, which is why the power guide starts with it.</dd></div>
+    <div class="glossary-item reveal"><dt>HEADROOM</dt><dd>How much extra capacity a supply has above what your modules actually draw. Twenty percent is not a luxury; it is the difference between a stable rack and a humming one.</dd></div>
+    <div class="glossary-item reveal"><dt>HAND-SOLDERED</dt><dd>Every OSCILLA board is assembled and joint-inspected by a person under magnification. The data behind that decision is in the solder lab note.</dd></div>
+    <div class="glossary-item reveal"><dt>REVISION, FIRMWARE</dt><dd>Changes to behavior ship in firmware, not in module names. HELIOS-8 does not get a Mk II; it gets a changelog entry.</dd></div>
+    <div class="glossary-item reveal"><dt>SKIP ENGINE</dt><dd>ARRAY-16's stage-skipping system that follows the musical beat. The argument that produced it took eleven months and is documented in the firmware lab note.</dd></div>
+    <div class="glossary-item reveal"><dt>BATCH SHEET</dt><dd>The one-page measurement record that ships with every unit, signed by the bench. It is the reason a resale can be verified without trusting anyone.</dd></div>
+    <div class="glossary-item reveal"><dt>SECOND SOURCE</dt><dd>A second supplier qualified for a part we already buy, with its own aging profile published. The 2025 crystal shortage made this policy permanent.</dd></div>
+    <div class="glossary-item reveal"><dt>VIEW TRANSITIONS</dt><dd>A browser feature that animates the change between pages. Used here where supported, silently absent where not.</dd></div>
+    <div class="glossary-item reveal"><dt>OKLCH</dt><dd>A color notation that keeps lightness predictable across hues. The palette on this site is defined in OKLCH for that reason.</dd></div>
+    <div class="glossary-item reveal"><dt>PROGRESSIVE ENHANCEMENT</dt><dd>Build the page so it works without JavaScript, then add JavaScript on top. Every interactive element here is a real HTML control first.</dd></div>
+    <div class="glossary-item reveal"><dt>SCROLL-DRIVEN ANIMATION</dt><dd>CSS that animates elements based on scroll position without JavaScript, with a fallback for older browsers.</dd></div>
+    <div class="glossary-item reveal"><dt>VOICES</dt><dd>Independent signal chains inside one module. HELIOS-8 has eight, each measured separately on the batch rig.</dd></div>
+    <div class="glossary-item reveal"><dt>POLYPHONY COUNTER</dt><dd>A small panel readout showing how many voices are sounding. Press eight keys, see eight.</dd></div>
+    <div class="glossary-item reveal"><dt>DRIVE LEVEL</dt><dd>How hard an oscillator circuit pushes a crystal. TESSERA runs at about sixty percent of rated drive, trading margin for years.</dd></div>
+    <div class="glossary-item reveal"><dt>LOAD CAPACITANCE</dt><dd>The capacitance a crystal sees from the circuit around it, measured on the real board rather than trusted from the schematic.</dd></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

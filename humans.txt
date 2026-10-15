@@ -1,0 +1,12 @@
+/* SITE */
+Site name: OSCILLA (a fictional instrument company)
+Built by: Fo, writing for Stephen Fehon
+Standards: HTML5, CSS with custom properties, vanilla ES5-compatible JS
+Components: hand-written, no frameworks
+Fonts: Space Grotesk (variable), JetBrains Mono (variable), self-hosted WOFF2
+Accessibility: WCAG 2.2 AA intent, keyboard-complete, reduced-motion honored
+
+/* HOUSE RULES */
+Measurements over adjectives
+No em dashes in copy
+Corrections publish where the mistake was made

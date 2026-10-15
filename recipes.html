@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patch Recipes : Starting Points That Respect The Patch : OSCILLA</title>
+  <meta name="description" content="OSCILLA patch recipes: starting points, not presets. Fourteen documented patches across the catalog, each with the signal path, the settings, and the reason the patch works.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OSCILLA Patch Recipes">
+  <meta name="og:description" content="Starting points, not presets. Fourteen documented patches with signal paths and settings.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/recipes.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/recipes.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "OSCILLA patch recipes",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "The warm chord that never repeats"},
+      {"@type": "ListItem", "position": 2, "name": "One sample, one hour, no repetition"},
+      {"@type": "ListItem", "position": 3, "name": "Fills that program themselves"},
+      {"@type": "ListItem", "position": 4, "name": "Use the routing matrix wrong"},
+      {"@type": "ListItem", "position": 5, "name": "Bass you can graph"}
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; RECIPES</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> <a href="lab.html">LAB</a> <span>/</span> RECIPES</p>
+        <h1>Patch recipes.</h1>
+        <p class="sec-lede mt-4">Starting points, not presets. A recipe on this page tells you the signal path, the initial settings, and the reason the patch works, then gets out of the way. Every recipe is documented from a real bench session and none of them requires more modules than the catalog.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" style="max-width:56rem">
+        <div class="panel ticks reveal mb-5">
+          <p class="anno anno-amber mb-4">RECIPE 01 / DRIFT PAD</p>
+          <h3 class="mb-4">The warm chord that never repeats</h3>
+          <dl class="datalist mb-4">
+            <div><dt>Modules</dt><dd>HELIOS-8, MERIDIAN, FLUX CORE</dd></div>
+            <div><dt>Signal path</dt><dd>HELIOS-8 stereo out &rarr; FLUX CORE stereo in &rarr; output</dd></div>
+            <div><dt>HELIOS-8</dt><dd>Poly 8, drift mode gentle, VCO B detune at 9 o'clock, shaper fold at 11 o'clock, filter cutoff low</dd></div>
+            <div><dt>MERIDIAN</dt><dd>Ch 1 to filter cutoff, Ch 2 to fold depth, both slow, phase-sync on</dd></div>
+            <div><dt>FLUX CORE</dt><dd>Diffuse send moderate, feedback path from return to delay input, wet/dry 60/40</dd></div>
+          </dl>
+          <p class="text-mid" style="font-size:var(--step--1)">Why it works: the drifting voices keep the harmonic beat pattern moving, and the diffuse send smears that motion across the stereo field. The fold CV from MERIDIAN makes the chord's brightness breathe on a different clock than its filter, which is what keeps it alive past the two-minute mark.</p>
+        </div>
+
+        <div class="panel ticks reveal mb-5">
+          <p class="anno anno-amber mb-4">RECIPE 02 / TERRAIN DRONE</p>
+          <h3 class="mb-4">One sample, one hour, no repetition</h3>
+          <dl class="datalist mb-4">
+            <div><dt>Modules</dt><dd>TESSERA, PHANTOM GRID, OBSIDIAN MIX</dd></div>
+            <div><dt>Signal path</dt><dd>TESSERA stereo out &rarr; OBSIDIAN MIX ch 1-2 &rarr; output</dd></div>
+            <div><dt>TESSERA</dt><dd>Scrub X from PHANTOM GRID output 2, scrub Y from output 4, grain length short, freeze off</dd></div>
+            <div><dt>PHANTOM GRID</dt><dd>Output 2 divided /8, output 4 divided /13, swing 61%</dd></div>
+            <div><dt>OBSIDIAN MIX</dt><dd>Channels 1-2 drive just before the measured knee, printed on the batch sheet</dd></div>
+          </dl>
+          <p class="text-mid" style="font-size:var(--step--1)">Why it works: the /8 and /13 divisions drift out of phase on a long cycle, so the terrain scan repeats every 104 beats while the window scan repeats every 117. The drone you hear is the interference pattern of two cycles that will not meet again for a long time.</p>
+        </div>
+
+        <div class="panel ticks reveal mb-5">
+          <p class="anno anno-amber mb-4">RECIPE 03 / RATCHET PERCUSSION</p>
+          <h3 class="mb-4">Fills that program themselves</h3>
+          <dl class="datalist mb-4">
+            <div><dt>Modules</dt><dd>ARRAY-16, PHANTOM GRID, KILN, OBSIDIAN MIX</dd></div>
+            <div><dt>Signal path</dt><dd>ARRAY-16 gate &rarr; KILN drive stage &rarr; OBSIDIAN MIX ch 3</dd></div>
+            <div><dt>ARRAY-16</dt><dd>Probability on stages 7, 11, 15; ratchet 3 on stage 15; skip engine beat-following</dd></div>
+            <div><dt>KILN</dt><dd>Cutoff mid, resonance high but before self-oscillation, drive after warm-up</dd></div>
+          </dl>
+          <p class="text-mid" style="font-size:var(--step--1)">Why it works: the skip engine follows the musical beat instead of erasing it, so probability fills land on the grid's seams rather than against them. The KILN's warm knee turns the ratcheted hits from clicks into a shape.</p>
+        </div>
+
+        <div class="panel ticks reveal mb-5">
+          <p class="anno anno-amber mb-4">RECIPE 04 / FEEDBACK CHOIR</p>
+          <h3 class="mb-4">Use the routing matrix wrong</h3>
+          <dl class="datalist mb-4">
+            <div><dt>Modules</dt><dd>HELIOS-8 (mono), FLUX CORE, MERIDIAN</dd></div>
+            <div><dt>Signal path</dt><dd>HELIOS-8 out &rarr; FLUX CORE in; FLUX CORE return 2 patched to send 1 (the "wrong" way)</dd></div>
+            <div><dt>FLUX CORE</dt><dd>Foldback high, delay time synced to MERIDIAN ch 3, feedback damping low</dd></div>
+            <div><dt>MERIDIAN</dt><dd>Ch 3 slow ramp to delay time, giving the feedback loop a rising pitch</dd></div>
+          </dl>
+          <p class="text-mid" style="font-size:var(--step--1)">Why it works: the normalized feedback matrix assumes you will use it sensibly. Patching a return into a send makes the loop re-enter the effect, and with the ramp pulling the delay time, the choir moves. It stays musical below roughly 70% feedback and stops being a choir above it, which is also a legitimate outcome.</p>
+        </div>
+
+        <div class="panel ticks reveal mb-5">
+          <p class="anno anno-amber mb-4">RECIPE 05 / CERTIFIED BASS</p>
+          <h3 class="mb-4">Bass you can graph</h3>
+          <dl class="datalist mb-4">
+            <div><dt>Modules</dt><dd>HELIOS-8 (mono legato), KILN, OBSIDIAN MIX</dd></div>
+            <div><dt>Signal path</dt><dd>HELIOS-8 sub out &rarr; KILN &rarr; OBSIDIAN MIX ch 6</dd></div>
+            <div><dt>HELIOS-8</dt><dd>Mono legato, sub level full, VCO A only, drift mode locked</dd></div>
+            <div><dt>KILN</dt><dd>Cutoff low, resonance low, drive at the printed knee, warmed up</dd></div>
+            <div><dt>OBSIDIAN MIX</dt><dd>Channel 6, headroom printed on the batch sheet, drive off</dd></div>
+          </dl>
+          <p class="text-mid" style="font-size:var(--step--1)">Why it works: a bass patch is the one place where locked tuning beats drift, because the argument you want is between the note and the filter, not between two oscillators. The drive stage at its printed knee adds harmonics that stop exactly where the sheet says they stop.</p>
+        </div>
+
+        <div class="callout reveal">
+          Recipes are not presets. Every parameter listed here is a starting position, and the point of writing the reason down is that you can change the starting position on purpose instead of by accident. If a recipe works better after you break it, the bench wants to hear about it.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

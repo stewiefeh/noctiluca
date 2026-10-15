@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact : Build Slots, Bench Demos, The Bench : OSCILLA</title>
+  <meta name="description" content="Contact OSCILLA: request a build slot for the next batch, book a Friday bench demo in Berlin or Detroit, write to the bench about firmware or engineering, or reach a dealer near you.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact OSCILLA">
+  <meta property="og:description" content="Build slots, bench demos, and a bench that answers.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/contact.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/contact.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; CONTACT</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> CONTACT</p>
+        <h1>Write to the bench.</h1>
+        <p class="sec-lede mt-4">One address, read by the bench, answered in the order it arrives. Build slot requests are confirmed within two business days. Everything else gets a reply within one business day, which is a promise we have kept 99.4% of the time for four years and publish the misses in the changelog.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">01</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Build slots</span>
+        </div>
+        <div class="grid-12">
+          <div class="col-6 reveal-left">
+            <h2 class="sec-title" style="font-size:var(--step-3)">The queue is visible because hiding it is rude.</h2>
+            <p class="mb-4 text-mid">Batches run in groups of 120 and calibration happens per batch, so inventory arrives in waves. The current slot count updates the moment a batch closes. Nothing is charged until your unit ships, and a slot can be moved to the following batch without penalty, twice, no questions asked.</p>
+            <dl class="datalist">
+              <div><dt>Next batch</dt><dd>2027-01 / opens November 3, 2026</dd></div>
+              <div><dt>Slots remaining</dt><dd>37 of 120</dd></div>
+              <div><dt>Confirmation</dt><dd>Within two business days</dd></div>
+              <div><dt>Payment</dt><dd>Nothing until the unit ships</dd></div>
+            </dl>
+          </div>
+          <div class="col-6 reveal">
+            <form class="panel form-grid" data-validate novalidate>
+              <div class="field">
+                <label for="cf-name">Name</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required>
+                <span class="error-msg">A name is required.</span>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                <span class="error-msg">A valid email is required.</span>
+              </div>
+              <div class="field">
+                <label for="cf-topic">Topic</label>
+                <select id="cf-topic" name="topic" required>
+                  <option value="">Select one</option>
+                  <option>Build slot request</option>
+                  <option>Bench demo booking</option>
+                  <option>Firmware or engineering</option>
+                  <option>Press or partnership</option>
+                  <option>Something else</option>
+                </select>
+                <span class="error-msg">Pick a topic so it reaches the right bench.</span>
+              </div>
+              <div class="field">
+                <label for="cf-msg">Message</label>
+                <textarea id="cf-msg" name="message" required placeholder="Which module, which city, what you are building."></textarea>
+                <span class="field-hint">FIVE SENTENCES IS PLENTY. THE BENCH READS EVERYTHING.</span>
+                <span class="error-msg">A message is required.</span>
+              </div>
+              <button class="btn btn-solid" type="submit">Send to the bench <span class="btn-arrow">&rarr;</span></button>
+              <p class="form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">02</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">The studios</span>
+        </div>
+        <div class="grid-2 reveal">
+          <div class="panel ticks">
+            <p class="anno anno-amber mb-4">BERLIN / KREUZBERG</p>
+            <h3 class="mb-4">Design studio and lab</h3>
+            <p class="text-mid mb-4" style="font-size:var(--step--1)">Ohlauer Str. 24, 10999 Berlin, Germany. Open Monday to Friday, 09:00 to 17:00 CET. Bench demos on Fridays by appointment: two hours, one module, the good headphones.</p>
+            <div class="tag-row">
+              <span class="chip">BENCH DEMOS FRIDAY</span>
+              <span class="chip">CALIBRATION DROP-OFF</span>
+              <span class="chip">DEUTSCH / ENGLISH</span>
+            </div>
+          </div>
+          <div class="panel ticks">
+            <p class="anno anno-amber mb-4">DETROIT / CORKTOWN</p>
+            <h3 class="mb-4">Production and QC studio</h3>
+            <p class="text-mid mb-4" style="font-size:var(--step--1)">1400 Michigan Ave, Detroit, MI 48216, USA. Open Monday to Friday, 09:00 to 17:00 ET. Bench demos on Fridays by appointment, in a building that made tools for forty years before it made instruments.</p>
+            <div class="tag-row">
+              <span class="chip">BENCH DEMOS FRIDAY</span>
+              <span class="chip">WARRANTY SERVICE</span>
+              <span class="chip">ENGLISH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">03</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Direct lines</span>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="panel">
+            <p class="anno anno-amber mb-4">THE BENCH</p>
+            <h3 class="mb-4">Engineering and support</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">bench@oscilla.example<br><br>Read by R. Tanaka. Firmware, measurements, repair questions, schematics, and arguments about rounding conventions. This is the address that answers within one business day.</p>
+          </div>
+          <div class="panel">
+            <p class="anno anno-amber mb-4">THE FRONT</p>
+            <h3 class="mb-4">Slots, demos, and orders</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">front@oscilla.example<br><br>Build slot requests, Friday bench demo bookings, dealer introductions, and everything administrative. Confirmed within two business days.</p>
+          </div>
+          <div class="panel">
+            <p class="anno anno-amber mb-4">THE PRESS</p>
+            <h3 class="mb-4">Media and partnerships</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">press@oscilla.example<br><br>Loaners ship with a certificate, a schematic, and no embargo conditions. Review units are not free units; we ask for coverage only when you have something true to say either way.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="callout reveal">
+          Prefer to argue in person? The bench reads every message, and the two best counter-arguments received this year were about drift mode defaults and whether the warm-up LED should exist. Both authors got named in the changelog. Both were right, which is the part we find suspicious.
+        </div>
+      </div>
+    </section>
+  
+    <section class="section" id="hours">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">03</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Hours</span>
+        </div>
+        <div class="grid-2 reveal">
+          <dl class="datalist">
+            <div><dt>Berlin bench</dt><dd>Mon to Fri, 09:00 to 17:00 CET. Email answered same day, calls by appointment</dd></div>
+            <div><dt>Detroit bench</dt><dd>Tue to Sat, 10:00 to 18:00 ET. Walk-ins for service drop-off</dd></div>
+            <div><dt>Press</dt><dd>Tue and Thu interview slots, Berlin time</dd></div>
+            <div><dt>Holidays</dt><dd>German and US federal holidays respectively. The auto-reply says which one</dd></div>
+          </dl>
+          <div class="panel-inset">
+            <p class="anno anno-amber mb-4">THE REPLY PROMISE</p>
+            <p class="text-mid mb-4" style="font-size:var(--step--1)">Every inbound email to any studio address gets a reply from a person within one business day. The reply is either an answer, a question, or an honest "we do not know yet and here is when we will."</p>
+            <p class="text-mid" style="font-size:var(--step--1)">If you ever get an auto-reply that pretends to be a person, that is a bug and we want the screenshot.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

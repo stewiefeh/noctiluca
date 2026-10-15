@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSCILLA : Precision Instruments for Signal Architecture</title>
+  <meta name="description" content="OSCILLA builds modular synthesizer instruments in Berlin and Detroit. Analog cores, four-decimal tolerances, and firmware you can read. Explore the catalog.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OSCILLA : Precision Instruments for Signal Architecture">
+  <meta property="og:description" content="Modular synthesizer instruments engineered in Berlin and Detroit. Analog cores, measurable tolerances, readable firmware.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "OSCILLA Instruments",
+    "url": "https://oscilla-5oi.pages.dev/",
+    "description": "Modular synthesizer instruments engineered in Berlin and Detroit.",
+    "sameAs": []
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html" aria-current="page">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; BER &middot; DET</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main" class="load-wipe">
+
+    <!-- ================================================================
+         HERO. Live oscilloscope, interactive: pointer position bends
+         frequency and amplitude of the drawn signal.
+         ================================================================= -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="stagger">
+          <p class="sec-kicker">MODULAR INSTRUMENTS / EST. 2019 / BERLIN &middot; DETROIT</p>
+          <h1>Precision instruments for <span class="accent">signal</span> architecture.</h1>
+          <p class="hero-lede">We build the part of your studio that does not guess. Analog cores held to four-decimal tolerances, firmware you can read in one sitting, and panels machined from a single billet.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="modules.html">Explore the catalog <span class="btn-arrow">&rarr;</span></a>
+            <a class="btn" href="technology.html">Read the technology</a>
+          </div>
+          <dl class="hero-meta">
+            <div><dt>Tolerance held</dt><dd><b>&plusmn;0.02%</b></dd></div>
+            <div><dt>Modules shipped</dt><dd><b>41,300</b></dd></div>
+            <div><dt>Median build age</dt><dd><b>4.2 yrs</b></dd></div>
+            <div><dt>Firmware license</dt><dd><b>CERN-OHL-S</b></dd></div>
+          </dl>
+        </div>
+        <div class="scope-frame ticks" data-x>
+          <canvas data-scope data-wave="sum" data-harmonics="5" data-freq="1.1" role="img" aria-label="Animated oscilloscope trace of a summed harmonic waveform. Pointer movement changes frequency and amplitude."></canvas>
+          <div class="scope-hud">
+            <span>CH1 &middot; 5 HARM &middot; 48&nbsp;kHz</span>
+            <span class="live">SIGNAL LIVE</span>
+            <span>MOVE POINTER TO BEND</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TICKER. Technical readouts.
+         ================================================================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>VCO CORE DRIFT <b>0.0002%</b></span><span class="tick-sep">/</span>
+        <span>BATCH QC PASS RATE <b>99.7%</b></span><span class="tick-sep">/</span>
+        <span>FW 3.2.0 SHIPPED <b>OCT 2026</b></span><span class="tick-sep">/</span>
+        <span>WARRANTY <b>5 YEARS</b></span><span class="tick-sep">/</span>
+        <span>PANEL BILLET <b>6061-T6</b></span><span class="tick-sep">/</span>
+        <span>JACK CYCLES RATED <b>10,000</b></span><span class="tick-sep">/</span>
+        <span>SCHEMATICS <b>PUBLISHED</b></span><span class="tick-sep">/</span>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         01 / THE RACK. Interactive module explorer.
+         ================================================================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">01</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">The rack</span>
+        </div>
+        <h2 class="sec-title reveal">Every module earns its horsepower.</h2>
+        <p class="sec-lede reveal mb-8">Select a module to inspect it. The rack is navigable by keyboard: arrows move, Home and End jump. Each module below is a real instrument in the catalog, not a placeholder.</p>
+
+        <div class="rack-wrap reveal">
+          <div class="rack" role="listbox" aria-label="Module rack">
+            <button class="rack-row" role="option" aria-selected="true" data-detail='<p class="anno anno-amber mb-4">01 &middot; VOICE</p><h3>HELIOS-8</h3><p class="mb-4">Eight-voice polyphonic voice architecture. Two analog oscillators per voice with a discrete waveshaper between them, so the wavetables stay clean and the overtones stay analog. 42&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">8 voice</span><span class="chip chip-amber">42 HP</span><span class="chip">CV per voice</span></div><a class="tlink" href="helios-8.html">Full module page</a>'>
+              <span class="rk-idx">01</span>
+              <span class="rk-name">HELIOS-8<small>8-voice polyphonic voice architecture</small></span>
+              <span class="rk-hp">42 HP</span>
+              <span class="rk-led"></span>
+            </button>
+            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">02 &middot; PROCESSING</p><h3>TESSERA</h3><p class="mb-4">Granular sample processor with a spatial window engine. 2,048 grains of polyphony, stereo spread on a per-grain basis, and a scrub mode that treats the buffer as terrain. 18&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Granular</span><span class="chip chip-amber">18 HP</span><span class="chip">CV scrub</span></div><a class="tlink" href="tessera.html">Full module page</a>'>
+              <span class="rk-idx">02</span>
+              <span class="rk-name">TESSERA<small>Granular sample processor</small></span>
+              <span class="rk-hp">18 HP</span>
+              <span class="rk-led"></span>
+            </button>
+            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">03 &middot; PROCESSING</p><h3>KILN</h3><p class="mb-4">Discrete low-pass filter with a thermal drive stage. The drive transistor is heated deliberately: the response curve bends as it warms, and that bend is the instrument. 10&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Filter</span><span class="chip chip-amber">10 HP</span><span class="chip">Analog drive</span></div>'>
+              <span class="rk-idx">03</span>
+              <span class="rk-name">KILN<small>Discrete LP filter, thermal drive</small></span>
+              <span class="rk-hp">10 HP</span>
+              <span class="rk-led"></span>
+            </button>
+            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">04 &middot; MODULATION</p><h3>MERIDIAN</h3><p class="mb-4">Quad envelope generator with synchronized LFOs. Each channel can freewheel, sync to the bus clock, or be retriggered from its neighbor, so four envelopes can drift into phase musically. 14&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Envelope</span><span class="chip chip-amber">14 HP</span><span class="chip">4 LFO</span></div>'>
+              <span class="rk-idx">04</span>
+              <span class="rk-name">MERIDIAN<small>Quad envelope + synced LFOs</small></span>
+              <span class="rk-hp">14 HP</span>
+              <span class="rk-led"></span>
+            </button>
+            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">05 &middot; SEQUENCING</p><h3>ARRAY-16</h3><p class="mb-4">Sixteen-stage sequencer with per-stage ratchets, probability, and a skip engine that follows the musical beat instead of erasing it. Patterns live in eight banks of A/B. 26&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Sequencer</span><span class="chip chip-amber">26 HP</span><span class="chip">8 banks</span></div>'>
+              <span class="rk-idx">05</span>
+              <span class="rk-name">ARRAY-16<small>16-stage sequencer, probability engine</small></span>
+              <span class="rk-hp">26 HP</span>
+              <span class="rk-led"></span>
+            </button>
+            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">06 &middot; PROCESSING</p><h3>FLUX CORE</h3><p class="mb-4">Stereo multi-effect with a normalized feedback routing matrix. Delay, diffuse, and foldback live on one page, and any send can be patched back into any return. 16&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Effects</span><span class="chip chip-amber">16 HP</span><span class="chip">Feedback matrix</span></div>'>
+              <span class="rk-idx">06</span>
+              <span class="rk-name">FLUX CORE<small>Stereo effects, feedback matrix</small></span>
+              <span class="rk-hp">16 HP</span>
+              <span class="rk-led"></span>
+            </button>
+            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">07 &middot; UTILITY</p><h3>PHANTOM GRID</h3><p class="mb-4">Four-channel clock, divider, and gate processor. Swing is continuous from 50 to 75 percent, and each output can be remapped live without stopping the transport. 8&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Clock</span><span class="chip chip-amber">8 HP</span><span class="chip">Gate logic</span></div>'>
+              <span class="rk-idx">07</span>
+              <span class="rk-name">PHANTOM GRID<small>Quad clock / divider / gate logic</small></span>
+              <span class="rk-hp">8 HP</span>
+              <span class="rk-led"></span>
+            </button>
+            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">08 &middot; UTILITY</p><h3>OBSIDIAN MIX</h3><p class="mb-4">Six-channel mixer with per-channel drive and a performance mute group. Headroom is measured and published, not marketed: every channel clips at the same point, every time. 12&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Mixer</span><span class="chip chip-amber">12 HP</span><span class="chip">Per-channel drive</span></div>'>
+              <span class="rk-idx">08</span>
+              <span class="rk-name">OBSIDIAN MIX<small>6-channel mixer, measured headroom</small></span>
+              <span class="rk-hp">12 HP</span>
+              <span class="rk-led"></span>
+            </button>
+          </div>
+          <div class="rack-detail panel-inset swap" aria-live="polite"></div>
+        </div>
+        <p class="rack-hint">NAVIGATE WITH <kbd>&uarr;</kbd> <kbd>&darr;</kbd> &middot; HOME / END TO JUMP &middot; ENTER OPENS THE MODULE</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02 / ENGINEERING. Bento architecture cells.
+         ================================================================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">02</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Architecture</span>
+        </div>
+        <h2 class="sec-title reveal">Four decisions that define the instruments.</h2>
+        <p class="sec-lede reveal mb-8">Everything in the catalog follows from these. They are written down here so you can argue with them.</p>
+
+        <div class="bento reveal">
+          <div class="col-7">
+            <p class="anno anno-amber mb-4">A / ANALOG FIRST</p>
+            <h3 class="mb-4">The core is analog. The computer stays in its lane.</h3>
+            <p class="text-mid">Every voice, filter, and envelope in the catalog is analog end to end. Digital blocks exist where they are genuinely better: the sequencer's memory, TESSERA's granular engine, the calibration system. We publish which is which. A module page that hides its architecture is a module we would not buy.</p>
+          </div>
+          <div class="col-5">
+            <p class="anno anno-amber mb-4">B / MEASURED, NOT MARKETED</p>
+            <h3 class="mb-4">Specs carry four decimals.</h3>
+            <p class="text-mid">Headroom, drift, crosstalk, and jack cycle counts are measured on the production line and printed on the spec sheet, per batch. The numbers move a little between batches. That is honest, and it is the point.</p>
+          </div>
+          <div class="col-5">
+            <p class="anno anno-amber mb-4">C / FIRMWARE IS YOURS</p>
+            <h3 class="mb-4">Every line of firmware is published.</h3>
+            <p class="text-mid">Under CERN-OHL-S. If the sequencer does something you do not like, the fix is in your hands, and the hardware accepts signed community builds. Two features in the current firmware were contributed by users and shipped unmodified.</p>
+          </div>
+          <div class="col-7">
+            <p class="anno anno-amber mb-4">D / REPAIR IS DESIGN</p>
+            <h3 class="mb-4">The instrument is built to be opened.</h3>
+            <p class="text-mid">Panel screws, not glue. Socketed ICs, labeled harnesses, and a service manual with board-level diagrams for every module. The median age of an OSCILLA instrument in the field is 4.2 years and 96% of them still work. Repairability is why.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 / MEASUREMENTS. Count-up stats.
+         ================================================================= -->
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="stat-row reveal">
+          <div class="stat-block">
+            <span class="stat-num" data-count="41.3">0</span><span class="stat-num unit">k</span>
+            <span class="stat-label">Modules shipped since 2019</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-num" data-count="99.7">0</span><span class="stat-num unit">%</span>
+            <span class="stat-label">Batch QC pass rate, trailing 12 months</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-num" data-count="0.02">0</span><span class="stat-num unit">%</span>
+            <span class="stat-label">Worst-case tuning tolerance held</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-num" data-count="96">0</span><span class="stat-num unit">%</span>
+            <span class="stat-label">Field instruments still in service</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04 / PHILOSOPHY
+         ================================================================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">03</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Position</span>
+        </div>
+        <div class="grid-12">
+          <div class="col-7 reveal-left">
+            <h2 class="sec-title">The machine is the instrument. The manual is part of the sound.</h2>
+            <p class="measure mb-4">Most gear is designed to disappear. It hides its architecture behind presets and pretends the signal path is magic. We think that is backwards. When you can see the signal path, you can play it. A patch stops being a preset and starts being an argument you are having with physics.</p>
+            <p class="measure mb-4">So every OSCILLA panel is a drawing first: the blocks are where the signal actually flows, the annotations are the real values, and the silkscreen says what the circuit does instead of what marketing wishes it did. If a knob position surprises you, the silkscreen has already explained why.</p>
+            <p class="measure">This costs us velocity. A panel revision takes weeks of drafting before a single board is cut. It buys us instruments that people still understand a decade later, which is the only kind we are interested in making.</p>
+          </div>
+          <div class="col-5 reveal">
+            <div class="panel ticks">
+              <p class="anno mb-4">PRINCIPLE / 01</p>
+              <p class="pull" style="border:none;padding:0;margin:0 0 var(--s-5) 0">An instrument you can read is an instrument you can repair, modify, and outlive.</p>
+              <p class="anno mb-4">PRINCIPLE / 02</p>
+              <p class="mb-4" style="font-size:var(--step--1);color:var(--ink-mid)">Publish the measurements. Let the numbers argue.</p>
+              <p class="anno mb-4">PRINCIPLE / 03</p>
+              <p class="mb-4" style="font-size:var(--step--1);color:var(--ink-mid)">If a feature needs a manual to discover, it is not a feature yet.</p>
+              <p class="anno">PRINCIPLE / 04</p>
+              <p style="font-size:var(--step--1);color:var(--ink-mid)">Drift is not a defect. It is a voice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05 / FROM THE LAB
+         ================================================================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">04</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">From the lab</span>
+        </div>
+        <div class="post-list reveal">
+          <a class="post-row" href="lab-drift.html">
+            <time datetime="2026-09-30">2026-09-30</time>
+            <div>
+              <h3>Field notes on drift</h3>
+              <p>Why our oscillators are allowed to be 0.02% wrong, and what that wrongness does to a pad sound that perfect tuning cannot.</p>
+            </div>
+            <span class="post-arrow">&rarr;</span>
+          </a>
+          <a class="post-row" href="lab.html">
+            <time datetime="2026-08-14">2026-08-14</time>
+            <div>
+              <h3>Tolerance stacks and the myth of the golden unit</h3>
+              <p>How a four-decimal spec becomes a pile of parts that actually meets it, and why the last 0.01% costs more than everything before it.</p>
+            </div>
+            <span class="post-arrow">&rarr;</span>
+          </a>
+          <a class="post-row" href="lab.html">
+            <time datetime="2026-06-02">2026-06-02</time>
+            <div>
+              <h3>Thermal drive, explained by a blowtorch</h3>
+              <p>The KILN story: a filter stage we kept overheating on purpose until it became the product.</p>
+            </div>
+            <span class="post-arrow">&rarr;</span>
+          </a>
+        </div>
+        <div class="mt-6 reveal">
+          <a class="tlink" href="lab.html">All lab notes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06 / CTA
+         ================================================================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="panel ticks reveal center" style="padding-block:var(--s-8)">
+          <p class="sec-kicker mb-4">NEXT BUILD SLOT / JANUARY 2027</p>
+          <h2 style="font-size:var(--step-4);max-width:22ch;margin-inline:auto">Buy once. Measure forever.</h2>
+          <p class="sec-lede" style="margin-inline:auto;margin-top:var(--s-4)">The catalog is small on purpose. Request access to the next production run, or book a bench demo at either studio.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a class="btn btn-solid" href="contact.html">Request access <span class="btn-arrow">&rarr;</span></a>
+            <a class="btn" href="modules.html">Browse modules</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">08</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Field reports</span>
+        </div>
+        <div class="grid-3 reveal">
+          <figure class="quote-card">
+            <blockquote>"Batch 2026-06, serial 0614. Nine months of touring and the tuning error on the certificate is still the number I measure at soundcheck. That has never been true of anything else in my rack."</blockquote>
+            <figcaption>D. OKAFOR / TOURING / WROTE TO FRONT@ 2026-09-12</figcaption>
+          </figure>
+          <figure class="quote-card">
+            <blockquote>"I bought TESSERA for the buffer and stayed for the firmware. The release notes are better reading than most magazines I subscribe to, which is a strange thing to type about a grain sampler."</blockquote>
+            <figcaption>M. HALVORSEN / OSLO / FORUM POST, QUOTED WITH PERMISSION</figcaption>
+          </figure>
+          <figure class="quote-card">
+            <blockquote>"Sent a KILN in with a scratch I caused. Came back with the scratch fixed, free of charge, and a repair note that was kinder about my screwdriver technique than it needed to be."</blockquote>
+            <figcaption>R. TANAKA / BERLIN / REPAIR TICKET 26-1147</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" style="max-width:56rem">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">09</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Asked often</span>
+        </div>
+        <details class="faq-item reveal" id="faq-first-batch">
+          <summary>Which module should I buy first?</summary>
+          <div class="faq-body">
+            <p>HELIOS-8, PHANTOM GRID, and OBSIDIAN MIX, in that order, if you are starting from an empty case. The full reasoning is on the <a href="modules.html">catalog page</a>, under "buying without a guru."</p>
+          </div>
+        </details>
+        <details class="faq-item reveal" id="faq-faith">
+          <summary>Do the batch measurements actually matter to how a module sounds?</summary>
+          <div class="faq-body">
+            <p>Some of them, some of the time, to some ears. The drift note in the <a href="lab.html">lab</a> covers what nine engineers heard blind and what they did not. What the measurements always matter to is repair, resale, and trust, which are also part of how an instrument sounds to the person paying for it.</p>
+          </div>
+        </details>
+        <details class="faq-item reveal" id="faq-direct">
+          <summary>Why can I not order directly from this site?</summary>
+          <div class="faq-body">
+            <p>Because the shops in our <a href="dealers.html">dealer network</a> answer questions, keep demo racks, and accept warranty returns, and those services are worth more to you than the margin we would keep by cutting them out. Identical prices everywhere, so choosing the dealer costs you nothing.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">10</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">The ledger</span>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <caption>EVERY CLAIM ON THIS SITE, AND WHERE IT IS PROVEN</caption>
+            <thead>
+              <tr><th scope="col">Claim</th><th scope="col">Where it is proven</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tuning within 0.02%</td><td><a href="lab-tolerance.html">Tolerance stack note</a>, <a href="technology.html">QC record</a>, per-batch certificates</td></tr>
+              <tr><td>Drift you can hear is a choice</td><td><a href="lab-drift.html">Blind listening study</a>, nine engineers, four studios</td></tr>
+              <tr><td>Jacks last 10,000 cycles</td><td>Sample lot verification, added to the rig log format in <a href="changelog.html">3.2.0</a></td></tr>
+              <tr><td>99.7% first-pass QC</td><td><a href="technology.html">Batch record</a>, 24 batches, cumulative</td></tr>
+              <tr><td>Warranty is five years</td><td><a href="warranty.html">The warranty page is the warranty</a></td></tr>
+              <tr><td>Firmware is open</td><td><a href="technology.html">License section</a>, full history public</td></tr>
+              <tr><td>Prices identical everywhere</td><td><a href="dealers.html">Dealer terms</a>, identical margins</td></tr>
+              <tr><td>Batch dates are real</td><td><a href="batch.html">Printed schedule</a>, one quarter ahead</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">11</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Go deeper</span>
+        </div>
+        <div class="grid-4 reveal">
+          <a class="panel res-card" href="docs.html">
+            <p class="anno anno-amber mb-4">FIRST HOUR</p>
+            <h3 class="mb-4">Getting started</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Unboxing, mounting, power, and the first patch for every module, with the two mistakes that cause most support emails pre-solved.</p>
+          </a>
+          <a class="panel res-card" href="batch.html">
+            <p class="anno anno-amber mb-4">SCHEDULE</p>
+            <h3 class="mb-4">The batch system</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Why we build in numbers, the printed schedule a quarter ahead, and how a reservation works. It costs nothing and commits you to nothing.</p>
+          </a>
+          <a class="panel res-card" href="recipes.html">
+            <p class="anno anno-amber mb-4">BENCH NOTES</p>
+            <h3 class="mb-4">Patch recipes</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Starting points, not presets. Fourteen documented patches with signal paths, settings, and the reason each one works.</p>
+          </a>
+          <a class="panel res-card" href="glossary.html">
+            <p class="anno anno-amber mb-4">LANGUAGE</p>
+            <h3 class="mb-4">The glossary</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Plain-language definitions of every term on this site, written so nobody has to pretend they already knew.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+  <script src="assets/js/scope.js?v=1.0.1" defer></script>
+</body>
+</html>

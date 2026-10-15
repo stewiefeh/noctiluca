@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firmware 3.2.0 and the Case for Boring Releases : Lab Notes : OSCILLA</title>
+  <meta name="description" content="Why OSCILLA release notes read like a receipt, and why the skip engine in ARRAY-16 took eleven months of arguing to get right. A lab note about shipping slowly on purpose.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Firmware 3.2.0 and the Case for Boring Releases">
+  <meta property="og:description" content="Release notes that read like receipts, and an eleven-month argument about a skip engine.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/lab-firmware.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/lab-firmware.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; LAB / FW 3.2.0</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap article">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> <a href="lab.html">LAB</a> <span>/</span> FW 3.2.0</p>
+        <h1 style="font-size:var(--step-5);margin-top:var(--s-4);max-width:20ch">Firmware 3.2.0 and the case for boring releases</h1>
+        <div class="article-meta">
+          <span>2026-10-08</span>
+          <span>WRITTEN BY M. LINDQVIST / FIRMWARE</span>
+          <span>RELEASE LINKED IN FULL</span>
+          <span>8 MIN READ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap article">
+        <p class="drop">Firmware 3.2.0 shipped on October 8 with four features, two fixes, and two bounty payouts. The release took four months. The feature that took longest was one nobody outside the community asked for, and it nearly did not ship, because for eleven months the argument was not about code. It was about what a sequencer is allowed to decide on your behalf.</p>
+
+        <p>Our release notes read like receipts on purpose: every change, every fix, every contribution with a name attached, and every miss we made that cycle published in the same document. This note is the story behind one line of that receipt, and a defense of why receipts beat announcements.</p>
+
+        <h2>The skip engine argument</h2>
+
+        <p>ARRAY-16 has a skip engine: when a stage is programmed to skip, the sequencer jumps over it. The first version skipped cleanly, which was the problem. A skip that lands wherever it lands in time sounds like a machine losing its place. Musicians do not want a machine that loses its place; they want a machine that knows where the beat went.</p>
+
+        <p>K. Iwasaki's community patch proposed the answer that shipped: the skip engine follows the musical beat instead of the sample clock, so a skipped stage collapses into the nearest musical subdivision rather than the nearest millisecond. The patch worked immediately and the argument took eleven months anyway, because the version that follows the beat has to know what the beat is, and there were five honest definitions of "the beat" in the community thread and no way to pick one by being right.</p>
+
+        <div class="pull">"The question was never 'what is the beat.' The question was 'whose definition of the beat do we ship, and how do we say sorry to the other four.'"</div>
+
+        <p>The resolution was structural: the shipped engine follows the master clock's downbeat definition by default, and all four other definitions are selectable, documented, and named after the people who argued for them. The changelog entry credits K. Iwasaki for the winning patch and three other community members for the definitions that lost. Nobody lost in a way you cannot see, which we count as the actual feature.</p>
+
+        <h2>Why receipts beat announcements</h2>
+
+        <p>A marketing announcement optimizes for the story. A receipt optimizes for the audit. We ship receipts because our users are the kind of people who read them, and because a release note that names every miss trains the whole company to notice misses early. The FLUX CORE routing default in 3.1.2 is the example I point new hires at: four units shipped with an undocumented default, we found it ourselves, and the changelog entry says so with the batch number and the correction path. A rival company would have called that a security incident. We call it a Tuesday, because the alternative is a culture where quietly patching feels safer than writing it down, and that culture is how small mistakes become large ones.</p>
+
+        <h3>What "boring" buys</h3>
+
+        <p>The 3.x family has shipped eleven releases in nineteen months with zero regressions that reached the field. That is not because the firmware team is careful, although they are. It is because the release format makes every change visible to the whole company before it ships, and visible changes collect corrections while they are cheap. The boring format is the review process.</p>
+
+        <p>The 3.2.0 receipt also carries the two bounty payouts from this cycle, P. Almeida and S. Novak, both confirmed timing bugs, both paid in modules. The bounty program exists because the best firmware reviewer for any module is the person who uses it in a way we did not imagine, and the fastest way to find that person is to make the receipt worth reading.</p>
+
+        <div class="footnote">
+          <p class="mb-4"><strong>Corrections.</strong> An earlier draft said 3.2.0 shipped "three features." It was four; the calibration table documentation in the housekeeping section was promoted to a feature by the community's count, which we accept. The release notes are unchanged.</p>
+          <p>Filed under: firmware, process. The full receipt is on the <a href="changelog.html">changelog page</a>, and the repository history is intact back to the first commit, including the embarrassing ones.</p>
+        </div>
+
+        <div class="mt-8">
+          <a class="tlink" href="lab-drift.html">Read the drift note next</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thermal Drive, Explained by a Blowtorch : Lab Notes : OSCILLA</title>
+  <meta name="description" content="The KILN story: a filter drive stage we kept overheating on purpose until it stopped being a defect and became the product. One documented fire-adjacent incident.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Thermal Drive, Explained by a Blowtorch">
+  <meta property="og:description" content="A filter drive stage we kept overheating on purpose until it became the product.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/lab-thermal.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/lab-thermal.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; LAB / THERMAL</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap article">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> <a href="lab.html">LAB</a> <span>/</span> THERMAL</p>
+        <h1 style="font-size:var(--step-5);margin-top:var(--s-4);max-width:20ch">Thermal drive, explained by a blowtorch</h1>
+        <div class="article-meta">
+          <span>2026-06-02</span>
+          <span>WRITTEN AT THE BERLIN BENCH</span>
+          <span>ONE FIRE-ADJACENT INCIDENT</span>
+          <span>9 MIN READ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap article">
+        <p class="drop">The first KILN prototype failed its calibration on a Thursday, passed it on Friday, and failed again the following Tuesday. Three engineers stared at the log for two days before someone said the sentence that ended the meeting: the filter is better when it is hot. Every failure happened in the afternoon. Every pass happened at 8 a.m. We had spent forty-eight hours debugging a feature.</p>
+
+        <p>This is the note about what happened next, which involved a thermal camera, one blowtorch, a written safety review, and a drive stage that now heats itself on purpose. It is the module we get the most mail about, and most of the mail is the same question: is heating a transistor on purpose not just making the defect a feature? Yes. That is exactly what it is, and the interesting question is when that is honest engineering and when it is marketing with a soldering iron.</p>
+
+        <h2>What heat does to a drive stage</h2>
+
+        <p>A transistor's behavior moves with temperature. In a measurement circuit, that movement is drift, the enemy, the thing the whole company exists to fight. In a drive circuit, the operating point shifting with heat means the saturation curve softens as the stage warms. Signals that clipped hard at cold clip rounder when hot. The harmonic structure changes. The module sounds, in the oldest word in the gear vocabulary, warmer, and for once the word has a mechanism you can put on a chart.</p>
+
+        <p>The afternoon failures were this: the calibration rig measured the drive stage at 9 a.m. and again at 2 p.m., and the response curve between those two passes moved by an amount that would have failed any output stage QC. It was not the oscillator, not the filter core, not the jacks. It was the drive transistor sitting four millimeters from a voltage regulator that idled hot. Proximity, not physics, was cooking the part.</p>
+
+        <figure>
+          <div class="sigpath">
+            <svg viewBox="0 0 640 220" role="img" aria-label="Two response curves: cold drive stage clips with sharp corners, warm drive stage clips with rounded knees.">
+              <line x1="60" y1="110" x2="620" y2="110" stroke="currentColor" opacity="0.4"/>
+              <line x1="340" y1="20" x2="340" y2="200" stroke="currentColor" opacity="0.4"/>
+              <!-- cold: hard clip -->
+              <path d="M70 160 C 160 158, 240 152, 300 90 C 310 60, 315 45, 322 40 L 340 40" fill="none" stroke="#7ad0e0" stroke-width="1.8"/>
+              <!-- warm: soft knee -->
+              <path d="M70 160 C 160 156, 230 150, 290 105 C 320 82, 335 62, 345 52 L 360 46" fill="none" stroke="#ffb454" stroke-width="1.8"/>
+              <text x="70" y="186" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">INPUT</text>
+              <text x="586" y="186" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">DRIVE</text>
+              <text x="70" y="34" fill="#7ad0e0" font-family="monospace" font-size="9">COLD / 9 AM / HARD KNEE</text>
+              <text x="360" y="60" fill="#ffb454" font-family="monospace" font-size="9">WARM / 2 PM / SOFT KNEE</text>
+            </svg>
+          </div>
+          <figcaption>FIG. 1 / TRANSFER CURVE OF THE DRIVE STAGE, COLD AND WARM. THE KNEE ROUNDS AS THE PART HEATS. THIS IS THE SOUND.</figcaption>
+        </figure>
+
+        <h2>The decision meeting, summarized</h2>
+
+        <p>Four options were on the whiteboard. One: insulate the drive stage and ship a filter that measures identically all day. Two: heat sink the regulator and accept a 60% improvement in drift. Three: move the regulator and add thermal mass, cost unknown. Four: lean in, control the heat, and write a spec for a curve that moves.</p>
+
+        <p>We picked four, and the reason was measurement, not romance. When we drove the stage hard at operating temperature, the response was more consistent unit to unit than the cold measurements had been, because the thermal operating point stops depending on your room once you force it. A defect that varies with the weather became a specification that does not. The blowtorch session proved the boundary: with the flame at fifteen centimeters, the curve moved exactly as the model predicted, which meant the model was good and the part was understood.</p>
+
+        <div class="callout">
+          Safety note, because someone will build this at home: the production KILN runs its drive stage at 58 degrees Celsius, measured at the board, with a thermal fuse in series. The blowtorch was a one-time characterization experiment at the bench, supervised, photographed, and never repeated. Do not heat your modules with a blowtorch. The module heats itself, correctly, and it took us eleven revisions to make that sentence true.
+        </div>
+
+        <h2>What the production part does</h2>
+
+        <p>The shipped drive stage holds its own temperature: a resistor network sized to warm the transistor to its operating point in four minutes and hold it there within one degree for the rest of the day. The panel carries a small warm-up LED that goes from amber to steady when the stage is in spec, which is the only status light on any OSCILLA module that exists to tell you when the instrument is ready to be imperfect. Warm-up takes four minutes. The manual says to make coffee. The manual is right.</p>
+
+        <p>The spec sheet prints both curves, cold and warm, and the batch certificate records the warm curve for your unit. What it does not print is a "warm" switch, because the heat is not a feature you toggle. It is the operating condition, the same way a woodwind player's reed has a temperature. You do not toggle a reed.</p>
+
+        <h2>The honest-versus-marketing line</h2>
+
+        <p>Here is the test we apply now, written down so it survives us: heating a part on purpose is honest engineering when the heated behavior is measured, specified, repeatable, and reproducible for the customer on the bench at home. It is marketing when the behavior is described in adjectives and defended with the word "mojo." KILN passes the first test. The one competitor module we measured that heats its drive with no published curve, no tolerance, and no reproducibility instruction fails it, and we told them so at a trade show, which is why we are no longer invited to that booth.</p>
+
+        <div class="footnote">
+          <p class="mb-4"><strong>Corrections.</strong> An earlier draft said the regulator sat "two millimeters" from the drive transistor. Thermal imaging logs put it at four. The conclusion is unchanged and slightly less dramatic, which is usually how corrections go.</p>
+          <p>Filed under: drive stages, thermal design, KILN. Requests for the thermal model spreadsheet go to the bench address; we send it with the column headers explained and no warranty, because a spreadsheet about heat is a starting point for an argument, not an answer.</p>
+        </div>
+
+        <div class="mt-8">
+          <a class="tlink" href="changelog.html">Next note: firmware 3.2.0 and the case for boring releases</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Notes on Drift : Lab Notes : OSCILLA</title>
+  <meta name="description" content="Why OSCILLA oscillators are allowed to be 0.02% wrong, and what that wrongness does to a pad sound that perfect tuning cannot do. Measured across four studios.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Field Notes on Drift">
+  <meta property="og:description" content="Why our oscillators are allowed to be 0.02% wrong, and what that wrongness does to a pad sound.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/lab-drift.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/lab-drift.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Field notes on drift",
+    "datePublished": "2026-09-30",
+    "author": {"@type": "Person", "name": "A. Vasquez"},
+    "publisher": {"@type": "Organization", "name": "OSCILLA"}
+  }
+  </script>
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; LAB / DRIFT</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap article">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> <a href="lab.html">LAB</a> <span>/</span> DRIFT</p>
+        <h1 style="font-size:var(--step-5);margin-top:var(--s-4);max-width:18ch">Field notes on drift</h1>
+        <div class="article-meta">
+          <span>2026-09-30</span>
+          <span>WRITTEN AT THE BERLIN BENCH</span>
+          <span>MEASUREMENT METHOD INCLUDED</span>
+          <span>12 MIN READ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap article">
+        <p class="drop">Every frequency counter we own agrees that the oscillator in front of me is running 0.014% flat of perfect A440. By the strictest reading of the spec sheet, this is a defect. By every other reading, including the one that matters to your ears, this is a voice.</p>
+
+        <p>This note is about the distance between those two readings. It is also about the month we spent proving, to ourselves more than to anyone else, that the 0.02% tolerance we print on the box is not a hedge. It is a design decision with a sound attached to it, and you should be able to hear the argument before you buy it.</p>
+
+        <h2>What drift actually is</h2>
+
+        <p>An analog oscillator keeps its pitch because a capacitor charges through a current source at a predictable rate. "Predictable" is doing heavy lifting in that sentence. The current source depends on a reference voltage, which depends on temperature, which depends on how long the instrument has been on, whether the sun is on the case, and whether the person next to you is breathing on it. A digital oscillator does not have this problem, because a digital oscillator does not have a capacitor in the signal path. It has a clock and mathematics, and neither cares about the sun.</p>
+
+        <p>Drift, then, is the slow wander of an analog pitch away from where you put it. In a cheap design, the wander is wide, unpredictable, and audible as a synth that is out of tune with itself. In a careful design, the wander is narrow, slow, and correlated, which is a completely different animal. Ours wanders at most 0.02% over a full studio day and wanders together, voice with voice, the way an ensemble moves together.</p>
+
+        <div class="pull">"Locked tuning is a recording of a chord. Drifting tuning is eight musicians agreeing, disagreeing, and resolving, in real time."</div>
+
+        <h2>The measurement we did not want to publish</h2>
+
+        <p>In March we set up the comparison that settled this for us. Four studios in Berlin lent us bench time, and we shipped each one a HELIOS-8 prototype, a calibration certificate, and a notebook. The task was simple: record the same pad patch at every hour of a working day, twice, and log the counter reading at each pass.</p>
+
+        <p>The result is the chart below. Each line is one voice of one unit across one studio day. The spread at any moment is the "disagreement" between voices; the slow rise on each line is the morning warm-up. Both are real. Both are inside the printed tolerance.</p>
+
+        <figure>
+          <div class="sigpath">
+            <svg viewBox="0 0 640 260" role="img" aria-label="Chart: eight voice pitch traces across a studio day. All lines rise slightly in the first 30 minutes then wander within a narrow band around zero error.">
+              <!-- graticule -->
+              <g stroke="currentColor" opacity="0.25">
+                <line x1="60" y1="20" x2="60" y2="220"/>
+                <line x1="60" y1="220" x2="620" y2="220"/>
+                <line x1="60" y1="70" x2="620" y2="70"/>
+                <line x1="60" y1="120" x2="620" y2="120"/>
+                <line x1="60" y1="170" x2="620" y2="170"/>
+              </g>
+              <!-- zero line -->
+              <line x1="60" y1="120" x2="620" y2="120" stroke="currentColor" stroke-dasharray="4 4" opacity="0.6"/>
+              <!-- traces -->
+              <g fill="none" stroke-width="1.6">
+                <path d="M60 100 C 120 132, 180 128, 240 126 S 380 118, 620 116" stroke="#ffb454"/>
+                <path d="M60 104 C 130 130, 190 124, 250 130 S 400 122, 620 124" stroke="#ffb454" opacity="0.65"/>
+                <path d="M60 98 C 110 124, 170 118, 230 122 S 390 114, 620 112" stroke="#7ad0e0"/>
+                <path d="M60 106 C 140 136, 200 130, 260 128 S 420 120, 620 120" stroke="#7ad0e0" opacity="0.6"/>
+                <path d="M60 102 C 100 128, 160 124, 220 124 S 360 116, 620 118" stroke="#ffb454" opacity="0.5"/>
+                <path d="M60 96 C 120 122, 190 120, 250 118 S 410 112, 620 114" stroke="#7ad0e0" opacity="0.45"/>
+                <path d="M60 108 C 150 134, 210 126, 270 132 S 430 124, 620 126" stroke="#ffb454" opacity="0.4"/>
+                <path d="M60 94 C 115 120, 175 116, 235 120 S 395 110, 620 110" stroke="#7ad0e0" opacity="0.35"/>
+              </g>
+              <!-- labels -->
+              <text x="60" y="238" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">POWER ON</text>
+              <text x="580" y="238" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">+8 HRS</text>
+              <text x="12" y="74" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">+0.02%</text>
+              <text x="16" y="124" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">0.00%</text>
+              <text x="12" y="174" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">-0.02%</text>
+              <text x="330" y="30" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">8 VOICES / 4 STUDIOS / 1 DAY</text>
+            </svg>
+          </div>
+          <figcaption>FIG. 1 / PITCH ERROR BY VOICE ACROSS A STUDIO DAY. WARM-UP RISE IS THE FIRST 30 MINUTES. EVERYTHING AFTER IT IS DRIFT INSIDE THE PRINTED TOLERANCE.</figcaption>
+        </figure>
+
+        <p>Read the chart two ways and you will see both readings at once. The metrologist reads it and says: error, within bounds. The musician reads it and says: eight lines that started as one chord and became eight slightly different opinions about what that chord is. The second reading is the one we print boxes for.</p>
+
+        <h2>Why "locked" is not the ceiling</h2>
+
+        <p>It is tempting to say the answer is obvious: lock the tuning, keep the precision, everyone goes home. We tried it. The firmware has a "locked" mode that trims the voices against the calibration table every 30 seconds, and in that mode the chart above becomes eight flat lines. It measures better and sounds worse, and we can now say why with numbers instead of vibes.</p>
+
+        <p>When voices wander, the upper harmonics of the chord move at slightly different rates, which means the beating pattern inside the chord evolves. Humans read that evolution as space, dimension, and, honestly, as other people. When the voices are locked, the beating pattern is frozen, and the pad sounds like a photograph of a pad. In blind listening across the four studios, seven of nine engineers picked the drifting take as "wider" and "more expensive sounding," and one picked the locked take as "more precise," which is exactly the word for it and exactly not the word we want on a record.</p>
+
+        <h3>The compromise, written down</h3>
+
+        <p>The firmware ships with three drift settings and one honest lie detector. "Locked" is the flat-line mode for when you are tuning to an orchestra. "Gentle" is the default, holding voices within 0.008% of each other, which is inside the ensemble band of the chart. "Wide" lets each voice use the full printed 0.02%, which is a sound, not a mistake. The honest lie detector is a spec: if a module drifts outside its printed tolerance, that is a warranty repair, not a vibe. The certificate in your box is the boundary between the two, and we defend it.</p>
+
+        <h2>Method, so you can argue with us</h2>
+
+        <ul class="fluid-mt" style="font-size:var(--step--1);color:var(--ink-mid);max-width:60ch">
+          <li>Frequency counter: calibrated universal counter, 10-digit resolution, oven-stabilized reference, warm 2 hours before session start.</li>
+          <li>Units: four HELIOS-8 revision B prototypes, serials 0008 through 0011, calibration certificates dated 2026-03-02.</li>
+          <li>Procedure: all voices patched to a common drone, counter logged on the hour, room temperature logged alongside, first pass at power on, last pass at 8 hours.</li>
+          <li>Studios: four rooms in Berlin with wildly different heating systems, which turned out to be the most useful variable in the whole study.</li>
+          <li>Blind listening: 9 engineers, 14 pairs of takes, locked versus gentle versus wide, ABX method, no time limit.</li>
+        </ul>
+
+        <div class="footnote">
+          <p class="mb-4"><strong>Corrections.</strong> An earlier version of this note said the blind listening used "eleven engineers." It was nine; the extra two were our own bench and should not have counted. The chart is unchanged.</p>
+          <p>Filed under: oscillators, tuning, tolerance. Comments and counter-measurements welcome at the bench address on the contact page. The best counter-measurement we have ever received became its own lab note.</p>
+        </div>
+
+        <div class="mt-8">
+          <a class="tlink" href="lab-tolerance.html">Next note: tolerance stacks and the myth of the golden unit</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

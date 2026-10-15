@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HELIOS-8 : 8-Voice Polyphonic Voice Architecture : OSCILLA</title>
+  <meta name="description" content="HELIOS-8 is OSCILLA's flagship: eight voices of analog synthesis in 42 HP. Two analog oscillators per voice, a discrete waveshaper, per-voice CV over everything, and a published spec sheet measured per batch.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="HELIOS-8 : 8-Voice Polyphonic Voice Architecture">
+  <meta property="og:description" content="Eight voices of analog synthesis in 42 HP. Two analog oscillators per voice, discrete waveshaper, per-voice CV.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/helios-8.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/helios-8.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "HELIOS-8",
+    "description": "Eight-voice analog synthesizer module with per-batch calibration certificate, 42 HP, open firmware.",
+    "brand": {"@type": "Brand", "name": "OSCILLA"},
+    "offers": {"@type": "Offer", "price": "1290.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
+    "additionalProperty": [
+      {"@type": "PropertyValue", "name": "Width", "value": "42 HP"},
+      {"@type": "PropertyValue", "name": "Power", "value": "+12V 340mA / -12V 310mA"},
+      {"@type": "PropertyValue", "name": "Tuning tolerance", "value": "0.02% per batch"}
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html" aria-current="page">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; HELIOS-8</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+
+    <section class="product-hero">
+      <div class="wrap">
+        <div class="stagger">
+          <p class="crumbs anno"><a href="index.html">INDEX</a> / <a href="modules.html">MODULES</a> / HELIOS-8</p>
+          <h1>HELIOS-8</h1>
+          <p class="product-sub">Eight voices of analog synthesis in 42 HP. Two oscillators per voice, a discrete waveshaper between them, and per-voice control voltage over everything that matters.</p>
+          <div class="product-buy">
+            <span class="product-price">$1,290<small>SCHEMATICS + FW SOURCE INCLUDED</small></span>
+            <a class="btn btn-solid" href="contact.html">Request a build slot <span class="btn-arrow">&rarr;</span></a>
+          </div>
+          <div class="tag-row">
+            <span class="chip chip-amber">ANALOG CORE</span>
+            <span class="chip">8 VOICE</span>
+            <span class="chip">42 HP</span>
+            <span class="chip">26 MM DEEP</span>
+            <span class="chip">FW 3.2.0</span>
+          </div>
+        </div>
+        <div class="faceplate ticks reveal">
+          <span class="fp-anno">FIG. 01 / FACEPLATE REV C</span>
+          <svg viewBox="0 0 420 300" fill="none" role="img" aria-label="HELIOS-8 faceplate drawing: two oscillator sections, waveshaper, mixer, filter and envelope controls, eight voice LEDs along the bottom.">
+            <rect x="1" y="1" width="418" height="298" stroke="currentColor"/>
+            <!-- header -->
+            <text x="16" y="24" fill="currentColor" font-family="monospace" font-size="12" letter-spacing="3">HELIOS-8</text>
+            <text x="16" y="38" fill="currentColor" font-family="monospace" font-size="8" letter-spacing="2" opacity="0.6">8-VOICE POLYPHONIC VOICE ARCHITECTURE</text>
+            <!-- VCO A -->
+            <rect x="14" y="52" width="120" height="104" stroke="currentColor" opacity="0.7"/>
+            <text x="22" y="68" fill="currentColor" font-family="monospace" font-size="8" letter-spacing="2">VCO A</text>
+            <circle cx="40" cy="102" r="14" stroke="currentColor"/><line x1="40" y1="102" x2="40" y2="90" stroke="currentColor" stroke-width="2"/>
+            <circle cx="78" cy="102" r="14" stroke="currentColor"/><line x1="78" y1="102" x2="88" y2="94" stroke="currentColor" stroke-width="2"/>
+            <circle cx="112" cy="102" r="10" stroke="currentColor"/><line x1="112" y1="102" x2="104" y2="95" stroke="currentColor" stroke-width="2"/>
+            <text x="28" y="130" fill="currentColor" font-family="monospace" font-size="7">PITCH</text>
+            <text x="66" y="130" fill="currentColor" font-family="monospace" font-size="7">DETUNE</text>
+            <text x="102" y="130" fill="currentColor" font-family="monospace" font-size="7">FM</text>
+            <!-- VCO B -->
+            <rect x="146" y="52" width="120" height="104" stroke="currentColor" opacity="0.7"/>
+            <text x="154" y="68" fill="currentColor" font-family="monospace" font-size="8" letter-spacing="2">VCO B</text>
+            <circle cx="172" cy="102" r="14" stroke="currentColor"/><line x1="172" y1="102" x2="172" y2="90" stroke="currentColor" stroke-width="2"/>
+            <circle cx="210" cy="102" r="14" stroke="currentColor"/><line x1="210" y1="102" x2="220" y2="94" stroke="currentColor" stroke-width="2"/>
+            <circle cx="244" cy="102" r="10" stroke="currentColor"/><line x1="244" y1="102" x2="236" y2="95" stroke="currentColor" stroke-width="2"/>
+            <text x="160" y="130" fill="currentColor" font-family="monospace" font-size="7">PITCH</text>
+            <text x="198" y="130" fill="currentColor" font-family="monospace" font-size="7">DETUNE</text>
+            <text x="234" y="130" fill="currentColor" font-family="monospace" font-size="7">FM</text>
+            <!-- SHAPER -->
+            <rect x="278" y="52" width="128" height="104" stroke="currentColor"/>
+            <text x="286" y="68" fill="currentColor" font-family="monospace" font-size="8" letter-spacing="2">SHAPER</text>
+            <path d="M288 120 C 306 80, 324 140, 342 92 S 376 100, 398 88" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="310" cy="104" r="10" stroke="currentColor"/><line x1="310" y1="104" x2="318" y2="97" stroke="currentColor" stroke-width="2"/>
+            <circle cx="352" cy="104" r="10" stroke="currentColor"/><line x1="352" y1="104" x2="360" y2="110" stroke="currentColor" stroke-width="2"/>
+            <text x="298" y="130" fill="currentColor" font-family="monospace" font-size="7">FOLD</text>
+            <text x="340" y="130" fill="currentColor" font-family="monospace" font-size="7">MIX A/B</text>
+            <!-- MIXER -->
+            <rect x="14" y="170" width="180" height="94" stroke="currentColor" opacity="0.7"/>
+            <text x="22" y="186" fill="currentColor" font-family="monospace" font-size="8" letter-spacing="2">MIXER</text>
+            <circle cx="40" cy="216" r="12" stroke="currentColor"/>
+            <circle cx="76" cy="216" r="12" stroke="currentColor"/>
+            <circle cx="112" cy="216" r="12" stroke="currentColor"/>
+            <circle cx="148" cy="216" r="12" stroke="currentColor"/>
+            <text x="28" y="248" fill="currentColor" font-family="monospace" font-size="7">A</text>
+            <text x="64" y="248" fill="currentColor" font-family="monospace" font-size="7">B</text>
+            <text x="100" y="248" fill="currentColor" font-family="monospace" font-size="7">SUB</text>
+            <text x="136" y="248" fill="currentColor" font-family="monospace" font-size="7">NOISE</text>
+            <!-- FILTER -->
+            <rect x="206" y="170" width="122" height="94" stroke="currentColor"/>
+            <text x="214" y="186" fill="currentColor" font-family="monospace" font-size="8" letter-spacing="2">FILTER</text>
+            <circle cx="232" cy="216" r="12" stroke="currentColor"/>
+            <circle cx="266" cy="216" r="12" stroke="currentColor"/>
+            <circle cx="300" cy="216" r="12" stroke="currentColor"/>
+            <text x="220" y="248" fill="currentColor" font-family="monospace" font-size="7">CUTOFF</text>
+            <text x="254" y="248" fill="currentColor" font-family="monospace" font-size="7">RES</text>
+            <text x="288" y="248" fill="currentColor" font-family="monospace" font-size="7">DRIVE</text>
+            <!-- ENV -->
+            <rect x="340" y="170" width="66" height="94" stroke="currentColor" opacity="0.7"/>
+            <text x="348" y="186" fill="currentColor" font-family="monospace" font-size="8" letter-spacing="2">ENV</text>
+            <path d="M348 244 L360 200 L372 244 L384 230 L396 244" stroke="currentColor" stroke-width="1.5"/>
+            <!-- voice LEDs -->
+            <text x="16" y="282" fill="currentColor" font-family="monospace" font-size="7" letter-spacing="1">VOICES</text>
+            <circle cx="66" cy="279" r="4" fill="currentColor"/><circle cx="82" cy="279" r="4" fill="currentColor" opacity="0.4"/>
+            <circle cx="98" cy="279" r="4" fill="currentColor"/><circle cx="114" cy="279" r="4" fill="currentColor" opacity="0.4"/>
+            <circle cx="130" cy="279" r="4" fill="currentColor"/><circle cx="146" cy="279" r="4" fill="currentColor"/>
+            <circle cx="162" cy="279" r="4" fill="currentColor" opacity="0.4"/><circle cx="178" cy="279" r="4" fill="currentColor"/>
+            <text x="404" y="282" fill="currentColor" font-family="monospace" font-size="7" opacity="0.6">REV C</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>HELIOS-8 / FW <b>3.2.0</b></span><span class="tick-sep">/</span>
+        <span>PER-VOICE DRIFT <b>&plusmn;0.02%</b></span><span class="tick-sep">/</span>
+        <span>VCO TRACKING <b>&lt;0.04% 0-10V</b></span><span class="tick-sep">/</span>
+        <span>SNR <b>102 dB(A)</b></span><span class="tick-sep">/</span>
+        <span>POLYPHONY <b>8</b></span><span class="tick-sep">/</span>
+        <span>PANEL <b>6061-T6</b></span><span class="tick-sep">/</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">01</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Architecture</span>
+        </div>
+        <div class="grid-12">
+          <div class="col-7 reveal-left">
+            <h2 class="sec-title">Two oscillators, one disagreement.</h2>
+            <p class="mb-4">Each of the eight voices carries two analog oscillators with independent pitch and FM depth. They are not meant to agree. The detune control sweeps a real analog spread, not a cached copy, so a HELIOS-8 pad is never the same waveform twice. The discrete waveshaper sits between them and folds the sum before the mixer ever sees it.</p>
+            <p class="mb-4">The shaper is the reason for the module. Wavefolding a summed pair of analog oscillators produces overtones that respond to playing dynamics: hit the voices harder and the fold point moves, so chords breathe. A wavetable cannot do this, because a wavetable is a recording of a moment and not a living argument between two circuits.</p>
+            <p>Sub and noise live in the mixer, both normalled to the filter input, both breakable with a patch cable. Per-voice CV is exposed for pitch, FM depth, shaper fold, filter cutoff, and envelope amount. If a control is on the panel, there is a jack for it. No exceptions.</p>
+          </div>
+          <div class="col-5 reveal">
+            <dl class="datalist">
+              <div><dt>Polyphony</dt><dd>8 voices, full analog path</dd></div>
+              <div><dt>Oscillators</dt><dd>2 per voice, discrete transistor core</dd></div>
+              <div><dt>Waveshaper</dt><dd>Discrete foldback, temperature compensated</dd></div>
+              <div><dt>Filter</dt><dd>2-pole multimode, resonant to self-oscillation</dd></div>
+              <div><dt>Envelope</dt><dd>Analog ADSR per voice, velocity to amount</dd></div>
+              <div><dt>Voicing modes</dt><dd>Poly 8, Poly 4 stack, Unison 8, Mono legato</dd></div>
+              <div><dt>Tuning tolerance</dt><dd>&plusmn;0.02% across full CV range, measured</dd></div>
+              <div><dt>Drift character</dt><dd>Configurable: locked, gentle, wide</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">02</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Signal path</span>
+        </div>
+        <h2 class="sec-title reveal">Read the path. Then patch it.</h2>
+        <p class="sec-lede reveal mb-8">This is the actual topology, simplified to one voice. Heavy strokes are normalled connections you can break with a cable.</p>
+        <div class="sigpath reveal">
+          <svg viewBox="0 0 640 200" role="img" aria-label="Signal path diagram: pitch CV into VCO A and VCO B, both into the waveshaper, then the mixer, then the filter, then the envelope and output.">
+            <rect class="sp-block" x="20" y="60" width="90" height="80"/>
+            <text x="34" y="96">VCO A</text>
+            <text x="34" y="112" opacity="0.6">CORE 1</text>
+            <rect class="sp-block" x="20" y="60" width="90" height="80" opacity="0"/>
+            <rect class="sp-block" x="140" y="60" width="90" height="80"/>
+            <text x="154" y="96">VCO B</text>
+            <text x="154" y="112" opacity="0.6">CORE 2</text>
+            <rect class="sp-hot" x="260" y="60" width="110" height="80"/>
+            <text x="276" y="96">SHAPER</text>
+            <text x="276" y="112" opacity="0.8">DISCRETE FOLD</text>
+            <rect class="sp-block" x="400" y="60" width="80" height="80"/>
+            <text x="410" y="96">FILTER</text>
+            <text x="410" y="112" opacity="0.6">2-POLE</text>
+            <rect class="sp-block" x="510" y="60" width="100" height="80"/>
+            <text x="520" y="96">OUTPUT</text>
+            <text x="520" y="112" opacity="0.6">BALANCED</text>
+            <path class="sp-wire" d="M110 100 H140"/>
+            <path class="sp-wire" d="M230 100 H260"/>
+            <path class="sp-wire" d="M370 100 H400"/>
+            <path class="sp-wire" d="M480 100 H510"/>
+            <polygon class="sp-arrow" points="138,100 130,96 130,104"/>
+            <polygon class="sp-arrow" points="258,100 250,96 250,104"/>
+            <polygon class="sp-arrow" points="398,100 390,96 390,104"/>
+            <polygon class="sp-arrow" points="508,100 500,96 500,104"/>
+            <!-- pitch bus -->
+            <path class="sp-wire" d="M20 30 H310 V52" stroke-dasharray="4 4" opacity="0.7"/>
+            <text x="20" y="22">PITCH BUS / 1V/OCT / PER VOICE CV</text>
+            <!-- env feedback -->
+            <path class="sp-wire" d="M560 140 V180 H60 V148" stroke-dasharray="4 4" opacity="0.7"/>
+            <text x="560" y="196">ENV AMOUNT CV</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">03</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Specifications</span>
+        </div>
+        <h2 class="sec-title reveal">The sheet.</h2>
+        <p class="sec-lede reveal mb-8">Measured on the production line, per batch, and printed on the calibration certificate inside your box. The numbers below are the trailing-12-month worst case across all batches, not the marketing best case.</p>
+        <div class="reveal">
+          <table class="spec-table">
+            <caption>HELIOS-8 REVISION C / BATCH 2026-10</caption>
+            <tbody>
+              <tr><th scope="row">Format</th><td>Eurorack, 42 HP, 26 mm deep including jacks</td></tr>
+              <tr><th scope="row">Power</th><td>+12 V 340 mA / -12 V 310 mA / 0 mA 5 V <span class="unit">measured, all voices active</span></td></tr>
+              <tr><th scope="row">Polyphony</th><td>8 voices, voice allocation automatic or fixed</td></tr>
+              <tr><th scope="row">Oscillator core</th><td>Discrete transistor, temperature compensated, 0.1 Hz to 22 kHz</td></tr>
+              <tr><th scope="row">Pitch tracking</th><td>&lt;0.04% error, 0 to 10 V, measured at 20 points</td></tr>
+              <tr><th scope="row">Waveshaper</th><td>Discrete foldback, 2 to 14 folds, CV over fold depth</td></tr>
+              <tr><th scope="row">Filter</th><td>2-pole multimode, LP / BP / HP, self-oscillates from 40% resonance</td></tr>
+              <tr><th scope="row">Envelope</th><td>Analog ADSR, 0.5 ms to 22 s per stage, retrigger modes 3</td></tr>
+              <tr><th scope="row">Signal to noise</th><td>102 dB(A) at full output <span class="unit">IHF-A weighted</span></td></tr>
+              <tr><th scope="row">Crosstalk</th><td>&lt;-98 dB between voices <span class="unit">measured at 1 kHz</span></td></tr>
+              <tr><th scope="row">Latency</th><td>0.12 ms gate to audio <span class="unit">analog, no processing delay</span></td></tr>
+              <tr><th scope="row">Depth switches</th><td>Poly 8 / Poly 4 stack / Unison 8 / Mono legato, front panel</td></tr>
+              <tr><th scope="row">Firmware</th><td>3.2.0, CERN-OHL-S, signed community builds accepted</td></tr>
+              <tr><th scope="row">Warranty</th><td>5 years parts and labor, transferable with the serial</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">04</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">On the record</span>
+        </div>
+        <div class="reveal">
+          <div class="review-quote">
+            <blockquote>&ldquo;The first polysynth where I understood what every voice was doing, because the panel told me before the manual could. The detune control alone justifies the module.&rdquo;</blockquote>
+            <cite>RAVEN M. / <b>MODULARSYNTH WEEKLY</b> / REVIEW 2026-04</cite>
+          </div>
+          <div class="review-quote">
+            <blockquote>&ldquo;We tracked it against our reference poly for a month. Tuning moved 0.017% over a full studio day with the lights on. That is not drift, that is a spec.&rdquo;</blockquote>
+            <cite>BENCH TEST / <b>OSC/26 QC REPORT</b> / BATCH 2026-07</cite>
+          </div>
+          <div class="review-quote">
+            <blockquote>&ldquo;Folding two analog oscillators instead of one is the trick nobody told you about. Chords get a physical presence that software cannot fake and hardware rarely tries.&rdquo;</blockquote>
+            <cite>PRODUCER INTERVIEW / <b>SIGNAL &amp; ROOM</b> / PODCAST 214</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">05</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Variants</span>
+        </div>
+        <h2 class="sec-title reveal">Three faceplates, one circuit.</h2>
+        <div class="reveal">
+          <div class="variant-row" data-output="#variant-label">
+            <button class="variant-btn" aria-pressed="true" data-label="STANDARD / GRAPHITE ON AMBER">STANDARD</button>
+            <button class="variant-btn" aria-pressed="false" data-label="FIELD / CLEAR ANODIZE, WHITE LEGEND">FIELD</button>
+            <button class="variant-btn" aria-pressed="false" data-label="MUSEUM / BLACK ON CHALK">MUSEUM</button>
+          </div>
+          <p class="anno mt-4">SELECTED: <span id="variant-label">STANDARD / GRAPHITE ON AMBER</span></p>
+          <p class="text-mid mt-4" style="max-width:56ch">All variants share the identical board, firmware, and calibration procedure. The faceplate finish is the only difference, and it is honestly the least interesting thing about the module. Prices are identical too.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">06</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Pairs with</span>
+        </div>
+        <div class="grid-3 reveal">
+          <a class="panel panel-hover" href="tessera.html">
+            <p class="anno anno-amber mb-4">PROCESSING / 18 HP</p>
+            <h3>TESSERA</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Granular texture under the pads. The pairing that started two records we know of.</p>
+          </a>
+          <a class="panel panel-hover" href="modules.html#meridian">
+            <p class="anno anno-amber mb-4">MODULATION / 14 HP</p>
+            <h3>MERIDIAN</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Four envelopes whose drift is musical. Built to sit next to HELIOS-8's CV inputs.</p>
+          </a>
+          <a class="panel panel-hover" href="modules.html#fluxcore">
+            <p class="anno anno-amber mb-4">PROCESSING / 16 HP</p>
+            <h3>FLUX CORE</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Stereo space and foldback. Sends the voices into a room and lets them argue with it.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="panel ticks reveal" style="padding-block:var(--s-7)">
+          <div class="grid-2">
+            <div>
+              <h3 style="font-size:var(--step-2)">Build slots for batch 2027-01 open November 3.</h3>
+              <p class="text-mid mt-4" style="max-width:48ch">Each batch is 120 units, serial-numbered, and calibrated as a group so the voices within a unit and between units stay within family. Request a slot now; we confirm within two business days.</p>
+            </div>
+            <div style="display:grid;align-content:center;justify-items:start;gap:var(--s-3)">
+              <a class="btn btn-solid" href="contact.html">Request a build slot <span class="btn-arrow">&rarr;</span></a>
+              <a class="tlink" href="support.html#faq">Read the FAQ first</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section" id="recipes">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">09</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">HELIOS-8 recipes</span>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="panel">
+            <p class="anno anno-amber mb-4">R-081</p>
+            <h3 class="mb-4">The eight-voice pad</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Poly 8, drift gentle, VCO B detuned to 9 o'clock, shaper fold at 11, filter low. MERIDIAN channel 1 on cutoff, channel 2 on fold depth, both slow. Full recipe on the <a href="recipes.html">recipes page</a>.</p>
+          </div>
+          <div class="panel">
+            <p class="anno anno-amber mb-4">R-084</p>
+            <h3 class="mb-4">Certified bass</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Mono legato, drift locked, sub full, VCO A only, through KILN at its printed knee. The one patch where locked tuning beats drift, because the argument belongs to the note and the filter.</p>
+          </div>
+          <div class="panel">
+            <p class="anno anno-amber mb-4">R-089</p>
+            <h3 class="mb-4">Feedback choir</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Mono out into FLUX CORE, then return 2 patched into send 1, which the routing matrix assumes you will never do. Musical below roughly 70% feedback. A different instrument above it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">10</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">The batch sheet, annotated</span>
+        </div>
+        <div class="grid-12">
+          <div class="col-7 reveal-left">
+            <p class="mb-4 text-mid">Every HELIOS-8 ships with a one-page certificate printed from the batch sheet, the same sheet you can read in full on the technology page. The numbers below are the fields on that certificate and what each one is promising.</p>
+            <ul class="fluid-mt" style="font-size:var(--step--1);color:var(--ink-mid)">
+              <li><strong>Tuning error, per voice:</strong> the deviation of each oscillator's calibration from nominal at 261.63 Hz, measured after the thermal soak. Batch 2026-10 worst case: 0.018%.</li>
+              <li><strong>Tracking, 20 Hz to 20 kHz:</strong> how faithfully pitch CV maps to output frequency across the whole range. Under 0.04% means a note you tuned stays a note you tuned.</li>
+              <li><strong>S/noise, full-scale:</strong> 102 dB(A) unweighted, measured on the batch rig with the filter at unity and the shaper off.</li>
+              <li><strong>Crosstalk:</strong> below 98 dB between any two voices. In practice: nothing you will hear at any gain stage you own.</li>
+              <li><strong>Latency, CV in to audio out:</strong> 0.12 ms. If a patch ever feels late, the latency is not where the time went.</li>
+              <li><strong>Power:</strong> +12 V 340 mA, -12 V 310 mA. Size the supply for the peak, not the average.</li>
+            </ul>
+          </div>
+          <div class="col-5 reveal">
+            <div class="panel-inset">
+              <p class="anno anno-amber mb-4">CERTIFICATE SNAPSHOT / BATCH 2026-10</p>
+              <dl class="datalist">
+                <div><dt>Tuning, worst voice</dt><dd>0.018%</dd></div>
+                <div><dt>Tracking, worst point</dt><dd>0.037%</dd></div>
+                <div><dt>S/noise, A-weighted</dt><dd>102 dB</dd></div>
+                <div><dt>Crosstalk, worst pair</dt><dd>-99.4 dB</dd></div>
+                <div><dt>Latency</dt><dd>0.12 ms</dd></div>
+                <div><dt>Jack cycles, sample lot</dt><dd>10,400 verified</dd></div>
+              </dl>
+              <p class="anno mt-4">SIGNED BY THE BENCH THAT BUILT IT</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="section" id="hfaq">
+      <div class="wrap" style="max-width:56rem">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">11</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">HELIOS-8, asked often</span>
+        </div>
+        <details class="faq-item reveal" id="hq-1">
+          <summary>Eight voices: real analog or voices in name only?</summary>
+          <div class="faq-body">
+            <p>Eight full analog voices, each with its own VCO pair, shaper stage, and filter, all measured on the batch rig. The polyphony counter in the panel confirms it live; press eight keys and watch it say eight.</p>
+          </div>
+        </details>
+        <details class="faq-item reveal" id="hq-2">
+          <summary>Will it fit my case?</summary>
+          <div class="faq-body">
+            <p>42 HP wide, 26 mm deep behind the panel, +12V 340 mA and -12V 310 mA peak. The peak figure is on your certificate; size the supply for it, not the idle draw.</p>
+          </div>
+        </details>
+        <details class="faq-item reveal" id="hq-3">
+          <summary>Why a shaper before the filter?</summary>
+          <div class="faq-body">
+            <p>Because folding harmonics before the filter gives the filter something interesting to reject, and filtering after folding stays musical deeper into the range than filtering before it. The signal-path diagram on this page shows the order; the recipes page shows what the order buys.</p>
+          </div>
+        </details>
+        <details class="faq-item reveal" id="hq-4">
+          <summary>What comes in the box?</summary>
+          <div class="faq-body">
+            <p>The module, a power ribbon, mounting washers, the batch certificate signed by the bench, and a card with the warranty terms on one side and the bench email on the other. No software, no account, no registration step.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  
+    <section class="section" id="in-the-rack">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">12</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">In the rack</span>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="panel">
+            <p class="anno mb-4">PAIRS WITH</p>
+            <h3 class="mb-4">MERIDIAN</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Two LFOs on cutoff and fold turn HELIOS-8 from an instrument into a living thing. Phase-sync keeps the pair moving as one gesture instead of two arguments.</p>
+          </div>
+          <div class="panel">
+            <p class="anno mb-4">PAIRS WITH</p>
+            <h3 class="mb-4">OBSIDIAN MIX</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">The stereo outs want headroom and an honest drive stage after them. The batch sheet prints both: the knee per channel, and the headroom you own before it.</p>
+          </div>
+          <div class="panel">
+            <p class="anno mb-4">PAIRS WITH</p>
+            <h3 class="mb-4">TESSERA</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Feed a HELIOS-8 stem into the buffer and scrub it against its own harmonic content. The grain module treats your analog voice like terrain, which is a compliment to both.</p>
+          </div>
+        </div>
+        <div class="grid-2 mt-5 reveal">
+          <dl class="datalist">
+            <div><dt>Width</dt><dd>42 HP</dd></div>
+            <div><dt>Depth</dt><dd>26 mm behind the panel</dd></div>
+            <div><dt>Power</dt><dd>+12V 340 mA / -12V 310 mA</dd></div>
+            <div><dt>Price</dt><dd>$1,290, identical at every dealer</dd></div>
+          </dl>
+          <dl class="datalist">
+            <div><dt>Included</dt><dd>Ribbon, washers, signed batch certificate</dd></div>
+            <div><dt>Firmware at ship</dt><dd>3.2.0, matched to the batch</dd></div>
+            <div><dt>Warranty</dt><dd>Five years, transferable</dd></div>
+            <div><dt>Availability</dt><dd>Batch 2026-10 open, 37 of 120 slots; next batch November 3</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

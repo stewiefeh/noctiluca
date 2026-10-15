@@ -1,0 +1,54 @@
+# OSCILLA
+
+> Precision instruments for signal architecture. OSCILLA is a fictional modular
+> synthesizer company created as a portfolio demonstration: analog cores with
+> published per-batch measurements, hardware documentation under CERN-OHL-S,
+> firmware you can read, and copy written to survive contact with the measurement.
+
+This site is entirely fictional. All products, people, numbers, addresses, and
+quotes are invented for a web design portfolio. No such company exists.
+
+## Pages
+
+- [Index](https://oscilla-5oi.pages.dev/): home; live oscilloscope hero, rack explorer, engineering bento, field reports, FAQ
+- [Modules](https://oscilla-5oi.pages.dev/modules.html): the catalog of eight modules with prices, HP widths, and a comparison table
+- [HELIOS-8](https://oscilla-5oi.pages.dev/helios-8.html): flagship eight-voice analog voice module, full specs, signal path, batch certificate
+- [TESSERA](https://oscilla-5oi.pages.dev/tessera.html): grain processing module, lissajous scope, digital core specs
+- [Technology](https://oscilla-5oi.pages.dev/technology.html): component choices, tolerance stack, QC record, firmware policy, calibration process
+- [Batches](https://oscilla-5oi.pages.dev/batch.html): why the company ships in numbered batches, batch history, reservation policy
+- [Lab](https://oscilla-5oi.pages.dev/lab.html): index of lab notes
+- [Lab: drift](https://oscilla-5oi.pages.dev/lab-drift.html): blind listening study on oscillator drift
+- [Lab: firmware](https://oscilla-5oi.pages.dev/lab-firmware.html): the case for receipt-style release notes
+- [Lab: quartz](https://oscilla-5oi.pages.dev/lab-quartz.html): crystal selection and the 2025 second-source policy
+- [Lab: solder](https://oscilla-5oi.pages.dev/lab-solder.html): three years of joint inspection data
+- [Lab: tolerance](https://oscilla-5oi.pages.dev/lab-tolerance.html): how 0.02% tuning is achieved
+- [Lab: thermal](https://oscilla-5oi.pages.dev/lab-thermal.html): heating curves and thermal settle
+- [Recipes](https://oscilla-5oi.pages.dev/recipes.html): patch recipes as starting points, not presets
+- [Changelog](https://oscilla-5oi.pages.dev/changelog.html): every firmware release written as a receipt
+- [Docs](https://oscilla-5oi.pages.dev/docs.html): quick start, power guide, document map
+- [Dealers](https://oscilla-5oi.pages.dev/dealers.html): the dealer network and its terms
+- [Warranty](https://oscilla-5oi.pages.dev/warranty.html): the warranty in plain language
+- [Support](https://oscilla-5oi.pages.dev/support.html): firmware matrix, FAQ, troubleshooting
+- [About](https://oscilla-5oi.pages.dev/about.html): the company, timeline, team, facilities
+- [Careers](https://oscilla-5oi.pages.dev/careers.html): open roles and how the team works
+- [Press](https://oscilla-5oi.pages.dev/press.html): verified company facts and approved one-liners
+- [Styleguide](https://oscilla-5oi.pages.dev/styleguide.html): the house writing rules
+- [Glossary](https://oscilla-5oi.pages.dev/glossary.html): plain-language definitions
+- [Privacy](https://oscilla-5oi.pages.dev/privacy.html): what the site collects, which is almost nothing
+- [Terms](https://oscilla-5oi.pages.dev/terms.html): terms of sale and site use
+- [Contact](https://oscilla-5oi.pages.dev/contact.html): studio addresses and the bench demo
+
+## Key facts (fictional, for the demo)
+
+- Founded 2019, Berlin; second studio in Detroit
+- 21 people; 41,300 units shipped across 24 batches; 99.7% first-pass QC
+- Flagship: HELIOS-8, $1,290, 42 HP, eight voices, per-batch certificate
+- Firmware: CERN-OHL-S v2, full public history
+- Warranty: five years, transferable, free recalibration for life
+
+## Technical notes
+
+- Static site: hand-written HTML/CSS/JS, no frameworks, no build step
+- Self-hosted variable fonts: Space Grotesk, JetBrains Mono
+- Canvas oscilloscope visualizations run locally, reduced-motion honored
+- No analytics, no cookies, no third-party scripts

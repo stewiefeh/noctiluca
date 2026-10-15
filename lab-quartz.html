@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Crystal Is Not Boring : Lab Notes : OSCILLA</title>
+  <meta name="description" content="Why a 15-cent quartz crystal gets a twenty-page selection note at OSCILLA: aging curves, cut angles, load capacitance, and the supply chain lesson from the 2025 shortage.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Crystal Is Not Boring">
+  <meta property="og:description" content="Aging curves, cut angles, and the supply chain lesson from the 2025 shortage.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/lab-quartz.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/lab-quartz.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; LAB / CRYSTAL</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap article">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> <a href="lab.html">LAB</a> <span>/</span> CRYSTAL</p>
+        <h1 style="font-size:var(--step-5);margin-top:var(--s-4);max-width:20ch">The crystal is not boring</h1>
+        <div class="article-meta">
+          <span>2026-06-02</span>
+          <span>WRITTEN BY A. VASQUEZ / HARDWARE</span>
+          <span>COMPANION TO THE THERMAL NOTE</span>
+          <span>6 MIN READ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap article">
+        <p class="drop">The most important component in a TESSERA costs fifteen cents and sits in a metal can smaller than a pencil eraser. The note we keep on crystal selection runs twenty pages. This lab note is the short version, written because the question behind it keeps coming up in the community: why does a digital module's timing depend on a piece of rock?</p>
+
+        <p>TESSERA's buffer runs at 48 kHz from a crystal oscillator, and every timing decision in the module, from the grain window to the latency figure on the spec sheet, is a division of that clock. Get the crystal wrong and the module still works. Get it wrong in the subtle way and the module works today and drifts next year, which is worse, because a fault you can hear is a fault you can chase.</p>
+
+        <h2>What we measure before a crystal gets a part number</h2>
+
+        <p>The twenty-page note exists because a crystal's datasheet tells you what it does at 25 degrees Celsius in the first 48 hours, and the questions that matter are all about time: how the frequency ages over years, how it moves across the temperature range, and how it responds to the load capacitance the surrounding circuit actually presents, which is never exactly what the schematic says it is.</p>
+
+        <ul class="fluid-mt mb-5" style="font-size:var(--step--1);color:var(--ink-mid)">
+          <li>Aging: we accept under 3 ppm in the first year and under 1 ppm per year after, measured on the 200-unit sample lot, not taken from the datasheet.</li>
+          <li>Cut angle: the AT-cut family only, chosen for the temperature curve's shape, not its middle value. The inflection point matters more than the nominal frequency.</li>
+          <li>Load capacitance: we measure the board's real capacitance with the rig, then specify the crystal to the measurement. The datasheet's assumption gets checked, never trusted.</li>
+          <li>Drive level: overdriving a crystal ages it faster, so the oscillator circuit runs the crystal at about 60% of its rated drive, trading a little margin for a lot of years.</li>
+        </ul>
+
+        <div class="pull">"The datasheet describes the crystal at room temperature on its first day. Our warranty lasts five years, so that is the window we measure in."</div>
+
+        <h2>The 2025 shortage lesson</h2>
+
+        <p>In 2025 the frequency-control market went tight, and the crystal specified for TESSERA's first revision went to a 26-week lead time. We did two things, and both are now policy. First, we qualified a second source in a different country with a different aging profile, and published both in the hardware documentation, so a TESSERA built after the change carries the note. Second, we bought enough of the original part to cover four batches, which is inventory we would rather not hold and insurance we were glad to have.</p>
+
+        <p>The community asked, correctly, whether the two sources sound different. The answer we measured is: not within any test we can devise, including the 9-engineer blind panel from the drift note. The answer we publish is the same, with the measurement attached, because "they are identical" without a measurement is a marketing sentence and this is a hardware company.</p>
+
+        <div class="footnote">
+          <p class="mb-4"><strong>Corrections.</strong> An earlier version of this note said the second source was qualified in "weeks." It took eleven weeks, which the repository history shows, and the first draft rounded it down out of what can only be called impatience. The number above is the right one.</p>
+          <p>Filed under: hardware, components. The full selection note ships with TESSERA's documentation under <a href="terms.html">the hardware license</a>, and the 200-unit sample data is in the repository.</p>
+        </div>
+
+        <div class="mt-8">
+          <a class="tlink" href="lab-thermal.html">Read the thermal note next</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

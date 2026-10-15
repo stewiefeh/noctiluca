@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TESSERA : Granular Sample Processor : OSCILLA</title>
+  <meta name="description" content="TESSERA is a granular sample processor with a spatial window engine: 2,048 grains of polyphony, stereo spread per grain, and a scrub mode that treats the sample buffer as terrain.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="TESSERA : Granular Sample Processor">
+  <meta property="og:description" content="2,048 grains, stereo spread per grain, scrub mode that treats the buffer as terrain.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/tessera.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/tessera.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "TESSERA",
+    "description": "Grain processing module with a 48-second stereo buffer, 2048 simultaneous grains, and a lissajous scrub field.",
+    "brand": {"@type": "Brand", "name": "OSCILLA"},
+    "offers": {"@type": "Offer", "price": "540.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
+    "additionalProperty": [
+      {"@type": "PropertyValue", "name": "Width", "value": "18 HP"},
+      {"@type": "PropertyValue", "name": "Latency", "value": "1.4 ms"},
+      {"@type": "PropertyValue", "name": "Buffer", "value": "48 s stereo 48 kHz"}
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html" aria-current="page">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; TESSERA</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+
+    <section class="product-hero">
+      <div class="wrap">
+        <div class="stagger">
+          <p class="crumbs anno"><a href="index.html">INDEX</a> / <a href="modules.html">MODULES</a> / TESSERA</p>
+          <h1>TESSERA</h1>
+          <p class="product-sub">A granular sample processor with a spatial window engine. 2,048 grains of polyphony, stereo spread decided grain by grain, and a scrub mode that treats your sample as terrain instead of a timeline.</p>
+          <div class="product-buy">
+            <span class="product-price">$540<small>SCHEMATICS + FW SOURCE INCLUDED</small></span>
+            <a class="btn btn-solid" href="contact.html">Request a build slot <span class="btn-arrow">&rarr;</span></a>
+          </div>
+          <div class="tag-row">
+            <span class="chip chip-cyan">DIGITAL CORE</span>
+            <span class="chip">18 HP</span>
+            <span class="chip">2,048 GRAINS</span>
+            <span class="chip">CV SCRUB</span>
+            <span class="chip">FW 3.2.0</span>
+          </div>
+        </div>
+        <div class="scope-frame ticks" style="aspect-ratio:16/10">
+          <canvas data-scope data-wave="lissajous" data-freq="0.7" role="img" aria-label="Animated lissajous figure representing TESSERA's spatial grain cloud. Pointer movement reshapes the figure."></canvas>
+          <div class="scope-hud">
+            <span>GRAIN CLOUD / XY PLOT</span>
+            <span class="live">2,048 GRAINS</span>
+            <span>MOVE POINTER TO BEND</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>TESSERA / FW <b>3.2.0</b></span><span class="tick-sep">/</span>
+        <span>GRAIN POLYPHONY <b>2,048</b></span><span class="tick-sep">/</span>
+        <span>BUFFER <b>48 s STEREO 48k</b></span><span class="tick-sep">/</span>
+        <span>LATENCY <b>1.4 ms</b></span><span class="tick-sep">/</span>
+        <span>SAMPLE IMPORT <b>WAV / AIFF / FLAC</b></span><span class="tick-sep">/</span>
+        <span>SPREAD <b>PER GRAIN</b></span><span class="tick-sep">/</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">01</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">The engine</span>
+        </div>
+        <div class="grid-12">
+          <div class="col-7 reveal-left">
+            <h2 class="sec-title">Terrain, not timeline.</h2>
+            <p class="mb-4">Every granular processor treats a sample as a strip of tape. TESSERA treats it as landscape. Scrub mode maps the buffer to a two-dimensional plane: horizontal position is time, vertical position is playback window width, and grains are placed on that terrain according to where you tell the cloud to live.</p>
+            <p class="mb-4">In practice this means one knob performs. Park the cloud low and the module reads wide windows, smooth and tonal. Raise it and the windows narrow, the grains scatter, and the same ten seconds of audio becomes a shimmering field. Because the cloud position is a CV input, the terrain is playable, not just settable.</p>
+            <p>The spatial engine is the part we are vain about. Each grain's stereo position is decided independently by a correlated random walk, so the cloud breathes as one organism instead of rattling like 2,048 unrelated events. Width is continuous, not a switch. At one extreme the image is a point; at the other it is the room you are sitting in.</p>
+          </div>
+          <div class="col-5 reveal">
+            <dl class="datalist">
+              <div><dt>Engine</dt><dd>Granular, 2,048 grain voices</dd></div>
+              <div><dt>Grain length</dt><dd>1 ms to 2 s, CV controllable</dd></div>
+              <div><dt>Buffer</dt><dd>48 seconds stereo at 48 kHz / 32-bit float</dd></div>
+              <div><dt>Formats</dt><dd>WAV, AIFF, FLAC via card slot or USB</dd></div>
+              <div><dt>Scrub plane</dt><dd>Time axis and window axis, both CV inputs</dd></div>
+              <div><dt>Spatial engine</dt><dd>Correlated random walk, per-grain stereo</dd></div>
+              <div><dt>Freeze</dt><dd>Instant, click-free, survives patch changes</dd></div>
+              <div><dt>Latency</dt><dd>1.4 ms fixed, clocked to the analog outputs</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">02</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Specifications</span>
+        </div>
+        <h2 class="sec-title reveal">The sheet.</h2>
+        <div class="reveal">
+          <table class="spec-table">
+            <caption>TESSERA REVISION B / BATCH 2026-09</caption>
+            <tbody>
+              <tr><th scope="row">Format</th><td>Eurorack, 18 HP, 26 mm deep including jacks</td></tr>
+              <tr><th scope="row">Power</th><td>+12 V 420 mA / -12 V 95 mA / 0 mA 5 V <span class="unit">measured, full polyphony</span></td></tr>
+              <tr><th scope="row">Architecture</th><td>Digital core, analog output stage, honestly labeled as both</td></tr>
+              <tr><th scope="row">Grain voices</th><td>2,048 simultaneous, 32-bit float internal processing</td></tr>
+              <tr><th scope="row">Sample rate</th><td>48 kHz fixed, 32-bit float buffer, aliasing below -110 dB</td></tr>
+              <tr><th scope="row">Dynamic range</th><td>116 dB(A) <span class="unit">measured, output stage</span></td></tr>
+              <tr><th scope="row">Inputs</th><dd><td>Line in, CV scrub X, CV scrub Y, CV grain length, CV position, CV spread, gate freeze, clock</td></tr>
+              <tr><th scope="row">Outputs</th><td>Stereo out, per-channel drive send, dry/wet balance</td></tr>
+              <tr><th scope="row">Storage</th><td>MicroSD slot, 32 banks, sample library on the card</td></tr>
+              <tr><th scope="row">USB</th><td>USB-C, sample transfer and firmware updates</td></tr>
+              <tr><th scope="row">Firmware</th><td>3.2.0, CERN-OHL-S, community grain engines accepted</td></tr>
+              <tr><th scope="row">Warranty</th><td>5 years parts and labor, transferable with the serial</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">03</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Why digital, honestly</span>
+        </div>
+        <div class="grid-12">
+          <div class="col-6 reveal-left">
+            <h3 class="mb-4">We said the core is analog. TESSERA is the documented exception.</h3>
+            <p class="mb-4 text-mid">A granular engine is a memory problem, and memory belongs in silicon. Pretending otherwise with an analog charge-bucket architecture would cost three HP of panel and every bit of sound quality for a purity nobody can hear. So the processing core is digital, the output stage is analog, and the panel says so on both blocks.</p>
+            <p class="text-mid">The rule is not "digital is bad". The rule is that the architecture is printed where you can see it, so you know exactly which part of the signal path is mathematics and which part is physics.</p>
+          </div>
+          <div class="col-6 reveal">
+            <div class="panel-inset">
+              <p class="anno anno-cyan mb-4">BENCH NOTE / 2026-09</p>
+              <p class="mb-4" style="font-size:var(--step--1);color:var(--ink)">The spatial walk runs on a hardware noise source, not a software random number generator. Two TESSERA units patched identically will never produce identical clouds. We consider this correct behavior for an instrument and incorrect behavior for a computer.</p>
+              <p class="anno">FILED UNDER: TESSERA / SPATIAL ENGINE</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">04</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">On the record</span>
+        </div>
+        <div class="reveal">
+          <div class="review-quote">
+            <blockquote>&ldquo;Scrub mode rewired how I think about samples. I stopped slicing and started driving. The CV inputs on both terrain axes make it an instrument, not an effect.&rdquo;</blockquote>
+            <cite>M. OKAFOR / <b>PATTERN &amp; NOISE</b> / REVIEW 2026-02</cite>
+          </div>
+          <div class="review-quote">
+            <blockquote>&ldquo;The stereo image is the best I have measured in hardware, full stop. The correlated walk means the cloud moves as a body. Nothing else does this.&rdquo;</blockquote>
+            <cite>BENCH TEST / <b>STEREO LAB MONTHLY</b> / ISSUE 41</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="panel ticks reveal" style="padding-block:var(--s-7)">
+          <div class="grid-2">
+            <div>
+              <h3 style="font-size:var(--step-2)">TESSERA pairs with everything in the catalog.</h3>
+              <p class="text-mid mt-4" style="max-width:48ch">Especially HELIOS-8: sample its voices at the bench, then rebuild them as terrain. The two modules share the same bus clock and the same calibration language.</p>
+            </div>
+            <div style="display:grid;align-content:center;justify-items:start;gap:var(--s-3)">
+              <a class="btn btn-solid" href="helios-8.html">See HELIOS-8 <span class="btn-arrow">&rarr;</span></a>
+              <a class="tlink" href="modules.html">Full catalog</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section" id="sampling-notes">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">07</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Sampling notes</span>
+        </div>
+        <div class="grid-2">
+          <div class="reveal-left">
+            <h3 class="mb-4">What the buffer is for</h3>
+            <p class="mb-4 text-mid">Forty-eight seconds of stereo at 48 kHz is enough for two full song verses, a field recording of the U8 line from Warschauer to Frankfurter Tor, or ninety seconds of a single cymbal. The buffer is not an empty vessel for samples you will never load. It is a working memory sized for the gestures the module performs: scrub, freeze, stretch, and the micro-loop the envelope finds inside every file.</p>
+            <p class="text-mid">Load format is WAV, AIFF, or FLAC, up to 32-bit float, from microSD or over USB-C from a computer in mass-storage mode. The file browser is on the module: four markers, one knob, no menus inside menus.</p>
+          </div>
+          <div class="reveal">
+            <dl class="datalist">
+              <div><dt>Buffer</dt><dd>48 s stereo, 48 kHz, 32-bit float</dd></div>
+              <div><dt>Grains</dt><dd>2,048 simultaneous, length 1 ms to 2 s</dd></div>
+              <div><dt>Latency</dt><dd>1.4 ms, scrub to output</dd></div>
+              <div><dt>S/noise</dt><dd>116 dB(A), digital core measured at unity</dd></div>
+              <div><dt>Formats</dt><dd>WAV / AIFF / FLAC to 32-bit float</dd></div>
+              <div><dt>Storage</dt><dd>microSD to 512 GB, FAT32 or exFAT</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="section" id="tfaq">
+      <div class="wrap" style="max-width:56rem">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">08</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">TESSERA, asked often</span>
+        </div>
+        <details class="faq-item reveal" id="tq-1">
+          <summary>Is the whole path digital?</summary>
+          <div class="faq-body">
+            <p>The grain engine is digital and the I/O stages are analog, measured to 116 dB(A). The honest version: yes, this is a digital module in an analog company, and the technology page's component chapter explains why we think that is the right tool for what it does.</p>
+          </div>
+        </details>
+        <details class="faq-item reveal" id="tq-2">
+          <summary>How big can my sample files be?</summary>
+          <div class="faq-body">
+            <p>The buffer holds 48 seconds of stereo at 48 kHz. Files larger than the buffer load their first 48 seconds; the file browser shows the trim and nothing is ever silently truncated. MicroSD up to 512 GB, FAT32 or exFAT from firmware 3.1.0.</p>
+          </div>
+        </details>
+        <details class="faq-item reveal" id="tq-3">
+          <summary>Does the crossfield respond to pressure?</summary>
+          <div class="faq-body">
+            <p>Position, not pressure. The scrub field is capacitive for X and Y, and pressure would change what the gesture means, which is the one thing this module refuses to do. CV on both axes is where expression lives.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+  <script src="assets/js/scope.js?v=1.0.1" defer></script>
+</body>
+</html>

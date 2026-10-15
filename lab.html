@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Notes : Where The Measurements Live : OSCILLA</title>
+  <meta name="description" content="OSCILLA lab notes: the drift study, the tolerance stack, the thermal profiles, the crystal selection, and the case for boring firmware releases. Written by the people who ran the measurements.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OSCILLA Lab Notes">
+  <meta property="og:description" content="Drift studies, tolerance stacks, thermal profiles, and the case for boring releases.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/lab.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/lab.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; LAB</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> LAB</p>
+        <h1>Where the measurements live.</h1>
+        <p class="sec-lede mt-4">The lab is where this company argues with itself, in public, with data attached. Every note here was written by someone who ran the measurement, and every correction is published where the mistake was made. If you want to know what OSCILLA believes, read the notes; if you want to know what OSCILLA is, read the corrections.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">01</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Notes</span>
+        </div>
+        <div class="stack">
+          <a class="lab-row reveal" href="lab-drift.html">
+            <span class="lab-date">2026-09-30</span>
+            <div class="lab-body">
+              <h3>Field notes on drift</h3>
+              <p>Nine engineers, four Berlin studios, one blind listening panel. The result we published and the result we did not expect.</p>
+            </div>
+            <span class="anno">12 MIN</span>
+          </a>
+          <a class="lab-row reveal" href="lab-firmware.html">
+            <span class="lab-date">2026-10-08</span>
+            <div class="lab-body">
+              <h3>Firmware 3.2.0 and the case for boring releases</h3>
+              <p>Why release notes read like receipts, and how an eleven-month argument over a skip engine made ARRAY-16 better.</p>
+            </div>
+            <span class="anno">8 MIN</span>
+          </a>
+          <a class="lab-row reveal" href="lab-quartz.html">
+            <span class="lab-date">2026-06-02</span>
+            <div class="lab-body">
+              <h3>The crystal is not boring</h3>
+              <p>Why a fifteen-cent component gets a twenty-page selection note, and what the 2025 shortage taught us about second sources.</p>
+            </div>
+            <span class="anno">6 MIN</span>
+          </a>
+          <a class="lab-row reveal" href="lab-solder.html">
+            <span class="lab-date">2026-07-11</span>
+            <div class="lab-body">
+              <h3>On solder, and the people who trust it</h3>
+              <p>Joint inspection data from three years of batch records, and the day we stopped calling a soldering decision boring.</p>
+            </div>
+            <span class="anno">7 MIN</span>
+          </a>
+          <a class="lab-row reveal" href="lab-tolerance.html">
+            <span class="lab-date">2026-08-14</span>
+            <div class="lab-body">
+              <h3>The tolerance stack</h3>
+              <p>How 0.02% tuning is actually achieved: every contributor in the chain, worst case, and the parts we did not optimize because they did not need it.</p>
+            </div>
+            <span class="anno">9 MIN</span>
+          </a>
+          <a class="lab-row reveal" href="lab-thermal.html">
+            <span class="lab-date">2026-06-02</span>
+            <div class="lab-body">
+              <h3>Thermal profiles and the freezing point myth</h3>
+              <p>The full heating curve of a HELIOS-8 under load, what the knee in the curve means, and why the ninetieth minute is the one that counts.</p>
+            </div>
+            <span class="anno">7 MIN</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">02</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Also in the lab</span>
+        </div>
+        <div class="grid-2">
+          <div class="reveal-left">
+            <h3 class="mb-4">Patch recipes</h3>
+            <p class="text-mid mb-4">Starting points, not presets: fourteen documented patches with signal paths and the reason each one works. The <a href="recipes.html">recipes page</a> is a living document and grows with every batch.</p>
+          </div>
+          <div class="reveal">
+            <h3 class="mb-4">The changelog</h3>
+            <p class="text-mid">Every firmware release, written as a receipt: every change, every fix, every miss, every contributor. The <a href="changelog.html">changelog page</a> is the most honest document this company produces, which is exactly why it is the first thing we show people who doubt us.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

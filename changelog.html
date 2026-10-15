@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog : Every Release, Written As A Receipt : OSCILLA</title>
+  <meta name="description" content="The OSCILLA firmware changelog: every change, every fix, every miss, every contributor, written as a receipt. Eight releases across the 2.x and 3.x families.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OSCILLA Changelog">
+  <meta property="og:description" content="Every release, written as a receipt. Misses included.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/changelog.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/changelog.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; CHANGELOG</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> <a href="lab.html">LAB</a> <span>/</span> CHANGELOG</p>
+        <h1>Every release, written as a receipt.</h1>
+        <p class="sec-lede mt-4">A receipt lists what you bought, what you paid, and what went wrong with the order. Ours lists what shipped, what was fixed, what we missed, and who contributed, by name, including the contributions that lost the argument. The <a href="lab-firmware.html">accompanying lab note</a> explains why the format matters.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" style="max-width:60rem">
+        <article class="release reveal">
+          <div class="release-head">
+            <span class="r-ver">3.2.0</span>
+            <span class="r-date">2026-10-08</span>
+            <span class="r-mod">HELIOS-8 / ARRAY-16 / TESSERA</span>
+          </div>
+          <ul>
+            <li>ARRAY-16: the skip engine now follows the musical beat instead of the sample clock. Shipped definition follows the master clock's downbeat; four alternate definitions are selectable, documented, and named after the community members who argued for them. Patch by K. Iwasaki, eleven months in review. Full story in the lab note.</li>
+            <li>HELIOS-8: calibration table now exports CSV with per-voice deltas, not just the summary row. Requested by three service customers in writing, which is the correct way to file a feature request.</li>
+            <li>TESSERA: scrub crossfield now accepts envelope input on both axes simultaneously. Previously the Y axis ignored CV when the X axis carried an envelope, which the documentation described as "a limitation" and everyone else described as a bug.</li>
+            <li>Housekeeping: 212 measurement points added to the rig log format, so batch sheets from here forward carry the jack cycle verification count by default.</li>
+            <li>Receipt: 4 features, 2 fixes, 2 bounty payouts (P. Almeida, S. Novak, both confirmed timing bugs), 0 misses this cycle. The previous cycle's miss is listed in 3.1.2 below and stays listed.</li>
+          </ul>
+        </article>
+
+        <article class="release reveal">
+          <div class="release-head">
+            <span class="r-ver">3.1.2</span>
+            <span class="r-date">2026-09-02</span>
+            <span class="r-mod">FLUX CORE</span>
+          </div>
+          <ul>
+            <li>Miss, disclosed: four units in batch 2026-07 shipped with an undocumented default in the feedback routing matrix. We found it ourselves during a sample audit, and the entry exists because the correction path matters more than the silence would have.</li>
+            <li>Fixed: the default now matches the documentation. Affected units were corrected at the bench free of charge, serials 07-0231 through 07-0234, owners notified directly.</li>
+            <li>Receipt: 1 miss found internally, 1 correction, 0 field reports. We would rather publish this paragraph than explain a forum thread later.</li>
+          </ul>
+        </article>
+
+        <article class="release reveal">
+          <div class="release-head">
+            <span class="r-ver">3.1.0</span>
+            <span class="r-date">2026-09-02</span>
+            <span class="r-mod">TESSERA / MERIDIAN</span>
+          </div>
+          <ul>
+            <li>TESSERA: exFAT support for microSD cards above 32 GB. FAT32 remains the tested default; exFAT is supported from this release and documented with its one known caveat (cards formatted on Windows write cluster sizes we handle but do not love).</li>
+            <li>MERIDIAN: phase-sync now latches on the rising edge of the master clock instead of the first CV slope it sees, which makes multi-MERIDIAN racks phase-locked instead of merely synchronized.</li>
+            <li>Receipt: 2 features, 1 community patch credited (M. Osei, latching logic), 1 documentation rewrite of the clock chapter, which was overdue.</li>
+          </ul>
+        </article>
+
+        <article class="release reveal">
+          <div class="release-head">
+            <span class="r-ver">3.0.2</span>
+            <span class="r-date">2026-07-19</span>
+            <span class="r-mod">HELIOS-8</span>
+          </div>
+          <ul>
+            <li>Fixed: envelope retrigger on overlapping gates could double-fire when the second gate arrived within 1.2 ms of the first. Found by K. Iwasaki, confirmed on the bench in nine minutes, paid at the top tier.</li>
+            <li>Fixed: calibration table CSV export wrote the header twice when the export ran during a measurement. Cosmetic, embarrassing, fixed.</li>
+            <li>Receipt: 2 fixes, 1 bounty paid, 0 features. A patch release that stays a patch release is how version numbers keep their meaning.</li>
+          </ul>
+        </article>
+
+        <article class="release reveal">
+          <div class="release-head">
+            <span class="r-ver">3.0.1</span>
+            <span class="r-date">2026-07-03</span>
+            <span class="r-mod">HELIOS-8</span>
+          </div>
+          <ul>
+            <li>Fixed: polyphony counter undercounted by one when voice 8 was muted during a voice-steal event. Found in production QC at step 79, which is where humans catch the things rigs do not think to look for.</li>
+            <li>Receipt: 1 fix, 0 features. Shipped eleven days after 3.0.0 because the counter bug was found in-house and the fix was two lines with a test.</li>
+          </ul>
+        </article>
+
+        <article class="release reveal">
+          <div class="release-head">
+            <span class="r-ver">3.0.0</span>
+            <span class="r-date">2026-06-22</span>
+            <span class="r-mod">HELIOS-8 / FIRMWARE CORE</span>
+          </div>
+          <ul>
+            <li>New: the 3.x family. Calibration data moved from a sidecar file into the module's own storage, which means a module carries its certificate numbers on board and the service bench can read them without a laptop.</li>
+            <li>New: drift modes restructured into locked, gentle, and full, with the boundaries documented in the technology chapter instead of discovered by experiment.</li>
+            <li>Breaking: sidecar calibration files are no longer read. The migration ran automatically on first boot and the receipt for every migrated unit is in the boot log, which you can read from the panel.</li>
+            <li>Receipt: 2 features, 1 documented breaking change with a migration, 0 misses. Version 3.0.0 earned its number.</li>
+          </ul>
+        </article>
+
+        <article class="release reveal">
+          <div class="release-head">
+            <span class="r-ver">2.4.1</span>
+            <span class="r-date">2026-09-19</span>
+            <span class="r-mod">PHANTOM GRID / OBSIDIAN MIX</span>
+          </div>
+          <ul>
+            <li>PHANTOM GRID: swing range widened to 50 to 75 percent. The documentation now prints the division ratios for every output, which the previous sheet implied and never showed.</li>
+            <li>OBSIDIAN MIX: drive stage calibration tightened to match the printed knee within 0.5 dB on every channel, measured per unit.</li>
+            <li>Both modules: power-on self test now checks bus communication and reports the fault class on the LED, instead of a single error blink that meant everything and nothing.</li>
+            <li>Receipt: 2 improvements, 1 fix carried from the field (OBSIDIAN MIX ch 4 drive offset, batch 2026-04, 22 units, corrected at the bench free of charge), 3 bounty reports reviewed: 1 accepted, 2 declined as duplicates of issues already fixed but not yet released. The declined reporters were thanked in writing and their next batches held.</li>
+          </ul>
+        </article>
+
+        <article class="release reveal">
+          <div class="release-head">
+            <span class="r-ver">2.4.0</span>
+            <span class="r-date">2026-05-28</span>
+            <span class="r-mod">KILN / FLUX CORE</span>
+          </div>
+          <ul>
+            <li>KILN: the warm-up indicator now reads the actual measured knee instead of a timer. The difference is between "the module has been on for ten minutes" and "the module is ready," and only one of those sentences is true.</li>
+            <li>FLUX CORE: feedback damping curve softened at the top of the range, so maximum feedback is usable instead of a dare.</li>
+            <li>Receipt: 2 features, 1 measurement standard added (the printed knee on every KILN batch sheet from here forward), 0 fixes needed.</li>
+          </ul>
+        </article>
+
+        <div class="callout reveal mt-6">
+          The full repository history, including every intermediate commit and every argument that lost, backs this ledger. If a receipt and the history ever disagree, the history wins and this page gets a correction the same day.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="warranty.html">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

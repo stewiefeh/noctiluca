@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://oscilla-5oi.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/modules.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/helios-8.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/tessera.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/technology.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/batch.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/lab.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/lab-drift.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/lab-firmware.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/lab-quartz.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/lab-solder.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/lab-tolerance.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/lab-thermal.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/recipes.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/changelog.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/docs.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/dealers.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/warranty.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/support.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/careers.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/press.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/styleguide.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/glossary.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://oscilla-5oi.pages.dev/contact.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+</urlset>

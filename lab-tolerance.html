@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tolerance Stacks and the Myth of the Golden Unit : Lab Notes : OSCILLA</title>
+  <meta name="description" content="How a four-decimal spec becomes a pile of parts that actually meets it, and why the last 0.01% costs more than everything before it combined.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tolerance Stacks and the Myth of the Golden Unit">
+  <meta property="og:description" content="How a four-decimal spec becomes a pile of parts that actually meets it, and why the last 0.01% costs more than everything before it.">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/lab-tolerance.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/lab-tolerance.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="lab.html" aria-current="page">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; LAB / TOLERANCE</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap article">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> <a href="lab.html">LAB</a> <span>/</span> TOLERANCE</p>
+        <h1 style="font-size:var(--step-5);margin-top:var(--s-4);max-width:20ch">Tolerance stacks and the myth of the golden unit</h1>
+        <div class="article-meta">
+          <span>2026-08-14</span>
+          <span>WRITTEN AT THE DETROIT BENCH</span>
+          <span>ARITHMETIC INCLUDED</span>
+          <span>10 MIN READ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap article">
+        <p class="drop">Somewhere out there is a synthesizer built on a Tuesday morning by a technician having a good day, and it measures 0.004% better than the print on the box. Forums worship this unit. People make pilgrimages to buy it secondhand at four times list. This note is about why that unit is a statistical accident we specifically engineered away, and why the boring truth is better for you than the myth.</p>
+
+        <p>The golden unit is a real phenomenon in every industry with tolerances: the sample that happens to sit at the lucky center of every part distribution at once. It exists because tolerance is additive in the boring direction and multiplicative in the lucky direction. When a spec requires the stack of five parts to land inside a band, most units land in the middle, a few land near the edge, and a vanishing few land at the center of every distribution simultaneously. The golden unit is that last category, and there are maybe three of them per thousand. They are real. They are also the worst possible thing to design a product around.</p>
+
+        <h2>The arithmetic of a stack</h2>
+
+        <p>Here is the actual stack for a HELIOS-8 voice, simplified to the four terms that matter. The pitch you hear is produced by an oscillator whose frequency is set by a current that is set by a voltage that is set by a resistor network that is trimmed by a calibration table. Each stage contributes an error term, and the question every engineering review asks is: do these terms close inside the band?</p>
+
+        <div class="panel-inset">
+          <dl class="datalist">
+            <div><dt>Oscillator core</dt><dd>&plusmn;0.010%, temperature-compensated, measured per unit</dd></div>
+            <div><dt>CV scaler</dt><dd>&plusmn;0.006%, matched resistor network, selected at incoming QC</dd></div>
+            <div><dt>Pitch bus</dt><dd>&plusmn;0.002%, star ground and guarded trace, layout controlled</dd></div>
+            <div><dt>Calibration residual</dt><dd>&plusmn;0.001%, EEPROM trim, limited by measurement resolution</dd></div>
+            <div><dt><strong>Worst-case sum</strong></dt><dd><strong>&plusmn;0.019%, if every stage is at its limit in the same direction</strong></dd></div>
+            <div><dt><strong>Statistical sum</strong></dt><dd><strong>&plusmn;0.012%, root-sum-square, the honest expectation</strong></dd></div>
+          </dl>
+        </div>
+
+        <p>Two ways to add these up, and the gap between them is the whole argument. The worst-case sum assumes every part is bad in the same direction, which is pessimism with a spreadsheet. The statistical sum assumes independent error sources, which is optimism with the same spreadsheet. Reality sits between them, and we ship to the number reality does not cross: the printed 0.02% is the worst-case sum rounded up, not the statistical sum rounded down. That one rounding decision is the difference between a spec we defend and a spec we apologize for.</p>
+
+        <div class="pull">"The golden unit is what a process looks like when it has no center. We do not want a product with three miracles per thousand. We want a product where the miracle is average."</div>
+
+        <h2>What the last 0.01% costs</h2>
+
+        <p>The first three decimals of pitch accuracy are bought with cheap money: better reference circuits, decent resistors, a sensible layout. The fourth decimal is bought with expensive money, and the exchange rate gets worse every step. Going from &plusmn;0.1% to &plusmn;0.02% roughly doubled our bill of materials. Going from &plusmn;0.02% to &plusmn;0.01% would have doubled it again, and the honest engineering answer is that nobody can hear the difference the second doubling buys, because 0.01% of one percent is a range smaller than the mistuning your own ears introduce when you sing along with your own patch.</p>
+
+        <p>So we stopped at the audibility line and spent the savings somewhere you can hear: the drive stage, the jack contacts, the panel. A tolerance budget is a budget. Money spent on an inaudible decimal is money taken away from a knob you will touch every day for a decade, and we think that trade is a theft from the user, even when it makes the spec sheet look heroic.</p>
+
+        <h2>Why we measure per batch, not per era</h2>
+
+        <p>Component suppliers revise parts. A resistor from 2024 and its 2026 replacement meet the same datasheet and measure differently in the tail. When we measure a sample at the start of production and stamp a spec for the year, we are publishing a promise about a future we cannot see. When we measure every batch and print the batch number next to the number, the promise stays attached to the thing you actually own. Your certificate has a batch date on it for this reason. The spec sheet on this website is the trailing twelve months across all batches, which is the least flattering number we can publish, and we publish it because it is the one that survives a subpoena.</p>
+
+        <h3>The yield curve, because someone will ask</h3>
+
+        <p>At &plusmn;0.05% we could ship 99.9% of units first-pass with no trim. At &plusmn;0.02% we trim every unit at the bench and still ship 99.7% first-pass. The trim takes ninety seconds per voice bank and is the single most expensive line in our production cost. It is also the line that makes the certificate meaningful. We have never considered removing it, and every new hire asks why, and the answer is that the certificate is the product.</p>
+
+        <div class="footnote">
+          <p class="mb-4"><strong>Corrections.</strong> None. The arithmetic in this note has been checked twice, once by the person who wrote it and once by the person who has to live with the spec if it is wrong.</p>
+          <p>Filed under: tolerance, manufacturing, QC. The full stack table for every module lives in the technology section and is updated when a batch closes. Disagreements with the arithmetic go to the bench address; the two best arguments in this note's comments were about rounding conventions, which is exactly as it should be.</p>
+        </div>
+
+        <div class="mt-8">
+          <a class="tlink" href="lab-thermal.html">Next note: thermal drive, explained by a blowtorch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>

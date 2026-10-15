@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technology : Analog Cores, Published Measurements : OSCILLA</title>
+  <meta name="description" content="How OSCILLA instruments are engineered: analog cores with digital blocks where digital wins, four-decimal tolerance stacks, batch QC, and firmware under CERN-OHL-S.">
+  <meta name="theme-color" content="#1c1f26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OSCILLA Technology">
+  <meta property="og:description" content="Analog cores, four-decimal tolerances, published schematics, readable firmware.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta property="og:url" content="https://oscilla-5oi.pages.dev/technology.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://oscilla-5oi.pages.dev/technology.html">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="OSCILLA home">
+        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OSCILLA</span>
+        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="technology.html" aria-current="page">Technology</a></li>
+          <li><a href="lab.html">Lab</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-solid" href="contact.html">Request access</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
+    <a href="index.html">Index <span class="anno">00</span></a>
+    <a href="modules.html">Modules <span class="anno">01</span></a>
+    <a href="technology.html">Technology <span class="anno">02</span></a>
+    <a href="lab.html">Lab <span class="anno">03</span></a>
+    <a href="about.html">About <span class="anno">04</span></a>
+    <a href="support.html">Support <span class="anno">05</span></a>
+    <a href="contact.html">Contact <span class="anno">06</span></a>
+    <div class="mobile-cta">
+      <a class="btn btn-solid" href="contact.html">Request access</a>
+    </div>
+  </nav>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-index">OSC/26 &mdash; TECH</span>
+    <div class="rail-progress"><div class="fill"></div></div>
+    <span class="rail-clock">T 00:00:00</span>
+  </aside>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">INDEX</a> <span>/</span> TECHNOLOGY</p>
+        <h1>How the instruments are built.</h1>
+        <p class="sec-lede mt-4">Five engineering decisions, made in public. This page is the argument for each one, with the measurements that back it. If you disagree with a decision, the contact form is open and history shows we have changed our minds twice.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">01</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Component inspector</span>
+        </div>
+        <h2 class="sec-title reveal">Open the chassis.</h2>
+        <p class="sec-lede reveal mb-8">Five components carry the sound. Select one to read why it is built the way it is, and what tolerance it is held to.</p>
+
+        <div class="inspector reveal">
+          <div class="inspector-parts" role="listbox" aria-label="Component list">
+            <button class="inspector-part" role="option" aria-selected="true" data-view='<p class="anno anno-amber mb-4">COMPONENT / 01</p><h3>Oscillator core</h3><p class="mb-4">A discrete transistor pair with a temperature-compensated bias stage. No monolithic synth chip can hold 0.02% across a full studio day, because a chip optimizes for cost per function and we optimize for the fourth decimal. Our core costs more per voice. It is also the reason a HELIOS-8 chord stays a chord.</p><p class="tolerance mb-4">TOLERANCE: &plusmn;0.02% FREQUENCY / FULL CV RANGE</p><p class="anno">USED IN: HELIOS-8, KILN DRIVE STAGE</p>'>
+              <span class="pt-name">Oscillator core</span>
+              <span class="pt-anno">01</span>
+            </button>
+            <button class="inspector-part" role="option" aria-selected="false" data-view='<p class="anno anno-amber mb-4">COMPONENT / 02</p><h3>Discrete foldback shaper</h3><p class="mb-4">Wavefolding is usually done with an OTA because it is cheap and predictable. Predictable is the problem: an OTA fold point is fixed, so dynamics stop mattering. Our shaper folds with a discrete differential pair whose operating point shifts with input level, which is exactly the behavior you want an instrument to have and exactly what you do not want a meter to have.</p><p class="tolerance mb-4">SPEC: 2-14 FOLDS / DYNAMIC FOLD POINT</p><p class="anno">USED IN: HELIOS-8</p>'>
+              <span class="pt-name">Foldback shaper</span>
+              <span class="pt-anno">02</span>
+            </button>
+            <button class="inspector-part" role="option" aria-selected="false" data-view='<p class="anno anno-amber mb-4">COMPONENT / 03</p><h3>Filter topology</h3><p class="mb-4">Two poles, not four. A four-pole ladder sounds wonderful and measures badly: resonance shifts with cutoff, self-oscillation drifts, and the response curve lies about where the corner is. Our two-pole state-variable design self-oscillates cleanly at 40% resonance and its corner frequency is where the dial says it is. Honesty in, honesty out.</p><p class="tolerance mb-4">SPEC: LP/BP/HP / SELFS-OSC AT 40% RES</p><p class="anno">USED IN: HELIOS-8, KILN</p>'>
+              <span class="pt-name">Filter topology</span>
+              <span class="pt-anno">03</span>
+            </button>
+            <button class="inspector-part" role="option" aria-selected="false" data-view='<p class="anno anno-amber mb-4">COMPONENT / 04</p><h3>Jacks and contacts</h3><p class="mb-4">The least glamorous component and the one most likely to fail. We use nickel-free, gold-over-nickel contact jacks rated to 10,000 mating cycles, and we cycle-test 2% of every batch to 12,000 cycles before it ships. A modular instrument is a relationship between you and a wall of jacks. We budget for the relationship.</p><p class="tolerance mb-4">RATED: 10,000 CYCLES / TESTED TO 12,000</p><p class="anno">USED IN: EVERY MODULE</p>'>
+              <span class="pt-name">Jacks and contacts</span>
+              <span class="pt-anno">04</span>
+            </button>
+            <button class="inspector-part" role="option" aria-selected="false" data-view='<p class="anno anno-cyan mb-4">COMPONENT / 05 / DIGITAL</p><h3>Calibration engine</h3><p class="mb-4">The one digital block in the signal path, and it touches no audio. At the bench, each module is swept across its range and the correction table is written to EEPROM. The analog core stays analog; the computer only remembers how that specific core behaves and trims it. Your calibration certificate is that table, printed.</p><p class="tolerance mb-4">RESOLUTION: 0.001% / STORED PER SERIAL</p><p class="anno">USED IN: HELIOS-8, KILN, MERIDIAN, OBSIDIAN MIX</p>'>
+              <span class="pt-name">Calibration engine</span>
+              <span class="pt-anno">05</span>
+            </button>
+          </div>
+          <div class="inspector-view panel-inset swap" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">02</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Tolerance stacks</span>
+        </div>
+        <h2 class="sec-title reveal">Four decimals or it does not ship.</h2>
+        <p class="sec-lede reveal mb-8">A spec is only as good as the worst part in the chain. We budget tolerance like money: every component gets an allocation, and the stack has to close before the board is approved.</p>
+        <div class="reveal">
+          <table class="spec-table">
+            <caption>TOLERANCE STACK / VOICE ARCHITECTURE / REV C</caption>
+            <tbody>
+              <tr><th scope="row">Oscillator core</th><td>&plusmn;0.010% <span class="unit">after compensation, per unit</span></td></tr>
+              <tr><th scope="row">CV scaler</th><td>&plusmn;0.006% <span class="unit">matched resistor network</span></td></tr>
+              <tr><th scope="row">Pitch bus distribution</th><td>&plusmn;0.002% <span class="unit">star ground, guarded trace</span></td></tr>
+              <tr><th scope="row">Calibration residual</th><td>&plusmn;0.001% <span class="unit">EEPROM trim table</span></td></tr>
+              <tr><th scope="row">Stack total</th><td>&plusmn;0.019% <span class="unit">worst case, RSS &plusmn;0.012%</span></td></tr>
+              <tr><th scope="row">Shipped spec</th><td>&plusmn;0.02% <span class="unit">the number on the box, measured per batch</span></td></tr>
+            </tbody>
+          </table>
+          <div class="callout mt-6">
+            The stack closes at 0.019% worst case, which is why the printed spec is 0.02% and not 0.01%. We do not print a number the stack cannot guarantee. This annoys marketing and we consider that a feature.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">03</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Batch QC</span>
+        </div>
+        <h2 class="sec-title reveal">Every batch argues with the spec sheet.</h2>
+        <p class="sec-lede reveal mb-8">Production runs in batches of 120. Each batch is measured as a group, because instruments that ship together should agree with each other. The pass rate below is the trailing twelve months, and the failures are not hidden: they are reworked or scrapped, and the reason is logged.</p>
+        <div class="stat-row reveal mb-8">
+          <div class="stat-block">
+            <span class="stat-num" data-count="24">0</span><span class="stat-num unit">batches</span>
+            <span class="stat-label">Shipped, trailing 12 months</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-num" data-count="99.7">0</span><span class="stat-num unit">%</span>
+            <span class="stat-label">First-pass QC rate</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-num" data-count="0.3">0</span><span class="stat-num unit">%</span>
+            <span class="stat-label">Reworked or scrapped, logged</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-num" data-count="212">0</span><span class="stat-num unit">pts</span>
+            <span class="stat-label">Measurements per unit before boxing</span>
+          </div>
+        </div>
+        <div class="grid-2 reveal">
+          <div>
+            <h3 class="mb-4">What the bench measures</h3>
+            <ul class="fluid-mt" style="font-size:var(--step--1);color:var(--ink-mid)">
+              <li>Full-range pitch sweep, 20 points, both oscillator cores</li>
+              <li>Self-oscillation frequency and amplitude stability, cold and after 30 minutes warm</li>
+              <li>Signal to noise at full output and at unity, IHF-A weighted</li>
+              <li>Crosstalk between every adjacent voice pair</li>
+              <li>Jack contact resistance, sampled per batch, cycled to 12,000 on 2% of units</li>
+              <li>Power rail draw at idle, typical use, and all-voices-active</li>
+              <li>Thermal imaging of the drive stage under sustained load</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mb-4">What the certificate says</h3>
+            <p class="mb-4 text-mid" style="font-size:var(--step--1)">Your serial number carries its own measurements: pitch error at 20 points, SNR, crosstalk figure, warm-up drift over the first 30 minutes, and the firmware hash it was calibrated under. If the certificate disagrees with this website, the certificate wins, because it describes your unit and the website describes the batch worst case.</p>
+            <p class="text-mid" style="font-size:var(--step--1)">Certificates are PDF and CSV. The CSV exists so you can graph your own instrument against the published distribution, which at least one customer has done and published, and which we endorse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">04</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Materials</span>
+        </div>
+        <h2 class="sec-title reveal">Chosen for the fourth decade, not the fourth week.</h2>
+        <div class="grid-3 reveal">
+          <div class="panel">
+            <p class="anno anno-amber mb-4">PANEL</p>
+            <h3 class="mb-4">6061-T6 aluminum</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Machined from a single billet, 2 mm, type-III hard anodize with laser-etched legend. No screen printing to wear off, no adhesive labels to curl. The etch is deeper than the anodize on purpose.</p>
+          </div>
+          <div class="panel">
+            <p class="anno anno-amber mb-4">KNOBS</p>
+            <h3 class="mb-4">Machined, not molded</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Aluminum knobs with a stainless set screw and a polyamide carrier. Indicator lines are engraved, filled once at the factory. Wobble measured at under 0.2 mm at the skirt, checked per batch.</p>
+          </div>
+          <div class="panel">
+            <p class="anno anno-amber mb-4">HARNESS</p>
+            <h3 class="mb-4">Labeled, socketed, reversible</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Every internal cable is labeled at both ends. Every IC is socketed. The power connector is keyed and reverse-polarity protected twice: once in hardware, once in firmware sense. Repairs take an afternoon, not a returns department.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">05</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Firmware</span>
+        </div>
+        <div class="grid-12">
+          <div class="col-7 reveal-left">
+            <h2 class="sec-title" style="font-size:var(--step-3)">CERN-OHL-S. Read it. Change it. Ship it back.</h2>
+            <p class="mb-4">Every line of firmware for every module is published under CERN-OHL-S, with the repository history intact. The hardware accepts signed community builds alongside factory firmware, and two features in the current release started as community patches: the ARRAY-16 skip engine's beat-following mode, and the TESSERA correlated-noise spatial walk.</p>
+            <p>The firmware is small on purpose. The full HELIOS-8 voice management system is 11,400 lines of C, commented like we meant it. You can read the whole thing in an evening. If you find a bug, the bounty table in the changelog pays in modules.</p>
+          </div>
+          <div class="col-5 reveal">
+            <dl class="datalist">
+              <div><dt>License</dt><dd>CERN-OHL-S, all modules</dd></div>
+              <div><dt>Language</dt><dd>C, no RTOS, bare metal</dd></div>
+              <div><dt>Current release</dt><dd>3.2.0, October 2026</dd></div>
+              <div><dt>Community builds</dt><dd>Signed keys supported, one toggle in settings</dd></div>
+              <div><dt>Bug bounty</dt><dd>Confirmed bugs pay in modules or credit</dd></div>
+              <div><dt>Update path</dt><dd>USB-C, offline, no account required</dd></div>
+            </dl>
+            <a class="tlink mt-6" href="changelog.html">Firmware changelog</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="panel ticks reveal" style="padding-block:var(--s-7)">
+          <div class="grid-2">
+            <div>
+              <h3 style="font-size:var(--step-2)">Disagree with a decision?</h3>
+              <p class="text-mid mt-4" style="max-width:48ch">Good. Two of the five components on this page were argued into existence by customers. The bench reads every message, and the best arguments end up as lab notes with credit.</p>
+            </div>
+            <div style="display:grid;align-content:center;justify-items:start;gap:var(--s-3)">
+              <a class="btn btn-solid" href="contact.html">Write to the bench <span class="btn-arrow">&rarr;</span></a>
+              <a class="tlink" href="lab.html">Read past arguments</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section" id="calibration">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">05</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">Calibration, end to end</span>
+        </div>
+        <div class="grid-12">
+          <div class="col-7 reveal-left">
+            <p class="mb-4 text-mid">Calibration is not a final polish. It is a 96-step process that starts before the board has a panel and ends with a signed certificate, and it is the reason a HELIOS-8 from batch 2026-10 and one from batch 2025-11 agree with each other to within 0.02%.</p>
+            <ul class="fluid-mt" style="font-size:var(--step--1);color:var(--ink-mid)">
+              <li><strong>Step 0, before assembly:</strong> the oven-stable reference in the Berlin rig is itself calibrated monthly against a locked standard, and the comparison sheet is public in the repository.</li>
+              <li><strong>Steps 1 to 40, raw board:</strong> every trim point measured cold, before any human warmth touches the panel.</li>
+              <li><strong>Steps 41 to 78, thermal soak:</strong> the module runs at load for 90 minutes inside the chamber, and every trim is re-measured warm, where it actually lives.</li>
+              <li><strong>Steps 79 to 92, listening verification:</strong> a human plays the batch. Not a formality: the 9-engineer panel in the drift note came out of this step.</li>
+              <li><strong>Steps 93 to 96, certificate:</strong> the six numbers on your sheet are read off the rig and signed. Nothing on the certificate is estimated.</li>
+            </ul>
+          </div>
+          <div class="col-5 reveal">
+            <div class="panel-inset">
+              <p class="anno anno-amber mb-4">RIG RECORD / OCTOBER 2026</p>
+              <dl class="datalist">
+                <div><dt>Reference checks</dt><dd>12 this year, all logged</dd></div>
+                <div><dt>Chamber hours</dt><dd>1,240</dd></div>
+                <div><dt>Modules calibrated</dt><dd>3,180 this year</dd></div>
+                <div><dt>Failed at step 79</dt><dd>7, all reworked and resold only after a second full pass</dd></div>
+              </dl>
+              <p class="anno mt-4">THE RIG IS CALIBRATED BY THE PEOPLE WHO DOUBT IT</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="section" id="rig">
+      <div class="wrap">
+        <div class="sec-head reveal-line">
+          <span class="sec-index">06</span>
+          <span class="rule"></span>
+          <span class="sec-kicker">The measurement rig</span>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="panel">
+            <p class="anno mb-4">RIG 01 / BERLIN</p>
+            <h3 class="mb-4">The reference bench</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">A temperature-stabilized room, a calibrated audio analyzer, and the oven-stable voltage reference that every other measurement on this site ultimately compares against. The reference is recalibrated monthly against a locked standard, and the comparison sheets are public in the repository.</p>
+          </div>
+          <div class="panel">
+            <p class="anno mb-4">RIG 02 / BERLIN</p>
+            <h3 class="mb-4">The thermal chamber</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Where every module spends ninety minutes at load before its trim points are read warm. 1,240 chamber hours this year. The freezing-point myth note in the lab came out of this room, and the room has opinions about marketing copy, all of them unfavorable.</p>
+          </div>
+          <div class="panel">
+            <p class="anno mb-4">RIG 03 / DETROIT</p>
+            <h3 class="mb-4">The verification bench</h3>
+            <p class="text-mid" style="font-size:var(--step--1)">Identical measurement chain to Berlin, run independently, so every second-source component and every Detroit-assembled batch is verified against two benches that do not share an office, a language, or an incentive to agree too quickly.</p>
+          </div>
+        </div>
+        <p class="policy-note mt-5 reveal">Rig documentation, including the calibration log and the method notes behind every number on this site, ships with the hardware files under the <a href="terms.html">open hardware license</a>. If a measurement interests you more than a module does, that is a valid way to enjoy this company.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="f-logo">
+            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">OSCILLA</span>
+          </div>
+          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Instrument</h4>
+          <ul>
+            <li><a href="modules.html">Catalog</a></li>
+            <li><a href="helios-8.html">HELIOS-8</a></li>
+            <li><a href="tessera.html">TESSERA</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="lab.html">Lab notes</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support.html">Firmware</a></li>
+            <li><a href="support.html#faq">FAQ</a></li>
+            <li><a href="support.html#warranty">Warranty</a></li>
+            <li><a href="contact.html">Bench demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
+        <span class="mono-clock">LOCAL TIME 00:00:00</span>
+        <span>BERLIN &middot; DETROIT</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=1.0.1" defer></script>
+</body>
+</html>
