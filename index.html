@@ -1,523 +1,1277 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OSCILLA : Precision Instruments for Signal Architecture</title>
-  <meta name="description" content="OSCILLA builds modular synthesizer instruments in Berlin and Detroit. Analog cores, four-decimal tolerances, and firmware you can read. Explore the catalog.">
-  <meta name="theme-color" content="#1c1f26">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="OSCILLA : Precision Instruments for Signal Architecture">
-  <meta property="og:description" content="Modular synthesizer instruments engineered in Berlin and Detroit. Analog cores, measurable tolerances, readable firmware.">
-  <meta property="og:image" content="assets/img/og.png">
-  <meta property="og:url" content="https://oscilla-5oi.pages.dev/">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="canonical" href="https://oscilla-5oi.pages.dev/">
-  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "OSCILLA Instruments",
-    "url": "https://oscilla-5oi.pages.dev/",
-    "description": "Modular synthesizer instruments engineered in Berlin and Detroit.",
-    "sameAs": []
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>OSCILLA — ride the resonance</title>
+<meta name="description" content="A cinematic 3D flow game. The world is the music: thread the gates, ride the beat, chase the light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1020; --deep:#131a33; --aurora:#6cf2c2; --glacial:#9fd8ff;
+  --ember:#ffb35c; --alarm:#ff5470; --paper:#e8eefc; --dim:#8fa0c4;
+  --letterbox:0px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--ink)}
+body{font-family:'Sora',sans-serif;color:var(--paper);-webkit-tap-highlight-color:transparent;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+/* ------- fx layers ------- */
+#fx-vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
+  background:radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(4,6,14,.55) 100%);}
+#fx-flash{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;background:#fff;mix-blend-mode:screen;transition:opacity .12s ease-out}
+#fx-hitflash{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;background:var(--alarm);mix-blend-mode:screen;transition:opacity .25s ease-out}
+#fx-goldflash{position:fixed;inset:0;pointer-events:none;pointer-events:none;z-index:6;opacity:0;background:var(--ember);mix-blend-mode:screen;transition:opacity .3s ease-out}
+.lbx{position:fixed;left:0;right:0;height:var(--letterbox);background:#000;z-index:7;transition:height .8s cubic-bezier(.7,0,.3,1);pointer-events:none}
+#lbx-top{top:0}#lbx-bot{bottom:0}
+/* ------- hud ------- */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:0;transition:opacity .5s ease}
+#hud.on{opacity:1}
+#hud-score{position:absolute;top:calc(14px + env(safe-area-inset-top));left:18px;line-height:1}
+#score{font-family:'Unbounded',sans-serif;font-weight:700;font-size:34px;letter-spacing:.5px;color:var(--paper);text-shadow:0 2px 18px rgba(108,242,194,.35)}
+#score.roll{animation:pop .18s ease-out}
+@keyframes pop{40%{transform:scale(1.12)}}
+#best-line{margin-top:4px;font-size:12px;color:var(--dim)}
+#hud-dist{position:absolute;top:calc(14px + env(safe-area-inset-top));right:18px;text-align:right;font-size:13px;color:var(--glacial);opacity:.85}
+#hud-combo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;width:190px}
+#combo-num{font-family:'Unbounded',sans-serif;font-weight:500;font-size:19px;color:var(--aurora);transition:color .3s}
+#combo-num.hot{color:var(--ember)}
+#combo-bar{margin-top:6px;height:3px;border-radius:3px;background:rgba(143,160,196,.25);overflow:hidden}
+#combo-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--aurora),var(--ember));border-radius:3px;transition:width .12s linear}
+#hud-missions{position:absolute;right:18px;top:calc(52px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.mission{font-size:11.5px;color:var(--dim);background:rgba(11,16,32,.55);border:1px solid rgba(143,160,196,.18);border-radius:8px;padding:5px 9px;backdrop-filter:blur(4px)}
+.mission b{color:var(--paper);font-weight:600}
+.mission.done{border-color:rgba(108,242,194,.5);color:var(--aurora)}
+#hud-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:26%;text-align:center;font-size:15px;color:var(--paper);background:rgba(11,16,32,.6);padding:8px 16px;border-radius:10px;border:1px solid rgba(159,216,255,.25);opacity:0;transition:opacity .4s;backdrop-filter:blur(4px)}
+#hud-hint.on{opacity:1}
+#dash-btn{position:absolute;right:22px;bottom:calc(64px + env(safe-area-inset-bottom));width:74px;height:74px;border-radius:50%;border:1.5px solid rgba(159,216,255,.5);background:rgba(19,26,51,.5);color:var(--glacial);font-family:'Unbounded';font-size:11px;pointer-events:auto;display:none;backdrop-filter:blur(4px)}
+#dash-btn.ready{border-color:var(--ember);color:var(--ember);box-shadow:0 0 18px rgba(255,179,92,.35)}
+#overdrive-banner{position:absolute;left:50%;top:34%;transform:translateX(-50%) scale(.8);font-family:'Unbounded';font-weight:700;font-size:30px;color:var(--ember);opacity:0;pointer-events:none;text-shadow:0 0 30px rgba(255,179,92,.6)}
+#overdrive-banner.show{animation:odpop 1.6s ease-out forwards}
+@keyframes odpop{0%{opacity:0;transform:translateX(-50%) scale(.7)}14%{opacity:1;transform:translateX(-50%) scale(1.06)}24%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1)}}
+/* ------- screens ------- */
+.screen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;opacity:0;pointer-events:none;transition:opacity .45s ease;background:linear-gradient(180deg,rgba(11,16,32,.25),rgba(11,16,32,.7))}
+.screen.on{opacity:1;pointer-events:auto}
+#countdown{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;font-family:'Unbounded';font-weight:700;font-size:96px;color:var(--paper);opacity:0;pointer-events:none;text-shadow:0 0 40px rgba(159,216,255,.5)}
+#countdown.show{animation:cd 1s ease-out}
+@keyframes cd{0%{opacity:0;transform:scale(1.6)}18%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(.92)}}
+.title-wrap{text-align:center;transform:translateY(-4vh)}
+#game-title{font-family:'Unbounded';font-weight:700;font-size:clamp(44px,9vw,84px);letter-spacing:.04em;color:var(--paper);text-shadow:0 0 44px rgba(108,242,194,.4),0 0 90px rgba(159,216,255,.25)}
+#game-sub{margin-top:10px;font-size:14px;color:var(--dim);letter-spacing:.28em;text-transform:lowercase}
+.menu-stats{margin-top:30px;display:flex;gap:26px;font-size:13px;color:var(--dim)}
+.menu-stats b{display:block;font-family:'Unbounded';font-weight:500;font-size:20px;color:var(--paper);margin-bottom:3px}
+.hull-row{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:86vw}
+.hull{pointer-events:auto;cursor:pointer;border:1px solid rgba(143,160,196,.3);background:rgba(19,26,51,.55);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--dim);display:flex;align-items:center;gap:8px;transition:border-color .2s,color .2s}
+.hull .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.hull.sel{border-color:var(--ember);color:var(--paper)}
+.hull.locked{opacity:.42;cursor:default}
+.btn{pointer-events:auto;cursor:pointer;margin-top:34px;font-family:'Unbounded';font-weight:500;font-size:17px;letter-spacing:.06em;color:var(--ink);background:var(--aurora);border:none;border-radius:999px;padding:16px 52px;box-shadow:0 0 34px rgba(108,242,194,.45);transition:transform .15s ease,box-shadow .2s}
+.btn:hover{transform:scale(1.04);box-shadow:0 0 52px rgba(108,242,194,.65)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid rgba(143,160,196,.4);box-shadow:none;font-size:13px;padding:12px 30px;margin-top:14px}
+.btn.ghost:hover{border-color:var(--aurora);color:var(--aurora)}
+.settings-row{margin-top:26px;display:flex;gap:12px}
+.chip{pointer-events:auto;cursor:pointer;font-size:12px;color:var(--dim);border:1px solid rgba(143,160,196,.3);border-radius:999px;padding:7px 14px;background:rgba(19,26,51,.4)}
+.chip.on{color:var(--aurora);border-color:rgba(108,242,194,.55)}
+.menu-foot{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));font-size:11px;color:var(--dim);opacity:.7;text-align:center;line-height:1.7}
+#dead h2{font-family:'Unbounded';font-weight:700;font-size:clamp(26px,6vw,44px);color:var(--paper)}
+.dead-newbest{margin-top:10px;font-family:'Unbounded';font-size:14px;color:var(--ember);letter-spacing:.1em}
+.dead-grid{margin-top:26px;display:grid;grid-template-columns:auto auto;gap:10px 34px;font-size:14px;color:var(--dim)}
+.dead-grid b{font-family:'Unbounded';font-weight:500;font-size:18px;color:var(--paper)}
+#toast{position:fixed;left:50%;top:16%;transform:translateX(-50%) translateY(-8px);z-index:30;background:rgba(11,16,32,.8);border:1px solid rgba(108,242,194,.45);color:var(--aurora);padding:10px 18px;border-radius:12px;font-size:13.5px;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;backdrop-filter:blur(6px);text-align:center;max-width:80vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#pause-veil{position:fixed;inset:0;z-index:18;background:rgba(11,16,32,.72);display:none;align-items:center;justify-content:center;font-family:'Unbounded';font-size:20px;letter-spacing:.2em;color:var(--paper)}
+#pause-veil.on{display:flex}
+@media (prefers-reduced-motion: reduce){ .btn{box-shadow:none} #score{text-shadow:none} }
+@media (max-width:640px){
+  #score{font-size:26px}
+  #hud-missions{display:none}
+  #game-sub{letter-spacing:.18em}
+}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<canvas id="gl"></canvas>
+<div id="fx-vignette"></div>
+<div id="fx-flash"></div><div id="fx-hitflash"></div><div id="fx-goldflash"></div>
+<div class="lbx" id="lbx-top"></div><div class="lbx" id="lbx-bot"></div>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="OSCILLA home">
-        <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-name">OSCILLA</span>
-        <span class="brand-sub">INSTRUMENTS FOR SIGNAL ARCHITECTURE</span>
-      </a>
-      <nav class="primary-nav" aria-label="Primary">
-        <ul>
-          <li><a href="modules.html" aria-current="page">Modules</a></li>
-          <li><a href="technology.html">Technology</a></li>
-          <li><a href="lab.html">Lab</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="support.html">Support</a></li>
-        </ul>
-      </nav>
-      <div class="header-cta">
-        <a class="btn btn-solid" href="contact.html">Request access</a>
-        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+<div id="hud">
+  <div id="hud-score"><div id="score">0</div><div id="best-line">best 0</div></div>
+  <div id="hud-dist">0 m</div>
+  <div id="hud-missions"></div>
+  <div id="hud-hint"></div>
+  <button id="dash-btn">dash</button>
+  <div id="overdrive-banner">OVERDRIVE</div>
+</div>
+<div id="countdown"></div>
+<div id="pause-veil">paused</div>
+<div id="toast"></div>
 
-  <nav class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile">
-    <a href="index.html">Index <span class="anno">00</span></a>
-    <a href="modules.html">Modules <span class="anno">01</span></a>
-    <a href="technology.html">Technology <span class="anno">02</span></a>
-    <a href="lab.html">Lab <span class="anno">03</span></a>
-    <a href="about.html">About <span class="anno">04</span></a>
-    <a href="support.html">Support <span class="anno">05</span></a>
-    <a href="contact.html">Contact <span class="anno">06</span></a>
-    <div class="mobile-cta">
-      <a class="btn btn-solid" href="contact.html">Request access</a>
-    </div>
-  </nav>
+<div class="screen on" id="menu">
+  <div class="title-wrap">
+    <div id="game-title">OSCILLA</div>
+    <div id="game-sub">ride the resonance</div>
+  </div>
+  <div class="menu-stats">
+    <div><b id="ms-best">0</b>best</div>
+    <div><b id="ms-runs">0</b>runs</div>
+    <div><b id="ms-shards">0</b>shards</div>
+  </div>
+  <div class="hull-row" id="hull-row"></div>
+  <button class="btn" id="btn-start">fly</button>
+  <div class="settings-row">
+    <div class="chip on" id="chip-sound">sound on</div>
+    <div class="chip" id="chip-motion">reduced motion</div>
+  </div>
+  <div class="menu-foot">steer with mouse, touch or WASD · space to dash · m to mute · p to pause<br>built from scratch by stewiefeh studios</div>
+</div>
 
-  <aside class="rail" aria-hidden="true">
-    <span class="rail-index">OSC/26 &mdash; BER &middot; DET</span>
-    <div class="rail-progress"><div class="fill"></div></div>
-    <span class="rail-clock">T 00:00:00</span>
-  </aside>
+<div class="screen" id="dead">
+  <h2>run ended</h2>
+  <div class="dead-newbest" id="dead-newbest" style="display:none">new best</div>
+  <div class="dead-grid">
+    <div>score <b id="d-score">0</b></div>
+    <div>distance <b id="d-dist">0 m</b></div>
+    <div>shards <b id="d-shards">0</b></div>
+    <div>max combo <b id="d-combo">1.0×</b></div>
+  </div>
+  <div class="hull-row" id="dead-missions" style="flex-direction:column;align-items:center;gap:6px;margin-top:22px"></div>
+  <button class="btn" id="btn-again">fly again</button>
+  <button class="btn ghost" id="btn-menu">menu</button>
+</div>
 
-  <main id="main" class="load-wipe">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.161.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+/* ============================================================
+   OSCILLA — ride the resonance
+   The world is the music. One core rule: thread the light,
+   dodge the dark. Everything answers the beat.
+   ============================================================ */
 
-    <!-- ================================================================
-         HERO. Live oscilloscope, interactive: pointer position bends
-         frequency and amplitude of the drawn signal.
-         ================================================================= -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="stagger">
-          <p class="sec-kicker">MODULAR INSTRUMENTS / EST. 2019 / BERLIN &middot; DETROIT</p>
-          <h1>Precision instruments for <span class="accent">signal</span> architecture.</h1>
-          <p class="hero-lede">We build the part of your studio that does not guess. Analog cores held to four-decimal tolerances, firmware you can read in one sitting, and panels machined from a single billet.</p>
-          <div class="hero-actions">
-            <a class="btn btn-solid" href="modules.html">Explore the catalog <span class="btn-arrow">&rarr;</span></a>
-            <a class="btn" href="technology.html">Read the technology</a>
-          </div>
-          <dl class="hero-meta">
-            <div><dt>Tolerance held</dt><dd><b>&plusmn;0.02%</b></dd></div>
-            <div><dt>Modules shipped</dt><dd><b>41,300</b></dd></div>
-            <div><dt>Median build age</dt><dd><b>4.2 yrs</b></dd></div>
-            <div><dt>Firmware license</dt><dd><b>CERN-OHL-S</b></dd></div>
-          </dl>
-        </div>
-        <div class="scope-frame ticks" data-x>
-          <canvas data-scope data-wave="sum" data-harmonics="5" data-freq="1.1" role="img" aria-label="Animated oscilloscope trace of a summed harmonic waveform. Pointer movement changes frequency and amplitude."></canvas>
-          <div class="scope-hud">
-            <span>CH1 &middot; 5 HARM &middot; 48&nbsp;kHz</span>
-            <span class="live">SIGNAL LIVE</span>
-            <span>MOVE POINTER TO BEND</span>
-          </div>
-        </div>
-      </div>
-    </section>
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+const rand = (a=1,b)=> b===undefined ? Math.random()*a : a+Math.random()*(b-a);
+const TAU = Math.PI*2;
+const nowSec=()=>performance.now()/1000;
 
-    <!-- ================================================================
-         TICKER. Technical readouts.
-         ================================================================= -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>VCO CORE DRIFT <b>0.0002%</b></span><span class="tick-sep">/</span>
-        <span>BATCH QC PASS RATE <b>99.7%</b></span><span class="tick-sep">/</span>
-        <span>FW 3.2.0 SHIPPED <b>OCT 2026</b></span><span class="tick-sep">/</span>
-        <span>WARRANTY <b>5 YEARS</b></span><span class="tick-sep">/</span>
-        <span>PANEL BILLET <b>6061-T6</b></span><span class="tick-sep">/</span>
-        <span>JACK CYCLES RATED <b>10,000</b></span><span class="tick-sep">/</span>
-        <span>SCHEMATICS <b>PUBLISHED</b></span><span class="tick-sep">/</span>
-      </div>
-    </div>
+/* ---------------- save ---------------- */
+const SAVE_KEY='oscilla_save_v1';
+const DEFAULT_SAVE={v:1,best:0,runs:0,shards:0,dist:0,sound:true,reducedMotion:null,hull:0,tut:0,
+  missions:[],missionSeed:0,unlockedHi:0};
+let save;
+try{ save=Object.assign({},DEFAULT_SAVE,JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')); }
+catch(e){ save=Object.assign({},DEFAULT_SAVE); }
+save.v=1;
+const persist=()=>{ try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){} };
 
-    <!-- ================================================================
-         01 / THE RACK. Interactive module explorer.
-         ================================================================= -->
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-head reveal-line">
-          <span class="sec-index">01</span>
-          <span class="rule"></span>
-          <span class="sec-kicker">The rack</span>
-        </div>
-        <h2 class="sec-title reveal">Every module earns its horsepower.</h2>
-        <p class="sec-lede reveal mb-8">Select a module to inspect it. The rack is navigable by keyboard: arrows move, Home and End jump. Each module below is a real instrument in the catalog, not a placeholder.</p>
+/* ---------------- palettes (hulls) ---------------- */
+const HULLS=[
+  {name:'aurora',  cost:0,     core:0x6cf2c2, trail:0x6cf2c2, trim:0x9fd8ff},
+  {name:'glacial', cost:500,   core:0x9fd8ff, trail:0x9fd8ff, trim:0xe8eefc},
+  {name:'ember',   cost:2000,  core:0xffb35c, trail:0xffb35c, trim:0xffe3b0},
+  {name:'signal',  cost:5000,  core:0xff5470, trail:0xff5470, trim:0xffb35c},
+  {name:'eclipse', cost:12000, core:0xc9b8ff, trail:0xc9b8ff, trim:0x6cf2c2},
+];
+const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reducedMotion = save.reducedMotion===null ? reducedMedia.matches : save.reducedMotion;
 
-        <div class="rack-wrap reveal">
-          <div class="rack" role="listbox" aria-label="Module rack">
-            <button class="rack-row" role="option" aria-selected="true" data-detail='<p class="anno anno-amber mb-4">01 &middot; VOICE</p><h3>HELIOS-8</h3><p class="mb-4">Eight-voice polyphonic voice architecture. Two analog oscillators per voice with a discrete waveshaper between them, so the wavetables stay clean and the overtones stay analog. 42&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">8 voice</span><span class="chip chip-amber">42 HP</span><span class="chip">CV per voice</span></div><a class="tlink" href="helios-8.html">Full module page</a>'>
-              <span class="rk-idx">01</span>
-              <span class="rk-name">HELIOS-8<small>8-voice polyphonic voice architecture</small></span>
-              <span class="rk-hp">42 HP</span>
-              <span class="rk-led"></span>
-            </button>
-            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">02 &middot; PROCESSING</p><h3>TESSERA</h3><p class="mb-4">Granular sample processor with a spatial window engine. 2,048 grains of polyphony, stereo spread on a per-grain basis, and a scrub mode that treats the buffer as terrain. 18&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Granular</span><span class="chip chip-amber">18 HP</span><span class="chip">CV scrub</span></div><a class="tlink" href="tessera.html">Full module page</a>'>
-              <span class="rk-idx">02</span>
-              <span class="rk-name">TESSERA<small>Granular sample processor</small></span>
-              <span class="rk-hp">18 HP</span>
-              <span class="rk-led"></span>
-            </button>
-            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">03 &middot; PROCESSING</p><h3>KILN</h3><p class="mb-4">Discrete low-pass filter with a thermal drive stage. The drive transistor is heated deliberately: the response curve bends as it warms, and that bend is the instrument. 10&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Filter</span><span class="chip chip-amber">10 HP</span><span class="chip">Analog drive</span></div>'>
-              <span class="rk-idx">03</span>
-              <span class="rk-name">KILN<small>Discrete LP filter, thermal drive</small></span>
-              <span class="rk-hp">10 HP</span>
-              <span class="rk-led"></span>
-            </button>
-            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">04 &middot; MODULATION</p><h3>MERIDIAN</h3><p class="mb-4">Quad envelope generator with synchronized LFOs. Each channel can freewheel, sync to the bus clock, or be retriggered from its neighbor, so four envelopes can drift into phase musically. 14&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Envelope</span><span class="chip chip-amber">14 HP</span><span class="chip">4 LFO</span></div>'>
-              <span class="rk-idx">04</span>
-              <span class="rk-name">MERIDIAN<small>Quad envelope + synced LFOs</small></span>
-              <span class="rk-hp">14 HP</span>
-              <span class="rk-led"></span>
-            </button>
-            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">05 &middot; SEQUENCING</p><h3>ARRAY-16</h3><p class="mb-4">Sixteen-stage sequencer with per-stage ratchets, probability, and a skip engine that follows the musical beat instead of erasing it. Patterns live in eight banks of A/B. 26&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Sequencer</span><span class="chip chip-amber">26 HP</span><span class="chip">8 banks</span></div>'>
-              <span class="rk-idx">05</span>
-              <span class="rk-name">ARRAY-16<small>16-stage sequencer, probability engine</small></span>
-              <span class="rk-hp">26 HP</span>
-              <span class="rk-led"></span>
-            </button>
-            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">06 &middot; PROCESSING</p><h3>FLUX CORE</h3><p class="mb-4">Stereo multi-effect with a normalized feedback routing matrix. Delay, diffuse, and foldback live on one page, and any send can be patched back into any return. 16&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Effects</span><span class="chip chip-amber">16 HP</span><span class="chip">Feedback matrix</span></div>'>
-              <span class="rk-idx">06</span>
-              <span class="rk-name">FLUX CORE<small>Stereo effects, feedback matrix</small></span>
-              <span class="rk-hp">16 HP</span>
-              <span class="rk-led"></span>
-            </button>
-            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">07 &middot; UTILITY</p><h3>PHANTOM GRID</h3><p class="mb-4">Four-channel clock, divider, and gate processor. Swing is continuous from 50 to 75 percent, and each output can be remapped live without stopping the transport. 8&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Clock</span><span class="chip chip-amber">8 HP</span><span class="chip">Gate logic</span></div>'>
-              <span class="rk-idx">07</span>
-              <span class="rk-name">PHANTOM GRID<small>Quad clock / divider / gate logic</small></span>
-              <span class="rk-hp">8 HP</span>
-              <span class="rk-led"></span>
-            </button>
-            <button class="rack-row" role="option" aria-selected="false" data-detail='<p class="anno anno-amber mb-4">08 &middot; UTILITY</p><h3>OBSIDIAN MIX</h3><p class="mb-4">Six-channel mixer with per-channel drive and a performance mute group. Headroom is measured and published, not marketed: every channel clips at the same point, every time. 12&nbsp;HP.</p><div class="tag-row mb-4"><span class="chip">Mixer</span><span class="chip chip-amber">12 HP</span><span class="chip">Per-channel drive</span></div>'>
-              <span class="rk-idx">08</span>
-              <span class="rk-name">OBSIDIAN MIX<small>6-channel mixer, measured headroom</small></span>
-              <span class="rk-hp">12 HP</span>
-              <span class="rk-led"></span>
-            </button>
-          </div>
-          <div class="rack-detail panel-inset swap" aria-live="polite"></div>
-        </div>
-        <p class="rack-hint">NAVIGATE WITH <kbd>&uarr;</kbd> <kbd>&darr;</kbd> &middot; HOME / END TO JUMP &middot; ENTER OPENS THE MODULE</p>
-      </div>
-    </section>
+/* ============================================================
+   SOUND — everything synthesized, zero audio files.
+   A look-ahead scheduler (25ms tick / 120ms horizon) keeps the
+   game grid and the music grid on one clock.
+   ============================================================ */
+const BPM=112, SPB=60/BPM, BAR=SPB*4;
+const PENT=[0,3,5,7,10]; // A minor pentatonic offsets
+const freq=n=>220*Math.pow(2,n/12);
+const CHORDS=[ // bars, semitone offsets from A3, minor-leaning cinematic loop
+  [-24,-12,-5,0,3],   // Am
+  [-29,-17,-10,-5,0], // F
+  [-27,-15,-8,-3,3],  // C
+  [-26,-14,-7,-2,2],  // G
+];
 
-    <!-- ================================================================
-         02 / ENGINEERING. Bento architecture cells.
-         ================================================================= -->
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-head reveal-line">
-          <span class="sec-index">02</span>
-          <span class="rule"></span>
-          <span class="sec-kicker">Architecture</span>
-        </div>
-        <h2 class="sec-title reveal">Four decisions that define the instruments.</h2>
-        <p class="sec-lede reveal mb-8">Everything in the catalog follows from these. They are written down here so you can argue with them.</p>
+const Snd={
+  ctx:null, master:null, musicBus:null, sfxBus:null, conv:null,
+  started:false, step:0, nextTime:0, timer:null, intensity:0, target:0,
+  layerGain:[], enabled:save.sound, chordIdx:0, overdrive:false,
+  ensure(){
+    if(this.ctx) { if(this.ctx.state==='suspended') this.ctx.resume(); return this.ctx; }
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return null;
+    const c=new AC(); this.ctx=c;
+    this.master=c.createGain(); this.master.gain.value=this.enabled?0.9:0;
+    const comp=c.createDynamicsCompressor();
+    comp.threshold.value=-14; comp.ratio.value=4; comp.attack.value=0.004; comp.release.value=0.24;
+    this.master.connect(comp); comp.connect(c.destination);
+    this.musicBus=c.createGain(); this.musicBus.gain.value=0.8; this.musicBus.connect(this.master);
+    this.sfxBus=c.createGain(); this.sfxBus.gain.value=0.95; this.sfxBus.connect(this.master);
+    // gentle air on music
+    this.conv=c.createConvolver();
+    const len=c.sampleRate*1.6, buf=c.createBuffer(2,len,c.sampleRate);
+    for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);
+      for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)*0.5;}
+    this.conv.buffer=buf; this.conv.connect(this.musicBus);
+    // layer gains: pad, bass, drums, arp, lead
+    for(let i=0;i<5;i++){
+      const g=c.createGain(); g.gain.value=i===0?0.32:0; g.connect(this.musicBus);
+      g.connect(this.conv); this.layerGain.push(g);
+    }
+    this.nextTime=c.currentTime+0.08;
+    this.timer=setInterval(()=>this.tick(),25);
+    return c;
+  },
+  now(){ return this.ctx ? this.ctx.currentTime : performance.now()/1000; },
+  setEnabled(on){ this.enabled=on; if(this.master) this.master.gain.setTargetAtTime(on?0.9:0,this.ctx.currentTime,0.05); },
+  setIntensity(v){ this.target=clamp(v,0,1); },
+  startRun(){ this.step=0; this.chordIdx=0; if(this.ctx) this.nextTime=Math.max(this.nextTime,this.ctx.currentTime+0.06); },
+  tick(){
+    if(!this.ctx||this.ctx.state!=='running') return;
+    const c=this.ctx;
+    this.intensity=lerp(this.intensity,this.target,0.06);
+    const I=this.intensity;
+    this.layerGain[0].gain.setTargetAtTime(0.30,c.currentTime,0.4);
+    this.layerGain[1].gain.setTargetAtTime(I>0.12?0.34:0,c.currentTime,0.35);
+    this.layerGain[2].gain.setTargetAtTime(I>0.3?0.5:0,c.currentTime,0.3);
+    this.layerGain[3].gain.setTargetAtTime(I>0.55?0.26:0,c.currentTime,0.3);
+    this.layerGain[4].gain.setTargetAtTime(this.overdrive?0.3:0,c.currentTime,0.25);
+    while(this.nextTime < c.currentTime+0.12){
+      this.playStep(this.step,this.nextTime);
+      this.nextTime+=SPB/4; this.step++;
+    }
+  },
+  playStep(s,t){
+    const c=this.ctx, I=this.intensity, bar=Math.floor(s/16), pos=s%16;
+    const chord=CHORDS[bar%4];
+    // pad: one soft stab per bar, decaying
+    if(pos===0){ chord.forEach((n,i)=>this.tone(t,freq(n+12),BAR*0.9,'sawtooth',0.016,this.layerGain[0],600+I*1400,i===0?0.02:0)); }
+    // bass: 8ths, root + octave pattern
+    if(I>0.12 && pos%2===0){
+      const n=chord[0]+(pos%8===6?12:0);
+      this.tone(t,freq(n),SPB/4*0.9,'sawtooth',0.14,this.layerGain[1],220,false,0.01);
+    }
+    // drums
+    if(I>0.3){
+      if(pos%4===0) this.kick(t,this.layerGain[2]);
+      if(pos===8 && bar%2===1) this.kick(t,this.layerGain[2]);
+      if(pos===4||pos===12) this.clap(t,this.layerGain[2]);
+    }
+    if(I>0.55 && pos%2===1) this.hat(t,this.layerGain[2],pos%4===3?0.5:0.22);
+    // arp: 16ths on pentatonic of current chord top
+    if(I>0.55 && pos%2===0){
+      const pool=[chord[2]+12,chord[3]+12,chord[4]+12,chord[3]+24,chord[2]+24];
+      const n=pool[(pos/2)%pool.length];
+      this.tone(t,freq(n),SPB/4*0.7,'square',0.045,this.layerGain[3],2400,false,0.006);
+    }
+    // lead motif when overdriven
+    if(this.overdrive){
+      const motif=[0,null,3,null,7,null,10,7];
+      const m=motif[pos%8];
+      if(m!==null && pos%2===0) this.tone(t,freq(chord[3]+12+m),SPB/2,'triangle',0.07,this.layerGain[4],3200,false,0.008);
+    }
+    // riser into every 8-bar turn
+    if(pos===12 && bar%8===7) this.riserNoise(t,BAR/4);
+  },
+  tone(t,f,dur,type,gain,dest,lp=2000,detune=false,atk=0.005){
+    const c=this.ctx; if(!c) return;
+    const o=c.createOscillator(); o.type=type; o.frequency.value=f;
+    const g=c.createGain(); const flt=c.createBiquadFilter(); flt.type='lowpass'; flt.frequency.value=lp;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gain,t+atk);
+    g.gain.setTargetAtTime(0,t+dur*0.6,dur*0.28);
+    o.connect(flt); flt.connect(g); g.connect(dest);
+    o.start(t); o.stop(t+dur+0.6);
+    if(detune){ const o2=c.createOscillator(); o2.type=type; o2.frequency.value=f*1.006; o2.connect(flt); o2.start(t); o2.stop(t+dur+0.6); }
+  },
+  kick(t,dest){
+    const c=this.ctx,o=c.createOscillator(),g=c.createGain();
+    o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(42,t+0.12);
+    g.gain.setValueAtTime(0.8,t); g.gain.setTargetAtTime(0,t+0.02,0.09);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t+0.3);
+  },
+  clap(t,dest){
+    const c=this.ctx, len=0.12, b=c.createBuffer(1,c.sampleRate*len,c.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.4);
+    const s=c.createBufferSource(); s.buffer=b;
+    const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1900; f.Q.value=1.1;
+    const g=c.createGain(); g.gain.value=0.5;
+    s.connect(f);f.connect(g);g.connect(dest); s.start(t);
+  },
+  hat(t,dest,vol){
+    const c=this.ctx,len=0.045,b=c.createBuffer(1,c.sampleRate*len,c.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+    const s=c.createBufferSource(); s.buffer=b;
+    const f=c.createBiquadFilter(); f.type='highpass'; f.frequency.value=8000;
+    const g=c.createGain(); g.gain.value=vol;
+    s.connect(f);f.connect(g);g.connect(dest); s.start(t);
+  },
+  riserNoise(t,dur){
+    const c=this.ctx,b=c.createBuffer(1,c.sampleRate*dur,c.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(i/d.length,2);
+    const s=c.createBufferSource(); s.buffer=b;
+    const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.setValueAtTime(400,t);
+    f.frequency.exponentialRampToValueAtTime(6000,t+dur); f.Q.value=2;
+    const g=c.createGain(); g.gain.value=0.16;
+    s.connect(f);f.connect(g);g.connect(this.layerGain[0]); s.start(t);
+  },
+  /* ---- sfx ---- */
+  collect(streak){
+    const c=this.ctx; if(!c) return;
+    const oct=Math.min(3,Math.floor(streak/5));
+    const n=PENT[streak%PENT.length]+12*oct;
+    const t=c.currentTime;
+    this.tone(t,freq(48+n),0.16,'sine',0.22,this.sfxBus,6000,false,0.002);
+    this.tone(t+0.03,freq(60+n),0.12,'sine',0.1,this.sfxBus,8000,false,0.002);
+  },
+  ring(){
+    const c=this.ctx; if(!c) return; const t=c.currentTime;
+    this.tone(t,freq(36),0.4,'triangle',0.2,this.sfxBus,3000,false,0.004);
+    this.tone(t,freq(48),0.35,'sine',0.16,this.sfxBus,5000,false,0.004);
+    this.whoosh(0.5,1400);
+  },
+  gold(){
+    const c=this.ctx; if(!c) return; const t=c.currentTime;
+    [0,4,7,12,16].forEach((n,i)=>this.tone(t+i*0.055,freq(48+n),0.3,'sine',0.16,this.sfxBus,7000,false,0.002));
+  },
+  whoosh(vol=0.3,f=900){
+    const c=this.ctx; if(!c) return; const t=c.currentTime;
+    const b=c.createBuffer(1,c.sampleRate*0.4,c.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,1.5);
+    const s=c.createBufferSource(); s.buffer=b;
+    const flt=c.createBiquadFilter(); flt.type='bandpass';
+    flt.frequency.setValueAtTime(f*0.4,t); flt.frequency.exponentialRampToValueAtTime(f*2,t+0.15);
+    flt.frequency.exponentialRampToValueAtTime(f*0.5,t+0.4); flt.Q.value=1.4;
+    const g=c.createGain(); g.gain.value=vol;
+    s.connect(flt);flt.connect(g);g.connect(this.sfxBus); s.start(t);
+  },
+  dash(){
+    const c=this.ctx; if(!c) return; const t=c.currentTime;
+    const o=c.createOscillator(),g=c.createGain(); o.type='sawtooth';
+    o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(900,t+0.22);
+    g.gain.setValueAtTime(0.16,t); g.gain.setTargetAtTime(0,t+0.12,0.09);
+    o.connect(g); g.connect(this.sfxBus); o.start(t); o.stop(t+0.5);
+    this.whoosh(0.35,1600);
+  },
+  near(){
+    const c=this.ctx; if(!c) return; const t=c.currentTime;
+    this.tone(t,freq(24),0.3,'sine',0.24,this.sfxBus,600,false,0.003);
+    this.whoosh(0.28,700);
+  },
+  death(){
+    const c=this.ctx; if(!c) return; const t=c.currentTime;
+    const o=c.createOscillator(),g=c.createGain(); o.type='sawtooth';
+    o.frequency.setValueAtTime(220,t); o.frequency.exponentialRampToValueAtTime(30,t+0.9);
+    g.gain.setValueAtTime(0.3,t); g.gain.setTargetAtTime(0,t+0.15,0.3);
+    o.connect(g); g.connect(this.sfxBus); o.start(t); o.stop(t+1.4);
+    this.whoosh(0.5,300);
+    this.setIntensity(0.02);
+  },
+  ui(){ const c=this.ctx; if(!c) return; this.tone(c.currentTime,freq(69),0.08,'sine',0.12,this.sfxBus,6000,false,0.002); },
+  unlock(){
+    const c=this.ctx; if(!c) return; const t=c.currentTime;
+    [0,7,12,19,24].forEach((n,i)=>this.tone(t+i*0.09,freq(36+n),0.5,'triangle',0.16,this.sfxBus,5000,false,0.005));
+  },
+};
+/* ============================================================
+   SCENE — blue hour. ink night, aurora light, warm ember horizon.
+   ============================================================ */
+const canvas=$('gl');
+const isMobile=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,isMobile?1.5:2));
+renderer.setSize(innerWidth,innerHeight);
 
-        <div class="bento reveal">
-          <div class="col-7">
-            <p class="anno anno-amber mb-4">A / ANALOG FIRST</p>
-            <h3 class="mb-4">The core is analog. The computer stays in its lane.</h3>
-            <p class="text-mid">Every voice, filter, and envelope in the catalog is analog end to end. Digital blocks exist where they are genuinely better: the sequencer's memory, TESSERA's granular engine, the calibration system. We publish which is which. A module page that hides its architecture is a module we would not buy.</p>
-          </div>
-          <div class="col-5">
-            <p class="anno anno-amber mb-4">B / MEASURED, NOT MARKETED</p>
-            <h3 class="mb-4">Specs carry four decimals.</h3>
-            <p class="text-mid">Headroom, drift, crosstalk, and jack cycle counts are measured on the production line and printed on the spec sheet, per batch. The numbers move a little between batches. That is honest, and it is the point.</p>
-          </div>
-          <div class="col-5">
-            <p class="anno anno-amber mb-4">C / FIRMWARE IS YOURS</p>
-            <h3 class="mb-4">Every line of firmware is published.</h3>
-            <p class="text-mid">Under CERN-OHL-S. If the sequencer does something you do not like, the fix is in your hands, and the hardware accepts signed community builds. Two features in the current firmware were contributed by users and shipped unmodified.</p>
-          </div>
-          <div class="col-7">
-            <p class="anno anno-amber mb-4">D / REPAIR IS DESIGN</p>
-            <h3 class="mb-4">The instrument is built to be opened.</h3>
-            <p class="text-mid">Panel screws, not glue. Socketed ICs, labeled harnesses, and a service manual with board-level diagrams for every module. The median age of an OSCILLA instrument in the field is 4.2 years and 96% of them still work. Repairability is why.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x0b1020,0.012);
+const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,0.1,320);
 
-    <!-- ================================================================
-         03 / MEASUREMENTS. Count-up stats.
-         ================================================================= -->
-    <section class="section section-tight">
-      <div class="wrap">
-        <div class="stat-row reveal">
-          <div class="stat-block">
-            <span class="stat-num" data-count="41.3">0</span><span class="stat-num unit">k</span>
-            <span class="stat-label">Modules shipped since 2019</span>
-          </div>
-          <div class="stat-block">
-            <span class="stat-num" data-count="99.7">0</span><span class="stat-num unit">%</span>
-            <span class="stat-label">Batch QC pass rate, trailing 12 months</span>
-          </div>
-          <div class="stat-block">
-            <span class="stat-num" data-count="0.02">0</span><span class="stat-num unit">%</span>
-            <span class="stat-label">Worst-case tuning tolerance held</span>
-          </div>
-          <div class="stat-block">
-            <span class="stat-num" data-count="96">0</span><span class="stat-num unit">%</span>
-            <span class="stat-label">Field instruments still in service</span>
-          </div>
-        </div>
-      </div>
-    </section>
+scene.add(new THREE.HemisphereLight(0x9fd8ff,0x0b1020,0.75));
+const dir=new THREE.DirectionalLight(0xffb35c,0.5); dir.position.set(-4,6,2); scene.add(dir);
 
-    <!-- ================================================================
-         04 / PHILOSOPHY
-         ================================================================= -->
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-head reveal-line">
-          <span class="sec-index">03</span>
-          <span class="rule"></span>
-          <span class="sec-kicker">Position</span>
-        </div>
-        <div class="grid-12">
-          <div class="col-7 reveal-left">
-            <h2 class="sec-title">The machine is the instrument. The manual is part of the sound.</h2>
-            <p class="measure mb-4">Most gear is designed to disappear. It hides its architecture behind presets and pretends the signal path is magic. We think that is backwards. When you can see the signal path, you can play it. A patch stops being a preset and starts being an argument you are having with physics.</p>
-            <p class="measure mb-4">So every OSCILLA panel is a drawing first: the blocks are where the signal actually flows, the annotations are the real values, and the silkscreen says what the circuit does instead of what marketing wishes it did. If a knob position surprises you, the silkscreen has already explained why.</p>
-            <p class="measure">This costs us velocity. A panel revision takes weeks of drafting before a single board is cut. It buys us instruments that people still understand a decade later, which is the only kind we are interested in making.</p>
-          </div>
-          <div class="col-5 reveal">
-            <div class="panel ticks">
-              <p class="anno mb-4">PRINCIPLE / 01</p>
-              <p class="pull" style="border:none;padding:0;margin:0 0 var(--s-5) 0">An instrument you can read is an instrument you can repair, modify, and outlive.</p>
-              <p class="anno mb-4">PRINCIPLE / 02</p>
-              <p class="mb-4" style="font-size:var(--step--1);color:var(--ink-mid)">Publish the measurements. Let the numbers argue.</p>
-              <p class="anno mb-4">PRINCIPLE / 03</p>
-              <p class="mb-4" style="font-size:var(--step--1);color:var(--ink-mid)">If a feature needs a manual to discover, it is not a feature yet.</p>
-              <p class="anno">PRINCIPLE / 04</p>
-              <p style="font-size:var(--step--1);color:var(--ink-mid)">Drift is not a defect. It is a voice.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+/* sky dome with aurora + stars + ember horizon */
+const skyMat=new THREE.ShaderMaterial({
+  side:THREE.BackSide, depthWrite:false, fog:false,
+  uniforms:{uTime:{value:0},uMotion:{value:reducedMotion?0:1}},
+  vertexShader:`varying vec3 vDir; void main(){ vDir=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`
+    varying vec3 vDir; uniform float uTime,uMotion;
+    float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+    float band(vec2 uv,float seed){
+      float x=uv.x*2.6+seed*9.0;
+      float w=sin(x*2.1+uTime*0.11*uMotion)*0.5+sin(x*4.7-uTime*0.16*uMotion)*0.3+sin(x*9.3+uTime*0.07*uMotion)*0.2;
+      float c=0.66+w*0.055+seed*0.12;
+      return exp(-pow(uv.y-c,2.0)*130.0);
+    }
+    void main(){
+      vec3 d=normalize(vDir);
+      float h=clamp(d.y*0.5+0.5,0.0,1.0);
+      vec3 col=mix(vec3(0.043,0.055,0.11),vec3(0.035,0.045,0.095),h);
+      col=mix(col,vec3(0.10,0.13,0.28),smoothstep(0.35,0.9,h)*0.5);
+      // ember horizon
+      col+=vec3(1.0,0.62,0.30)*exp(-pow(h-0.5+0.42,2.0)*50.0)*0.30;
+      // aurora curtains
+      vec2 uv=vec2(atan(d.z,d.x)/6.2831853+0.5,d.y);
+      float b1=band(uv,0.0), b2=band(uv,0.55)*0.7;
+      float flick=0.75+0.25*sin(uTime*0.9*uMotion+uv.x*20.0);
+      col+=vec3(0.42,0.95,0.76)*b1*flick*0.5;
+      col+=vec3(0.62,0.85,1.0)*b2*flick*0.35;
+      col+=vec3(0.55,0.9,1.0)*b1*b2*0.4;
+      // stars
+      vec2 sp=floor(d.xz/max(0.12,abs(d.y))*260.0);
+      float s=step(0.9975,hash(sp))*smoothstep(0.1,0.5,h);
+      col+=vec3(0.9)*s*(0.5+0.5*sin(uTime*3.0+hash(sp)*40.0)*uMotion);
+      gl_FragColor=vec4(col,1.0);
+    }`
+});
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(280,32,20),skyMat));
 
-    <!-- ================================================================
-         05 / FROM THE LAB
-         ================================================================= -->
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-head reveal-line">
-          <span class="sec-index">04</span>
-          <span class="rule"></span>
-          <span class="sec-kicker">From the lab</span>
-        </div>
-        <div class="post-list reveal">
-          <a class="post-row" href="lab-drift.html">
-            <time datetime="2026-09-30">2026-09-30</time>
-            <div>
-              <h3>Field notes on drift</h3>
-              <p>Why our oscillators are allowed to be 0.02% wrong, and what that wrongness does to a pad sound that perfect tuning cannot.</p>
-            </div>
-            <span class="post-arrow">&rarr;</span>
-          </a>
-          <a class="post-row" href="lab.html">
-            <time datetime="2026-08-14">2026-08-14</time>
-            <div>
-              <h3>Tolerance stacks and the myth of the golden unit</h3>
-              <p>How a four-decimal spec becomes a pile of parts that actually meets it, and why the last 0.01% costs more than everything before it.</p>
-            </div>
-            <span class="post-arrow">&rarr;</span>
-          </a>
-          <a class="post-row" href="lab.html">
-            <time datetime="2026-06-02">2026-06-02</time>
-            <div>
-              <h3>Thermal drive, explained by a blowtorch</h3>
-              <p>The KILN story: a filter stage we kept overheating on purpose until it became the product.</p>
-            </div>
-            <span class="post-arrow">&rarr;</span>
-          </a>
-        </div>
-        <div class="mt-6 reveal">
-          <a class="tlink" href="lab.html">All lab notes</a>
-        </div>
-      </div>
-    </section>
+/* cloud sea below */
+const seaMat=new THREE.ShaderMaterial({
+  transparent:true, fog:false,
+  uniforms:{uTime:{value:0},uMotion:{value:reducedMotion?0:1}},
+  vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`
+    varying vec2 vUv; uniform float uTime,uMotion;
+    void main(){
+      float y=vUv.y;
+      float w=sin(y*90.0+uTime*0.6*uMotion)*0.5+sin(y*37.0-uTime*0.35*uMotion)*0.5;
+      float bands=smoothstep(0.35,0.9,0.5+0.5*w);
+      float fade=smoothstep(0.0,0.35,y)*smoothstep(1.0,0.55,y);
+      vec3 col=mix(vec3(0.05,0.07,0.14),vec3(0.42,0.95,0.76)*0.35,bands);
+      gl_FragColor=vec4(col,fade*0.55);
+    }`
+});
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(560,420),seaMat);
+sea.rotation.x=-Math.PI/2; sea.position.y=-14; scene.add(sea);
 
-    <!-- ================================================================
-         06 / CTA
-         ================================================================= -->
-    <section class="section">
-      <div class="wrap">
-        <div class="panel ticks reveal center" style="padding-block:var(--s-8)">
-          <p class="sec-kicker mb-4">NEXT BUILD SLOT / JANUARY 2027</p>
-          <h2 style="font-size:var(--step-4);max-width:22ch;margin-inline:auto">Buy once. Measure forever.</h2>
-          <p class="sec-lede" style="margin-inline:auto;margin-top:var(--s-4)">The catalog is small on purpose. Request access to the next production run, or book a bench demo at either studio.</p>
-          <div class="hero-actions" style="justify-content:center">
-            <a class="btn btn-solid" href="contact.html">Request access <span class="btn-arrow">&rarr;</span></a>
-            <a class="btn" href="modules.html">Browse modules</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-head reveal-line">
-          <span class="sec-index">08</span>
-          <span class="rule"></span>
-          <span class="sec-kicker">Field reports</span>
-        </div>
-        <div class="grid-3 reveal">
-          <figure class="quote-card">
-            <blockquote>"Batch 2026-06, serial 0614. Nine months of touring and the tuning error on the certificate is still the number I measure at soundcheck. That has never been true of anything else in my rack."</blockquote>
-            <figcaption>D. OKAFOR / TOURING / WROTE TO FRONT@ 2026-09-12</figcaption>
-          </figure>
-          <figure class="quote-card">
-            <blockquote>"I bought TESSERA for the buffer and stayed for the firmware. The release notes are better reading than most magazines I subscribe to, which is a strange thing to type about a grain sampler."</blockquote>
-            <figcaption>M. HALVORSEN / OSLO / FORUM POST, QUOTED WITH PERMISSION</figcaption>
-          </figure>
-          <figure class="quote-card">
-            <blockquote>"Sent a KILN in with a scratch I caused. Came back with the scratch fixed, free of charge, and a repair note that was kinder about my screwdriver technique than it needed to be."</blockquote>
-            <figcaption>R. TANAKA / BERLIN / REPAIR TICKET 26-1147</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+/* lights palette */
+const COL_AURORA=0x6cf2c2, COL_GLACIAL=0x9fd8ff, COL_EMBER=0xffb35c, COL_ALARM=0xff5470, COL_DEEP=0x131a33;
 
-    <section class="section">
-      <div class="wrap" style="max-width:56rem">
-        <div class="sec-head reveal-line">
-          <span class="sec-index">09</span>
-          <span class="rule"></span>
-          <span class="sec-kicker">Asked often</span>
-        </div>
-        <details class="faq-item reveal" id="faq-first-batch">
-          <summary>Which module should I buy first?</summary>
-          <div class="faq-body">
-            <p>HELIOS-8, PHANTOM GRID, and OBSIDIAN MIX, in that order, if you are starting from an empty case. The full reasoning is on the <a href="modules.html">catalog page</a>, under "buying without a guru."</p>
-          </div>
-        </details>
-        <details class="faq-item reveal" id="faq-faith">
-          <summary>Do the batch measurements actually matter to how a module sounds?</summary>
-          <div class="faq-body">
-            <p>Some of them, some of the time, to some ears. The drift note in the <a href="lab.html">lab</a> covers what nine engineers heard blind and what they did not. What the measurements always matter to is repair, resale, and trust, which are also part of how an instrument sounds to the person paying for it.</p>
-          </div>
-        </details>
-        <details class="faq-item reveal" id="faq-direct">
-          <summary>Why can I not order directly from this site?</summary>
-          <div class="faq-body">
-            <p>Because the shops in our <a href="dealers.html">dealer network</a> answer questions, keep demo racks, and accept warranty returns, and those services are worth more to you than the margin we would keep by cutting them out. Identical prices everywhere, so choosing the dealer costs you nothing.</p>
-          </div>
-        </details>
-      </div>
-    </section>
+/* glass spires framing the flight line */
+const spireGeo=new THREE.BoxGeometry(1,1,1);
+const spireMat=new THREE.MeshLambertMaterial({color:COL_DEEP,emissive:0x1a2f4a,transparent:true,opacity:0.92});
+const SPIRE_N=64;
+const spires=new THREE.InstancedMesh(spireGeo,spireMat,SPIRE_N);
+spires.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+scene.add(spires);
+const spireData=[];
+for(let i=0;i<SPIRE_N;i++) spireData.push({x:0,y:0,z:0,sx:1,sy:1,sz:1,rot:0});
+function resetSpire(d,far){
+  const side=Math.random()<0.5?-1:1;
+  d.x=side*(10.5+Math.random()*9);
+  d.z=-far-Math.random()*40;
+  d.sx=1.2+Math.random()*3.4; d.sy=6+Math.random()*30; d.sz=1.2+Math.random()*3.4;
+  d.y=-16+d.sy*0.42;
+  d.rot=Math.random()*0.4-0.2;
+}
 
-  
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-head reveal-line">
-          <span class="sec-index">10</span>
-          <span class="rule"></span>
-          <span class="sec-kicker">The ledger</span>
-        </div>
-        <div class="reveal">
-          <table class="spec-table">
-            <caption>EVERY CLAIM ON THIS SITE, AND WHERE IT IS PROVEN</caption>
-            <thead>
-              <tr><th scope="col">Claim</th><th scope="col">Where it is proven</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Tuning within 0.02%</td><td><a href="lab-tolerance.html">Tolerance stack note</a>, <a href="technology.html">QC record</a>, per-batch certificates</td></tr>
-              <tr><td>Drift you can hear is a choice</td><td><a href="lab-drift.html">Blind listening study</a>, nine engineers, four studios</td></tr>
-              <tr><td>Jacks last 10,000 cycles</td><td>Sample lot verification, added to the rig log format in <a href="changelog.html">3.2.0</a></td></tr>
-              <tr><td>99.7% first-pass QC</td><td><a href="technology.html">Batch record</a>, 24 batches, cumulative</td></tr>
-              <tr><td>Warranty is five years</td><td><a href="warranty.html">The warranty page is the warranty</a></td></tr>
-              <tr><td>Firmware is open</td><td><a href="technology.html">License section</a>, full history public</td></tr>
-              <tr><td>Prices identical everywhere</td><td><a href="dealers.html">Dealer terms</a>, identical margins</td></tr>
-              <tr><td>Batch dates are real</td><td><a href="batch.html">Printed schedule</a>, one quarter ahead</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+/* obstacles: dark prisms */
+const OB_N=90;
+const obGeo=new THREE.BoxGeometry(1,1,1);
+const obMat=new THREE.MeshLambertMaterial({color:0x0a0d18,emissive:0x2a0a14,emissiveIntensity:0.7});
+const obstacles=new THREE.InstancedMesh(obGeo,obMat,OB_N);
+obstacles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+scene.add(obstacles);
+const obData=[]; for(let i=0;i<OB_N;i++) obData.push(null);
 
-  
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-head reveal-line">
-          <span class="sec-index">11</span>
-          <span class="rule"></span>
-          <span class="sec-kicker">Go deeper</span>
-        </div>
-        <div class="grid-4 reveal">
-          <a class="panel res-card" href="docs.html">
-            <p class="anno anno-amber mb-4">FIRST HOUR</p>
-            <h3 class="mb-4">Getting started</h3>
-            <p class="text-mid" style="font-size:var(--step--1)">Unboxing, mounting, power, and the first patch for every module, with the two mistakes that cause most support emails pre-solved.</p>
-          </a>
-          <a class="panel res-card" href="batch.html">
-            <p class="anno anno-amber mb-4">SCHEDULE</p>
-            <h3 class="mb-4">The batch system</h3>
-            <p class="text-mid" style="font-size:var(--step--1)">Why we build in numbers, the printed schedule a quarter ahead, and how a reservation works. It costs nothing and commits you to nothing.</p>
-          </a>
-          <a class="panel res-card" href="recipes.html">
-            <p class="anno anno-amber mb-4">BENCH NOTES</p>
-            <h3 class="mb-4">Patch recipes</h3>
-            <p class="text-mid" style="font-size:var(--step--1)">Starting points, not presets. Fourteen documented patches with signal paths, settings, and the reason each one works.</p>
-          </a>
-          <a class="panel res-card" href="glossary.html">
-            <p class="anno anno-amber mb-4">LANGUAGE</p>
-            <h3 class="mb-4">The glossary</h3>
-            <p class="text-mid" style="font-size:var(--step--1)">Plain-language definitions of every term on this site, written so nobody has to pretend they already knew.</p>
-          </a>
-        </div>
-      </div>
-    </section>
+/* rings */
+const RING_N=22;
+const ringGeo=new THREE.TorusGeometry(1.75,0.09,10,44);
+const ringMat=new THREE.MeshBasicMaterial({color:COL_AURORA,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending});
+const rings=new THREE.InstancedMesh(ringGeo,ringMat,RING_N);
+rings.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+scene.add(rings);
+const ringData=[]; for(let i=0;i<RING_N;i++) ringData.push(null);
 
-  </main>
+/* shards */
+const SH_N=240;
+const shardGeo=new THREE.OctahedronGeometry(0.34);
+const shardMat=new THREE.MeshBasicMaterial({color:COL_AURORA,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending});
+const shards=new THREE.InstancedMesh(shardGeo,shardMat,SH_N);
+shards.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+scene.add(shards);
+const shardData=[]; for(let i=0;i<SH_N;i++) shardData.push(null);
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <div class="f-logo">
-            <svg class="brand-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.4"/>
-              <path d="M4 13 L8 13 L10 7 L13 19 L16 10 L18 13 L22 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-            </svg>
-            <span class="brand-name">OSCILLA</span>
-          </div>
-          <p class="f-desc">Precision instruments for signal architecture. Analog cores, published measurements, firmware you can read.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Instrument</h4>
-          <ul>
-            <li><a href="modules.html">Catalog</a></li>
-            <li><a href="helios-8.html">HELIOS-8</a></li>
-            <li><a href="tessera.html">TESSERA</a></li>
-            <li><a href="technology.html">Technology</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Studio</h4>
-          <ul>
-            <li><a href="about.html">About</a></li>
-            <li><a href="lab.html">Lab notes</a></li>
-            <li><a href="about.html#facilities">Facilities</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Support</h4>
-          <ul>
-            <li><a href="support.html">Firmware</a></li>
-            <li><a href="support.html#faq">FAQ</a></li>
-            <li><a href="support.html#warranty">Warranty</a></li>
-            <li><a href="contact.html">Bench demo</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; <span data-year>2026</span> OSCILLA INSTRUMENTS GMBH</span>
-        <span class="mono-clock">LOCAL TIME 00:00:00</span>
-        <span>BERLIN &middot; DETROIT</span>
-      </div>
-      <div class="footer-wordmark" aria-hidden="true">OSCILLA</div>
-    </div>
-  </footer>
+/* golden shard (variable reward) */
+const goldMat=new THREE.MeshBasicMaterial({color:COL_EMBER,blending:THREE.AdditiveBlending,transparent:true,opacity:1});
+const gold=new THREE.Mesh(new THREE.IcosahedronGeometry(0.62,0),goldMat);
+gold.visible=false; scene.add(gold);
+let goldData=null;
 
-  <script src="assets/js/main.js?v=1.0.1" defer></script>
-  <script src="assets/js/scope.js?v=1.0.1" defer></script>
+/* spinner bars */
+const spinGeo=new THREE.BoxGeometry(7.5,0.45,0.45);
+const spinMat=new THREE.MeshLambertMaterial({color:0x0a0d18,emissive:0x3a0a14,emissiveIntensity:0.9});
+const spinners=[]; for(let i=0;i<6;i++){const m=new THREE.Mesh(spinGeo,spinMat); m.visible=false; scene.add(m); spinners.push({mesh:m,d:null});}
+
+/* pooled helpers */
+const M4=new THREE.Matrix4(), V3=new THREE.Vector3(), Q4=new THREE.Quaternion(), E3=new THREE.Euler(), S3=new THREE.Vector3();
+const dummy=new THREE.Object3D();
+/* ============================================================
+   SHIP, TRAIL, PARTICLES
+   ============================================================ */
+const HULL=HULLS[clamp(save.hull,0,HULLS.length-1)];
+let hullColor=new THREE.Color(HULL.core), trailColor=new THREE.Color(HULL.trail);
+
+const ship=new THREE.Group();
+{
+  const bodyGeo=new THREE.ConeGeometry(0.30,1.5,4);
+  const bodyMat=new THREE.MeshLambertMaterial({color:0x141c36,emissive:0x0a1024});
+  const body=new THREE.Mesh(bodyGeo,bodyMat);
+  body.rotation.x=-Math.PI/2; body.scale.set(1,1,0.55); ship.add(body);
+  const wingGeo=new THREE.BoxGeometry(1.5,0.06,0.42);
+  const wingMat=new THREE.MeshLambertMaterial({color:0x1a2442,emissive:new THREE.Color(HULL.trim).multiplyScalar(0.35)});
+  const wing=new THREE.Mesh(wingGeo,wingMat); wing.position.z=0.42; ship.add(wing);
+  const core=new THREE.Mesh(new THREE.SphereGeometry(0.15,12,10),
+    new THREE.MeshBasicMaterial({color:hullColor,blending:THREE.AdditiveBlending,transparent:true}));
+  core.position.z=-0.28; ship.add(core); ship.userData.core=core;
+  const glow=new THREE.PointLight(hullColor,1.6,14); ship.add(glow); ship.userData.glow=glow;
+  const shield=new THREE.Mesh(new THREE.IcosahedronGeometry(0.95,0),
+    new THREE.MeshBasicMaterial({color:COL_GLACIAL,wireframe:true,transparent:true,opacity:0.9}));
+  shield.visible=false; ship.add(shield); ship.userData.shield=shield;
+}
+scene.add(ship);
+
+/* trail ribbon */
+const TRAIL_N=30;
+const trailPos=new Float32Array(TRAIL_N*2*3), trailCol=new Float32Array(TRAIL_N*2*3);
+const trailIdx=[];
+for(let i=0;i<TRAIL_N-1;i++){const a=i*2;trailIdx.push(a,a+1,a+2,a+1,a+3,a+2);}
+const trailGeo=new THREE.BufferGeometry();
+trailGeo.setAttribute('position',new THREE.BufferAttribute(trailPos,3));
+trailGeo.setAttribute('color',new THREE.BufferAttribute(trailCol,3));
+trailGeo.setIndex(trailIdx);
+const trail=new THREE.Mesh(trailGeo,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,
+  blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+trail.frustumCulled=false; scene.add(trail);
+const trailHist=[];
+
+/* particles */
+const P_N=700;
+const pPos=new Float32Array(P_N*3), pCol=new Float32Array(P_N*3), pSize=new Float32Array(P_N);
+const pVel=new Float32Array(P_N*3), pLife=new Float32Array(P_N), pMax=new Float32Array(P_N);
+const pGeo=new THREE.BufferGeometry();
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+pGeo.setAttribute('aColor',new THREE.BufferAttribute(pCol,3));
+pGeo.setAttribute('aSize',new THREE.BufferAttribute(pSize,1));
+const pMat=new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  vertexShader:`attribute float aSize; attribute vec3 aColor; varying vec3 vC;
+    void main(){ vC=aColor; vec4 mv=modelViewMatrix*vec4(position,1.0);
+    gl_PointSize=aSize*(240.0/max(1.0,-mv.z)); gl_Position=projectionMatrix*mv; }`,
+  fragmentShader:`varying vec3 vC; void main(){
+    float d=length(gl_PointCoord-vec2(0.5)); float a=smoothstep(0.5,0.08,d);
+    gl_FragColor=vec4(vC*a,a); }`
+});
+const points=new THREE.Points(pGeo,pMat); points.frustumCulled=false; scene.add(points);
+let pCursor=0;
+function spawnBurst(x,y,z,color,n=14,speed=6,spread=1){
+  const c=new THREE.Color(color);
+  for(let k=0;k<n;k++){
+    const i=pCursor; pCursor=(pCursor+1)%P_N;
+    pPos[i*3]=x; pPos[i*3+1]=y; pPos[i*3+2]=z;
+    const th=rand(TAU), ph=rand(-1,1);
+    pVel[i*3]=Math.cos(th)*rand(speed*0.3,speed)*spread;
+    pVel[i*3+1]=Math.sin(th)*rand(speed*0.3,speed)*spread;
+    pVel[i*3+2]=Math.sin(ph)*speed*0.4;
+    pCol[i*3]=c.r; pCol[i*3+1]=c.g; pCol[i*3+2]=c.b;
+    pSize[i]=rand(2.2,5.5); pLife[i]=pMax[i]=rand(0.4,0.9);
+  }
+}
+function updateParticles(dt,scroll){
+  for(let i=0;i<P_N;i++){
+    if(pLife[i]<=0){ pSize[i]=0; continue; }
+    pLife[i]-=dt;
+    pPos[i*3]+=pVel[i*3]*dt;
+    pPos[i*3+1]+=pVel[i*3+1]*dt;
+    pPos[i*3+2]+=pVel[i*3+2]*dt+scroll*dt;
+    const f=pLife[i]/pMax[i];
+    pCol[i*3]*= (0.985); pCol[i*3+1]*=0.985; pCol[i*3+2]*=0.985;
+    pSize[i]*= (0.995-f*0.002);
+    if(pLife[i]<=0) pSize[i]=0;
+  }
+  pGeo.attributes.position.needsUpdate=true;
+  pGeo.attributes.aColor.needsUpdate=true;
+  pGeo.attributes.aSize.needsUpdate=true;
+}
+
+/* beat pulse ring on ship */
+const beatRing=new THREE.Mesh(new THREE.RingGeometry(0.85,1.0,44),
+  new THREE.MeshBasicMaterial({color:COL_GLACIAL,transparent:true,opacity:0,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
+beatRing.position.z=-0.4; ship.add(beatRing);
+let beatPulse=0;
+
+/* ============================================================
+   GAME STATE
+   ============================================================ */
+const Game={
+  state:'menu', // menu | count | run | dead | paused
+  t:0, speed:14, baseSpeed:26, score:0, shownScore:0, shardsRun:0, dist:0,
+  combo:1, comboT:0, maxCombo:1, ringsRun:0, goldRun:0, odCount:0,
+  overdrive:false, odT:0, dashCd:0, shieldT:0,
+  timeScale:1, tsTarget:1, trauma:0, runStart:0, lastBeat:-1, nextArrival:0,
+  slowmoT:0, deadT:0, surgeBars:0,
+};
+const shipPos={x:0,y:0.4}, shipVel={x:0,y:0}, target={x:0,y:0.4};
+const SPAWN_Z=-150, DESPAWN_Z=9;
+
+function beatTime(b){ return Game.runStart + b*SPB; }
+
+/* ---------------- spawning ---------------- */
+function addShard(x,y,z){ for(let i=0;i<SH_N;i++){ if(!shardData[i]){ shardData[i]={x,y,z,alive:true}; return; } } }
+function addObstacle(kind,x,y,z,opts={}){
+  for(let i=0;i<OB_N;i++){ if(!obData[i]){ obData[i]={kind,x,y,z,...opts}; return; } }
+}
+function addRing(x,y,z){ for(let i=0;i<RING_N;i++){ if(!ringData[i]){ ringData[i]={x,y,z}; return; } } }
+function addSpinner(x,y,z){ for(const s of spinners){ if(!s.d){ s.d={x,y,z,ang:rand(TAU),spd:rand(1.2,2.4)*(Math.random()<0.5?-1:1)}; return; } } }
+
+function spawnForBeat(b){
+  const dens=Math.min(1,Game.t/75);
+  const surge=Game.surgeBars>0;
+  if(Math.random()<0.75){
+    const n=4+Math.floor(rand(3));
+    const cx=rand(-4.5,4.5), cy=rand(-1.5,3.2), amp=rand(0.8,2.4), k=rand(0.5,1.1)*(Math.random()<0.5?1:-1);
+    for(let i=0;i<n;i++){
+      const z=SPAWN_Z-i*3.2;
+      addShard(cx+Math.sin(i*k)*amp, clamp(cy+Math.cos(i*k*0.8)*amp*0.7,-2.5,4.2), z);
+    }
+  }
+  const p=(0.2+0.52*dens)*(surge?1.35:1);
+  if(Math.random()<p){
+    const r=Math.random();
+    if(r<0.55){
+      const h=rand(3,9), top=rand(-1.2,3.4);
+      addObstacle('prism',rand(-6.5,6.5),top-h/2,SPAWN_Z,{sx:rand(1,2.2),sy:h,sz:rand(1,2.2)});
+    } else if(r<0.8){
+      addObstacle('block',-4.75,0.5,SPAWN_Z,{sx:5.5,sy:12,sz:1.2});
+      addObstacle('block',4.75,0.5,SPAWN_Z,{sx:5.5,sy:12,sz:1.2});
+    } else if(Game.t>18){
+      addSpinner(rand(-3.5,3.5),rand(-0.5,3),SPAWN_Z);
+    }
+  }
+  if(b%4===0 && Math.random()<0.85){
+    addRing(rand(-4,4),rand(-0.5,3.2),SPAWN_Z-6);
+  }
+  if(b%26===13 && Math.random()<0.6 && !goldData){
+    goldData={x:rand(-4.5,4.5),y:rand(-0.5,3.5),z:SPAWN_Z-12,t:0};
+    gold.visible=true;
+  }
+}
+
+/* ---------------- run lifecycle ---------------- */
+function resetRun(){
+  for(let i=0;i<OB_N;i++) obData[i]=null;
+  for(let i=0;i<SH_N;i++) shardData[i]=null;
+  for(let i=0;i<RING_N;i++) ringData[i]=null;
+  for(const s of spinners){ s.d=null; s.mesh.visible=false; }
+  goldData=null; gold.visible=false;
+  for(let i=0;i<P_N;i++){ pLife[i]=0; pSize[i]=0; }
+  shipPos.x=0; shipPos.y=0.4; shipVel.x=0; shipVel.y=0; target.x=0; target.y=0.4;
+  trailHist.length=0;
+  Object.assign(Game,{t:0,speed:Game.baseSpeed,score:0,shownScore:0,shardsRun:0,dist:0,
+    combo:1,comboT:0,maxCombo:1,ringsRun:0,goldRun:0,odCount:0,overdrive:false,odT:0,
+    dashCd:0,shieldT:0,timeScale:1,tsTarget:1,trauma:0,lastBeat:-1,slowmoT:0,deadT:0,surgeBars:0});
+  Game.nextArrival=0;
+  Snd.startRun();
+  Game.runStart=nowSec()+2.6;
+}
+function startRun(){
+  resetRun();
+  Game.state='run';
+  $('menu').classList.remove('on'); $('dead').classList.remove('on');
+  $('hud').classList.add('on');
+  setLetterbox(0);
+  showHintForTut();
+  refreshMissionHud();
+}
+function die(){
+  if(Game.state!=='run') return;
+  Game.state='dead'; Game.deadT=0;
+  Game.tsTarget=reducedMotion?0.5:0.15;
+  Game.trauma=1;
+  spawnBurst(shipPos.x,shipPos.y,0,0xff5470,60,9,1.4);
+  spawnBurst(shipPos.x,shipPos.y,0,hullColor.getHex(),40,6,1);
+  flashEl('fx-hitflash',0.5);
+  ship.visible=false; ship.userData.shield.visible=false;
+  Snd.death();
+  setLetterbox(reducedMotion?18:52);
+  finishRunStats();
+}
+function finishRunStats(){
+  save.runs++; save.shards+=Game.shardsRun; save.dist+=Math.round(Game.dist);
+  const isBest=Game.score>save.best;
+  if(isBest) save.best=Math.round(Game.score);
+  updateMission('timeRun',Game.t);
+  updateMission('scoreRun',Game.score);
+  persist();
+  setTimeout(()=>{ showDead(isBest); },900);
+}
+/* ============================================================
+   EVENTS — every pickup answers with sight, motion and sound
+   ============================================================ */
+function addCombo(n=1){
+  Game.combo=Math.min(64,Game.combo+n); Game.comboT=2.6;
+  Game.maxCombo=Math.max(Game.maxCombo,Game.combo);
+  if(Game.combo>=16 && !Game.overdrive) startOverdrive();
+}
+function startOverdrive(){
+  Game.overdrive=true; Game.odT=8; Game.odCount++;
+  Snd.overdrive=true; Snd.setIntensity(1);
+  $('overdrive-banner').classList.remove('show'); void $('overdrive-banner').offsetWidth;
+  $('overdrive-banner').classList.add('show');
+  spawnBurst(shipPos.x,shipPos.y,0,COL_EMBER,50,8,1.3);
+  flashEl('fx-goldflash',0.35);
+  updateMission('od',1);
+}
+function endOverdrive(){ Game.overdrive=false; Snd.overdrive=false; }
+function flashEl(id,op){ const el=$(id); el.style.opacity=op; setTimeout(()=>el.style.opacity=0,90); }
+function collectShard(i,el){
+  shardData[i]=null;
+  const pts=10*Game.combo*(Game.overdrive?2:1);
+  Game.score+=pts; Game.shardsRun++;
+  addCombo(1);
+  Snd.collect(Game.shardsRun%15);
+  spawnBurst(el.x,el.y,el.z,hullColor.getHex(),10,5,0.9);
+  updateMission('shards',1);
+  if(!Game.overdrive) Snd.setIntensity(clamp(0.12+Game.combo/26+Game.speed/140,0.12,1));
+  tutDone(1);
+}
+function collectGold(){
+  goldData=null; gold.visible=false;
+  const pts=100*Game.combo*(Game.overdrive?2:1);
+  Game.score+=pts; Game.goldRun++;
+  addCombo(4);
+  Snd.gold(); flashEl('fx-goldflash',0.5);
+  spawnBurst(shipPos.x,shipPos.y,-1,COL_EMBER,60,10,1.4);
+  Game.trauma=Math.min(1,Game.trauma+0.45);
+  updateMission('gold',1);
+}
+function passRing(i){
+  const el=ringData[i];
+  Game.score+=25*Game.combo*(Game.overdrive?2:1);
+  Game.ringsRun++;
+  addCombo(2);
+  Game.speed=Math.min(72,Game.speed+1.6);
+  Snd.ring();
+  spawnBurst(shipPos.x,shipPos.y,-0.5,COL_AURORA,24,7,1.1);
+  updateMission('rings',1);
+  tutDone(2);
+}
+function nearMiss(x,y){
+  Game.score+=15*Game.combo*(Game.overdrive?2:1);
+  addCombo(1);
+  Snd.near();
+  Game.tsTarget=reducedMotion?0.6:0.35; Game.slowmoT=0.32;
+  spawnBurst(x,y,0.5,COL_GLACIAL,14,5,1);
+}
+function doDash(){
+  if(Game.state!=='run'||Game.dashCd>0) return;
+  Game.dashCd=3.2; Game.shieldT=0.65; Game.speed=Math.min(76,Game.speed+7);
+  Snd.dash();
+  spawnBurst(shipPos.x,shipPos.y,1.5,trailColor.getHex(),30,8,1.2);
+  Game.trauma=Math.min(1,Game.trauma+0.25);
+  tutDone(3);
+}
+
+/* ---------------- missions ---------------- */
+const MISSION_POOL=[
+  {id:'shards', text:'collect 150 shards', target:150},
+  {id:'rings',  text:'thread 12 rings',   target:12},
+  {id:'dist',   text:'fly 3000 m total',  target:3000},
+  {id:'maxCombo', text:'reach a 12× combo', target:12},
+  {id:'gold',   text:'find 3 golden shards', target:3},
+  {id:'od',     text:'trigger overdrive 3 times', target:3},
+  {id:'timeRun', text:'survive 90 s in one run', target:90},
+  {id:'scoreRun', text:'score 2500 in one run', target:2500},
+];
+function ensureMissions(){
+  while(save.missions.length<3){
+    const used=new Set(save.missions.map(m=>m.id));
+    const next=MISSION_POOL.find(m=>!used.has(m.id))||MISSION_POOL[0];
+    if(!next) break;
+    save.missions.push({id:next.id,prog:0,done:false});
+  }
+  if(save.missions.length>3) save.missions=save.missions.slice(0,3);
+}
+function updateMission(type,amount){
+  let changed=false;
+  for(const m of save.missions){
+    if(m.done||m.id!==type) continue;
+    const def=MISSION_POOL.find(d=>d.id===type);
+    if(!def) continue;
+    if(type==='maxCombo') m.prog=Math.max(m.prog,Game.maxCombo);
+    else if(type==='timeRun'||type==='scoreRun') m.prog=Math.max(m.prog,amount);
+    else m.prog+=amount;
+    if(m.prog>=def.target){ m.done=true; changed=true;
+      toast(`mission complete · ${def.text}`); Snd.unlock();
+      if(Game.state==='run') Game.score+=500;
+    } else changed=true;
+  }
+  if(changed) persist();
+  refreshMissionHud();
+}
+function refillMissions(){
+  if(save.missions.every(m=>m.done)){
+    save.missions=save.missions.filter(m=>false);
+    ensureMissions(); persist();
+  }
+}
+
+/* ---------------- tutorial, gated on action ---------------- */
+const TUT=[
+  {txt:'steer · move the mouse, drag, or use WASD'},
+  {txt:'collect the light'},
+  {txt:'thread the ring'},
+  {txt:'space to dash · you are briefly untouchable'},
+];
+function showHintForTut(){ if(save.tut<TUT.length) setHint(TUT[save.tut].txt); else setHint(null); }
+function setHint(t){ const h=$('hud-hint'); if(!t){h.classList.remove('on');return;} h.textContent=t; h.classList.add('on'); }
+function tutDone(step){ if(save.tut===step){ save.tut=step+1; persist(); showHintForTut(); } }
+
+/* ---------------- toast ---------------- */
+let toastTimer=null;
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2600); }
+function setLetterbox(px){ document.documentElement.style.setProperty('--letterbox',px+'px'); }
+
+/* ---------------- input ---------------- */
+let keys={}, pointerActive=false, menuDrift=0;
+function onPointer(e){
+  if(Game.state!=='run'&&Game.state!=='menu') return;
+  const nx=(e.clientX/innerWidth)*2-1, ny=-((e.clientY/innerHeight)*2-1);
+  target.x=clamp(nx*7,-6.5,6.5); target.y=clamp(ny*3.4+0.4,-2.6,4.2);
+  pointerActive=true;
+  if(Game.state==='run') tutDone(0);
+}
+addEventListener('pointermove',onPointer,{passive:true});
+addEventListener('pointerdown',e=>{ Snd.ensure(); onPointer(e); },{passive:true});
+addEventListener('keydown',e=>{
+  Snd.ensure();
+  keys[e.code]=true;
+  if(e.code==='Space'){ e.preventDefault(); doDash(); }
+  if(e.code==='Enter'&&Game.state==='menu') startRun();
+  if(e.code==='Enter'&&Game.state==='dead'&&Game.deadT>1.4) startRun();
+  if(e.code==='KeyM') toggleSound();
+  if(e.code==='KeyP'&&(Game.state==='run'||Game.state==='paused')) togglePause();
+});
+addEventListener('keyup',e=>keys[e.code]=false);
+$('dash-btn').addEventListener('pointerdown',e=>{ e.stopPropagation(); doDash(); });
+
+/* ---------------- camera ---------------- */
+let camFov=66;
+function updateCamera(dt,rdt){
+  const sn=clamp((Game.speed-26)/40,0,1);
+  const tx=shipPos.x*0.55, ty=shipPos.y*0.5+1.8;
+  camera.position.x=lerp(camera.position.x,tx,1-Math.pow(0.001,rdt));
+  camera.position.y=lerp(camera.position.y,ty,1-Math.pow(0.001,rdt));
+  camera.position.z=7.2-sn*0.7;
+  // shake
+  if(Game.trauma>0){
+    Game.trauma=Math.max(0,Game.trauma-rdt*1.6);
+    const s=reducedMotion?0.12:Game.trauma*Game.trauma*0.55;
+    camera.position.x+=(Math.random()-0.5)*s;
+    camera.position.y+=(Math.random()-0.5)*s;
+  }
+  camera.lookAt(shipPos.x*0.3,shipPos.y*0.3+0.4,-12);
+  camera.rotation.z=lerp(camera.rotation.z,-shipVel.x*0.022,0.12);
+  const fov=66+sn*9+(Game.dashCd>2.7?5:0);
+  camFov=lerp(camFov,fov,0.08);
+  camera.fov=camFov; camera.updateProjectionMatrix();
+}
+/* ============================================================
+   WORLD UPDATE — one clock, everything answers the beat
+   ============================================================ */
+function writeObstacles(){
+  let n=0;
+  for(let i=0;i<OB_N;i++){
+    const o=obData[i]; if(!o) continue;
+    dummy.position.set(o.x,o.y,o.z);
+    dummy.rotation.set(o.kind==='prism'?o.rot||0.15:0,o.kind==='prism'?o.rot2||0.4:0,0);
+    dummy.scale.set(o.sx,o.sy,o.sz);
+    dummy.updateMatrix(); obstacles.setMatrixAt(n++,dummy.matrix);
+  }
+  obstacles.count=n; obstacles.instanceMatrix.needsUpdate=true;
+}
+function writeShards(dt){
+  let n=0;
+  for(let i=0;i<SH_N;i++){
+    const s=shardData[i]; if(!s) continue;
+    if(Game.combo>=8){ const d2=(shipPos.x-s.x)**2+(shipPos.y-s.y)**2;
+      if(d2<7&&Math.abs(s.z)<6){ s.x+=(shipPos.x-s.x)*dt*4.5; s.y+=(shipPos.y-s.y)*dt*4.5; } }
+    dummy.position.set(s.x,s.y,s.z);
+    dummy.rotation.set(Game.t*2.2+i,Game.t*1.7,0);
+    dummy.scale.setScalar(1);
+    dummy.updateMatrix(); shards.setMatrixAt(n++,dummy.matrix);
+  }
+  shards.count=n; shards.instanceMatrix.needsUpdate=true;
+}
+function writeRings(){
+  let n=0;
+  for(let i=0;i<RING_N;i++){
+    const r=ringData[i]; if(!r) continue;
+    dummy.position.set(r.x,r.y,r.z);
+    dummy.rotation.set(0,0,0);
+    const p=1+0.06*Math.sin(Game.t*6+r.z*0.2);
+    dummy.scale.set(p,p,p);
+    dummy.updateMatrix(); rings.setMatrixAt(n++,dummy.matrix);
+  }
+  rings.count=n; rings.instanceMatrix.needsUpdate=true;
+}
+function crossed(o){ const was=o.z; o.z+=Game.speed*dtW; return was<0; }
+let dtW=0.016;
+
+function updateWorld(dt){
+  dtW=dt;
+  // spires recycle
+  for(let i=0;i<SPIRE_N;i++){
+    const d=spireData[i];
+    d.z+=Game.speed*dt;
+    if(d.z>30) resetSpire(d,150);
+    dummy.position.set(d.x,d.y,d.z);
+    dummy.rotation.set(0,d.rot,0);
+    dummy.scale.set(d.sx,d.sy,d.sz);
+    dummy.updateMatrix(); spires.setMatrixAt(i,dummy.matrix);
+  }
+  spires.instanceMatrix.needsUpdate=true;
+  if(Game.state!=='run'&&Game.state!=='count') return;
+  // beat clock
+  const now=nowSec();
+  const beatPos=(now-Game.runStart)/SPB;
+  const beat=Math.floor(beatPos);
+  if(beat>Game.lastBeat&&beat>=0){
+    Game.lastBeat=beat;
+    beatPulse=1;
+    const bar=Math.floor(beat/4);
+    if(bar>0&&bar%8===7){ Game.surgeBars=1; Game.speed=Math.min(70,Game.speed+2.5); }
+    else Game.surgeBars=0;
+  }
+  // spawn ahead of arrival
+  while(beatTime(Game.nextArrival)-now < SPAWN_DIST/Math.max(20,Game.speed)){
+    spawnForBeat(Game.nextArrival); Game.nextArrival++;
+    if(Game.nextArrival>beat+8) break;
+  }
+  // obstacles
+  for(let i=0;i<OB_N;i++){
+    const o=obData[i]; if(!o) continue;
+    const wasZ=o.z; o.z+=Game.speed*dt;
+    if(o.z>DESPAWN_Z){ obData[i]=null; continue; }
+    if(o.z>-2.2&&o.z<1.4&&!o.done){
+      const dx=Math.abs(shipPos.x-o.x), dy=Math.abs(shipPos.y-o.y);
+      const hit=dx<o.sx/2+0.34&&dy<o.sy/2+0.34;
+      if(hit&&Game.shieldT<=0){ die(); return; }
+      if(!hit&&wasZ<0&&o.z>=0){
+        o.done=true;
+        const d2=dx*dx+dy*dy;
+        if(d2<4.4) nearMiss(o.x,o.y);
+      }
+    }
+  }
+  // shards
+  for(let i=0;i<SH_N;i++){
+    const s=shardData[i]; if(!s) continue;
+    s.z+=Game.speed*dt;
+    if(s.z>DESPAWN_Z){ shardData[i]=null; continue; }
+    if(s.z>-1.3&&s.z<1.3){
+      const dx=shipPos.x-s.x, dy=shipPos.y-s.y;
+      if(dx*dx+dy*dy<2.1) collectShard(i,s);
+    }
+  }
+  // rings
+  for(let i=0;i<RING_N;i++){
+    const r=ringData[i]; if(!r) continue;
+    const wasZ=r.z; r.z+=Game.speed*dt;
+    if(r.z>DESPAWN_Z){ ringData[i]=null; continue; }
+    if(wasZ<0&&r.z>=0){
+      const dx=Math.abs(shipPos.x-r.x), dy=Math.abs(shipPos.y-r.y);
+      if(dx<1.45&&dy<1.45) passRing(i);
+    }
+  }
+  // spinners
+  for(const sp of spinners){
+    const d=sp.d; if(!d){ sp.mesh.visible=false; continue; }
+    d.z+=Game.speed*dt; d.ang+=d.spd*dt;
+    if(d.z>DESPAWN_Z){ sp.d=null; sp.mesh.visible=false; continue; }
+    sp.mesh.visible=true;
+    sp.mesh.position.set(d.x,d.y,d.z);
+    sp.mesh.rotation.z=d.ang;
+    if(d.z>-2&&d.z<2&&Game.shieldT<=0&&Game.state==='run'){
+      const dx=shipPos.x-d.x, dy=shipPos.y-d.y;
+      const c=Math.cos(d.ang), s2=Math.sin(d.ang);
+      const along=dx*c+dy*s2, perp=-dx*s2+dy*c;
+      if(Math.abs(along)<3.75&&Math.abs(perp)<0.75){ die(); return; }
+      if(Math.abs(d.z)<0.6&&Math.abs(along)<4.3&&Math.abs(perp)>0.75&&Math.hypot(dx,dy)<4.6){
+        if(!d.nm){ d.nm=true; nearMiss(d.x,d.y); }
+      }
+    }
+  }
+  // golden shard
+  if(goldData){
+    goldData.z+=Game.speed*dt; goldData.t+=dt;
+    gold.position.set(goldData.x,goldData.y,goldData.z);
+    gold.rotation.y=goldData.t*2; gold.rotation.x=goldData.t*1.3;
+    gold.scale.setScalar(1+0.18*Math.sin(goldData.t*7));
+    if(goldData.z>DESPAWN_Z){ goldData=null; gold.visible=false; }
+    else if(goldData.z>-1.6&&goldData.z<1.6){
+      const dx=shipPos.x-goldData.x, dy=shipPos.y-goldData.y;
+      if(dx*dx+dy*dy<3.2) collectGold();
+    }
+  }
+}
+
+function updateShip(dt,rdt){
+  if(Game.state==='run'||Game.state==='count'){
+    const ks=10*rdt;
+    if(keys.ArrowLeft||keys.KeyA) { target.x=clamp(target.x-ks*1.2,-6.5,6.5); pointerActive=false; tutDone(0); }
+    if(keys.ArrowRight||keys.KeyD){ target.x=clamp(target.x+ks*1.2,-6.5,6.5); pointerActive=false; tutDone(0); }
+    if(keys.ArrowUp||keys.KeyW){ target.y=clamp(target.y+ks,-2.6,4.2); }
+    if(keys.ArrowDown||keys.KeyS){ target.y=clamp(target.y-ks,-2.6,4.2); }
+  }
+  if(Game.state==='dead'||Game.state==='menu'){
+    // gentle idle drift behind the screens
+    menuDrift+=rdt;
+    target.x=Math.sin(menuDrift*0.4)*2.2; target.y=0.4+Math.sin(menuDrift*0.7)*0.8;
+  }
+  const k=34, damp=6.4;
+  shipVel.x+=((target.x-shipPos.x)*k-shipVel.x*damp)*dt;
+  shipVel.y+=((target.y-shipPos.y)*k-shipVel.y*damp)*dt;
+  shipPos.x=clamp(shipPos.x+shipVel.x*dt,-6.8,6.8);
+  shipPos.y=clamp(shipPos.y+shipVel.y*dt,-2.8,4.4);
+  ship.position.set(shipPos.x,shipPos.y,0);
+  ship.rotation.z=lerp(ship.rotation.z,-shipVel.x*0.09,0.2);
+  ship.rotation.x=lerp(ship.rotation.x,shipVel.y*0.05,0.2);
+  ship.userData.core.scale.setScalar(1+0.35*beatPulse+(Game.overdrive?0.3:0));
+  // trail
+  trailHist.unshift({x:shipPos.x-shipVel.x*0.04,y:shipPos.y-shipVel.y*0.04});
+  if(trailHist.length>TRAIL_N) trailHist.pop();
+  if(Game.state==='dead') trailHist.length=Math.max(0,trailHist.length-2);
+  let vi=0;
+  for(let i=0;i<TRAIL_N;i++){
+    const h=trailHist[Math.min(i,trailHist.length-1)]||{x:shipPos.x,y:shipPos.y};
+    const z=-i*0.5+0.6;
+    const f=1-i/TRAIL_N;
+    const w=0.05+0.3*f*(Game.overdrive?1.7:1);
+    trailPos[vi*3]=h.x-w; trailPos[vi*3+1]=h.y; trailPos[vi*3+2]=z;
+    trailPos[(vi+1)*3]=h.x+w; trailPos[(vi+1)*3+1]=h.y; trailPos[(vi+1)*3+2]=z;
+    const cc=trailColor, dim=0.12+0.55*f;
+    trailCol[vi*3]=cc.r*dim; trailCol[vi*3+1]=cc.g*dim; trailCol[vi*3+2]=cc.b*dim;
+    trailCol[(vi+1)*3]=cc.r*dim; trailCol[(vi+1)*3+1]=cc.g*dim; trailCol[(vi+1)*3+2]=cc.b*dim;
+    vi+=2;
+  }
+  trailGeo.attributes.position.needsUpdate=true;
+  trailGeo.attributes.color.needsUpdate=true;
+  // beat ring
+  beatPulse=Math.max(0,beatPulse-rdt*2.4);
+  beatRing.material.opacity=beatPulse*0.7;
+  beatRing.scale.setScalar(1+beatPulse*0.5);
+}
+
+/* ---------------- speed & scoring per frame ---------------- */
+function updateRun(dt,rdt){
+  if(Game.state!=='run') { if(Game.state==='dead') Game.deadT+=rdt; return; }
+  Game.t+=dt;
+  const sn=clamp((Game.t)/90,0,1);
+  let sp=Game.baseSpeed+sn*34+(Game.surgeBars?4:0);
+  if(Game.overdrive) sp*=1.22;
+  Game.speed=lerp(Game.speed,sp,0.02);
+  Game.dist+=Game.speed*dt;
+  if(Game.comboT>0){ Game.comboT-=dt; if(Game.comboT<=0) Game.combo=1; }
+  if(Game.overdrive){ Game.odT-=dt; if(Game.odT<=0) endOverdrive(); }
+  if(Game.dashCd>0) Game.dashCd-=rdt;
+  if(Game.shieldT>0){ Game.shieldT-=dt; ship.userData.shield.visible=Game.shieldT>0;
+    ship.userData.shield.rotation.y+=rdt*3; }
+  else ship.userData.shield.visible=false;
+  // slow-mo recovery
+  if(Game.slowmoT>0){ Game.slowmoT-=rdt; if(Game.slowmoT<=0) Game.tsTarget=1; }
+  // cumulative mission progress
+  missionTick();
+}
+function missionTick(){
+  const tot={shards:save.shards+Game.shardsRun,rings:Game.ringsRun,dist:save.dist+Math.round(Game.dist)};
+  for(const m of save.missions){
+    if(m.done) continue;
+    const def=MISSION_POOL.find(d=>d.id===m.id);
+    if(!def) continue;
+    if(m.id==='shards'&&tot.shards>m.prog){ m.prog=tot.shards; checkDone(m,def); }
+    if(m.id==='dist'&&tot.dist>m.prog){ m.prog=tot.dist; checkDone(m,def); }
+  }
+}
+function checkDone(m,def){
+  if(m.prog>=def.target){ m.done=true; toast(`mission complete · ${def.text}`); Snd.unlock();
+    if(Game.state==='run') Game.score+=500; persist(); refreshMissionHud(); }
+}
+/* ============================================================
+   UI, SCREENS, LOOP
+   ============================================================ */
+function refreshMissionHud(){
+  const box=$('hud-missions'); if(!box) return;
+  box.innerHTML='';
+  ensureMissions();
+  for(const m of save.missions){
+    const def=MISSION_POOL.find(d=>d.id===m.id); if(!def) continue;
+    const d=document.createElement('div');
+    d.className='mission'+(m.done?' done':'');
+    d.innerHTML=m.done?`<b>done</b> ${def.text}`:`${def.text} <b>${Math.min(Math.round(m.prog),def.target)}/${def.target}</b>`;
+    box.appendChild(d);
+  }
+}
+function applyHull(idx){
+  const h=HULLS[clamp(idx,0,HULLS.length-1)];
+  hullColor=new THREE.Color(h.core); trailColor=new THREE.Color(h.trail);
+  ship.userData.core.material.color=hullColor;
+  ship.userData.glow.color=hullColor;
+  save.hull=idx; persist(); buildHullRow();
+}
+function buildHullRow(){
+  const row=$('hull-row'); row.innerHTML='';
+  HULLS.forEach((h,i)=>{
+    const unlocked=save.shards>=h.cost;
+    const el=document.createElement('div');
+    el.className='hull'+(i===save.hull?' sel':'')+(unlocked?'':' locked');
+    el.innerHTML=`<span class="sw" style="background:#${h.core.toString(16).padStart(6,'0')}"></span>${h.name}${unlocked?'':` \u00b7 ${h.cost} shards`}`;
+    if(unlocked) el.onclick=()=>{ Snd.ensure(); Snd.ui(); applyHull(i); };
+    row.appendChild(el);
+  });
+}
+function showMenu(){
+  Game.state='menu';
+  $('hud').classList.remove('on'); $('dead').classList.remove('on');
+  $('menu').classList.add('on');
+  setLetterbox(reducedMotion?18:48);
+  ship.visible=true;
+  $('ms-best').textContent=save.best; $('ms-runs').textContent=save.runs; $('ms-shards').textContent=save.shards;
+  buildHullRow();
+  Snd.setIntensity(0.12); Snd.overdrive=false;
+}
+function showDead(isBest){
+  Game.state='dead';
+  $('hud').classList.remove('on');
+  $('dead').classList.add('on');
+  $('d-score').textContent=Math.round(Game.score);
+  $('d-dist').textContent=Math.round(Game.dist)+' m';
+  $('d-shards').textContent=Game.shardsRun;
+  $('d-combo').textContent=Game.maxCombo.toFixed(1)+'\u00d7';
+  $('dead-newbest').style.display=isBest?'block':'none';
+  const box=$('dead-missions'); box.innerHTML='';
+  ensureMissions();
+  for(const m of save.missions){
+    const def=MISSION_POOL.find(d=>d.id===m.id); if(!def) continue;
+    const el=document.createElement('div');
+    el.className='mission'+(m.done?' done':'');
+    el.innerHTML=m.done?`<b>done</b> ${def.text}`:`${def.text} <b>${Math.min(Math.round(m.prog),def.target)}/${def.target}</b>`;
+    box.appendChild(el);
+  }
+  let newly=[];
+  HULLS.forEach((h,i)=>{ if(save.shards>=h.cost&&i>save.unlockedHi){ save.unlockedHi=i; newly.push(h.name); } });
+  if(newly.length){ toast('new hull unlocked \u00b7 '+newly.join(' \u00b7 ')); Snd.unlock(); }
+  refillMissions();
+}
+function toggleSound(){
+  save.sound=!save.sound; persist();
+  Snd.setEnabled(save.sound);
+  $('chip-sound').textContent=save.sound?'sound on':'sound off';
+  $('chip-sound').classList.toggle('on',save.sound);
+}
+function togglePause(){
+  if(Game.state==='run'){ Game.state='paused'; $('pause-veil').classList.add('on'); if(Snd.ctx) Snd.ctx.suspend(); }
+  else if(Game.state==='paused'){ Game.state='run'; $('pause-veil').classList.remove('on'); if(Snd.ctx) Snd.ctx.resume(); last=performance.now(); }
+}
+$('btn-start').onclick=()=>{ Snd.ensure(); Snd.ui(); beginCountdown(); };
+$('btn-again').onclick=()=>{ Snd.ui(); beginCountdown(); };
+$('btn-menu').onclick=()=>{ Snd.ui(); showMenu(); };
+$('chip-sound').onclick=()=>{ Snd.ensure(); toggleSound(); };
+$('chip-motion').onclick=()=>{
+  reducedMotion=!reducedMotion; save.reducedMotion=reducedMotion; persist();
+  skyMat.uniforms.uMotion.value=reducedMotion?0:1; seaMat.uniforms.uMotion.value=reducedMotion?0:1;
+  $('chip-motion').classList.toggle('on',reducedMotion);
+};
+$('chip-sound').textContent=save.sound?'sound on':'sound off';
+$('chip-sound').classList.toggle('on',save.sound);
+$('chip-motion').classList.toggle('on',reducedMotion);
+
+let cdT=0, cdStage=-1;
+function beginCountdown(){
+  resetRun();
+  Game.state='count';
+  $('menu').classList.remove('on'); $('dead').classList.remove('on');
+  $('hud').classList.add('on');
+  setLetterbox(0);
+  refreshMissionHud();
+  showHintForTut();
+  cdT=0; cdStage=-1;
+}
+function updateCountdown(rdt){
+  cdT+=rdt;
+  const stage=Math.floor(cdT/0.72);
+  if(stage!==cdStage&&stage<3){
+    cdStage=stage;
+    const el=$('countdown');
+    el.textContent=String(3-stage);
+    el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+    Snd.ui();
+  }
+  if(cdT>=2.4){
+    Game.state='run';
+    Game.runStart=nowSec()+0.05;
+    Snd.startRun();
+    Game.nextArrival=0; Game.lastBeat=-99;
+  }
+}
+
+const scoreEl=$('score'), comboEl=$('combo-num'), comboBar=$('combo-bar').firstElementChild, distEl=$('hud-dist');
+function updateHud(rdt){
+  Game.shownScore=lerp(Game.shownScore,Game.score,Math.min(1,rdt*9));
+  const sTxt=String(Math.round(Game.shownScore));
+  if(scoreEl.textContent!==sTxt){ scoreEl.textContent=sTxt; scoreEl.classList.remove('roll'); void scoreEl.offsetWidth; scoreEl.classList.add('roll'); }
+  $('best-line').textContent='best '+Math.max(save.best,Math.round(Game.score));
+  comboEl.textContent=Game.combo.toFixed(0)+'\u00d7';
+  comboEl.classList.toggle('hot',Game.overdrive||Game.combo>=16);
+  comboBar.style.width=(clamp(Game.comboT/2.6,0,1)*100)+'%';
+  distEl.textContent=Math.round(Game.dist)+' m';
+  const db=$('dash-btn');
+  if('ontouchstart' in window){
+    db.style.display='block';
+    db.classList.toggle('ready',Game.dashCd<=0);
+    db.textContent=Game.dashCd<=0?'dash':Math.ceil(Game.dashCd)+'s';
+  }
+}
+
+let last=performance.now(), skyT=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const rdt=Math.min(0.05,(now-last)/1000); last=now;
+  if(Game.state==='paused') return;
+  Game.timeScale=lerp(Game.timeScale,Game.tsTarget,1-Math.pow(0.002,rdt));
+  const dt=rdt*Game.timeScale;
+  skyT+=rdt;
+  skyMat.uniforms.uTime.value=skyT; seaMat.uniforms.uTime.value=skyT;
+  updateRun(dt,rdt);
+  if(Game.state==='count') updateCountdown(rdt);
+  updateShip(dt,rdt);
+  updateWorld(dt);
+  writeObstacles(); writeShards(dt); writeRings();
+  updateParticles(dt,Game.speed);
+  updateCamera(dt,rdt);
+  if(Game.state==='run'||Game.state==='count') updateHud(rdt);
+  renderer.render(scene,camera);
+}
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&Game.state==='run') togglePause();
+});
+
+ensureMissions();
+for(let i=0;i<SPIRE_N;i++) resetSpire(spireData[i],rand(0,150));
+showMenu();
+requestAnimationFrame(frame);
+</script>
 </body>
 </html>
