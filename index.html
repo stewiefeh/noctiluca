@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
-<title>OSCILLA — ride the resonance</title>
+<title>NOCTILUCA — ride the resonance</title>
 <meta name="description" content="A cinematic 3D flow game. The world is the music: thread the gates, ride the beat, chase the light.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +113,7 @@ body{font-family:'Sora',sans-serif;color:var(--paper);-webkit-tap-highlight-colo
 
 <div class="screen on" id="menu">
   <div class="title-wrap">
-    <div id="game-title">OSCILLA</div>
+    <div id="game-title">NOCTILUCA</div>
     <div id="game-sub">ride the resonance</div>
   </div>
   <div class="menu-stats">
@@ -150,7 +150,7 @@ body{font-family:'Sora',sans-serif;color:var(--paper);-webkit-tap-highlight-colo
 <script type="module">
 import * as THREE from 'three';
 /* ============================================================
-   OSCILLA — ride the resonance
+   NOCTILUCA — ride the resonance
    The world is the music. One core rule: thread the light,
    dodge the dark. Everything answers the beat.
    ============================================================ */
@@ -163,7 +163,7 @@ const TAU = Math.PI*2;
 const nowSec=()=>performance.now()/1000;
 
 /* ---------------- save ---------------- */
-const SAVE_KEY='oscilla_save_v1';
+const SAVE_KEY='noctiluca_save_v1';
 const DEFAULT_SAVE={v:1,best:0,runs:0,shards:0,dist:0,sound:true,reducedMotion:null,hull:0,tut:0,
   missions:[],missionSeed:0,unlockedHi:0};
 let save;
