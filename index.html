@@ -102,6 +102,7 @@ body{font-family:'Sora',sans-serif;color:var(--paper);-webkit-tap-highlight-colo
 <div id="hud">
   <div id="hud-score"><div id="score">0</div><div id="best-line">best 0</div></div>
   <div id="hud-dist">0 m</div>
+  <div id="hud-combo"><div id="combo-num">1.0×</div><div id="combo-bar"><i></i></div></div>
   <div id="hud-missions"></div>
   <div id="hud-hint"></div>
   <button id="dash-btn">dash</button>
@@ -1222,7 +1223,8 @@ function updateCountdown(rdt){
   }
 }
 
-const scoreEl=$('score'), comboEl=$('combo-num'), comboBar=$('combo-bar').firstElementChild, distEl=$('hud-dist');
+const scoreEl=$('score'), comboEl=$('combo-num'), distEl=$('hud-dist');
+const comboBar=($('combo-bar')||{}).firstElementChild||document.createElement('i');
 function updateHud(rdt){
   Game.shownScore=lerp(Game.shownScore,Game.score,Math.min(1,rdt*9));
   const sTxt=String(Math.round(Game.shownScore));
